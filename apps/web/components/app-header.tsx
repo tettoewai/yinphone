@@ -7,14 +7,15 @@ import { useState } from "react"
 import { BrandMark } from "@workspace/ui/components/brand-mark"
 
 import AppMenu from "@/components/app-menu"
+import LocaleSwitcher from "@/components/locale-switcher"
 import { Link } from "@/i18n/navigation"
 import { useFavourites } from "@/lib/favourites"
 import { formatDigits } from "@/lib/format"
 
 /**
- * Order matters: new arrivals first, then the full catalogue. The menu button
- * stays visible at every breakpoint because it is the only route to the
- * language switcher, not just the small-screen fallback.
+ * Order matters: new arrivals first, then the full catalogue. The menu button is
+ * the small-screen fallback; from `lg` the links sit in the bar and the compact
+ * locale switcher replaces the menu, so desktop never shows a hamburger.
  */
 const NAV = [
   { href: "/catalog?sort=newest", key: "newArrivals" },
@@ -34,7 +35,7 @@ export default function AppHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 md:grid-cols-[1fr_auto_1fr] md:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 md:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
           <Link
             href="/"
             aria-label={common("home")}
@@ -48,13 +49,13 @@ export default function AppHeader() {
 
           <nav
             aria-label="Main"
-            className="hidden items-center gap-5 md:flex lg:gap-8"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
           >
             {NAV.map(({ href, key }) => (
               <Link
                 key={href}
                 href={href}
-                className="text-[13px] font-medium tracking-[0.03em] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                className="text-[13px] font-medium tracking-[0.03em] whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 {t(key)}
               </Link>
@@ -62,6 +63,8 @@ export default function AppHeader() {
           </nav>
 
           <div className="flex items-center justify-end gap-1">
+            <LocaleSwitcher variant="inline" className="mr-1 hidden lg:flex" />
+
             <Link
               href="/saved"
               aria-label={
@@ -83,7 +86,7 @@ export default function AppHeader() {
               aria-label={t("openMenu")}
               aria-expanded={isMenuOpen}
               aria-haspopup="dialog"
-              className="flex size-10 items-center justify-center rounded-md text-foreground transition-colors duration-150 hover:bg-secondary"
+              className="flex size-10 items-center justify-center rounded-md text-foreground transition-colors duration-150 hover:bg-secondary lg:hidden"
             >
               <Menu className="size-[19px]" strokeWidth={1.9} />
             </button>
