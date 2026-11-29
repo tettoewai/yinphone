@@ -53,9 +53,9 @@ export default async function CategoryShowcase({
               ) : null}
             </div>
 
-            {/* Fixed warm-brown scrim rather than a theme token: the photo is
-                unknown, so the overlay has to guarantee white text on it. */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a221e]/85 via-[#2a221e]/20 to-transparent" />
+            {/* Shared photo scrim: fixed in both themes, because the photo is
+                unknown and the overlay has to guarantee white text on it. */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-scrim/85 via-brand-scrim/20 to-transparent" />
 
             <div className="absolute inset-x-0 bottom-0 p-4">
               <h3

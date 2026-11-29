@@ -39,7 +39,8 @@ export type ProductDraft = {
   category: string
   /** Digits only; `formatPriceDigits` adds the grouping. */
   price: string
-  stock: number
+  /** Digits only; kept as text so the field can be cleared while it is typed. */
+  stock: string
   /** Empty means one size fits all, e.g. longyi. */
   sizes: AdminProductSize[]
   descriptionMy: string
@@ -100,7 +101,7 @@ export function isDraftBlank(draft: ProductDraft) {
     draft.nameEn.trim() === "" &&
     draft.category === "" &&
     draft.price === "" &&
-    draft.stock === 0 &&
+    draft.stock === "" &&
     draft.sizes.length === 0 &&
     draft.descriptionMy === "" &&
     draft.descriptionEn === "" &&
@@ -148,7 +149,7 @@ export function createBlankDraft(): ProductDraft {
     nameEn: "",
     category: "",
     price: "",
-    stock: 0,
+    stock: "",
     sizes: [],
     descriptionMy: "",
     descriptionEn: "",
@@ -164,7 +165,7 @@ export function draftFromProduct(product: AdminProductDetail): ProductDraft {
     nameEn: product.nameEn,
     category: product.category.id,
     price: String(product.priceMmk),
-    stock: product.stock,
+    stock: String(product.stock),
     sizes: [...product.sizes],
     descriptionMy: product.descriptionMy ?? "",
     descriptionEn: product.descriptionEn ?? "",
@@ -191,7 +192,7 @@ export function draftToBody(draft: ProductDraft): CreateProductBody {
     descriptionMy: draft.descriptionMy.trim(),
     descriptionEn: draft.descriptionEn.trim(),
     priceMmk: Number(draft.price),
-    stock: draft.stock,
+    stock: draft.stock === "" ? 0 : Number(draft.stock),
     sizes: [...draft.sizes],
     categoryId: draft.category,
     isActive: draft.isActive,

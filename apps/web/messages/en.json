@@ -57,6 +57,7 @@
     "closeDialog": "Close {title}",
     "decreaseQuantity": "Decrease quantity",
     "increaseQuantity": "Increase quantity",
+    "quantity": "Quantity",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out"
   },
@@ -96,7 +97,8 @@
       "eyebrow": "Featured collection",
       "title": "The everyday edit",
       "body": "Cotton, linen and silk cut for Yangon weather — easy to wear, easy to order.",
-      "cta": "View collection"
+      "cta": "View collection",
+      "imageAlt": "Campaign photo for the featured collection"
     },
     "more": {
       "title": "More to explore"

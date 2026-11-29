@@ -1,6 +1,5 @@
 import { Button } from "@workspace/ui/components/button"
 import { MapPin, Upload } from "lucide-react"
-import { useRef } from "react"
 
 import { TextField } from "@/components/field"
 import { LocationMap } from "@/components/settings/location-map"
@@ -15,26 +14,22 @@ type ShopInfoCardProps = {
   /** Object URL for a logo picked in this tab, or `null` for the initial. */
   logoUrl: string | null
   onChange: (patch: Partial<ShopInfo>) => void
-  onPickLogo: (file: File) => void
   onSetLocation: () => void
 }
 
 /**
  * Shop info: the profile the storefront reads, the logo, and the map pin.
  *
- * The logo never leaves the browser — the picked file becomes an object URL
- * owned by the page — so "upload" is honest about being a local preview. The
- * initial stands in for the shop's letter mark until one is picked.
+ * Logo uploads are switched off until there is an endpoint to store them — the
+ * picker stays visible but disabled and says "Coming soon". The initial stands
+ * in for the shop's letter mark.
  */
 export function ShopInfoCard({
   info,
   logoUrl,
   onChange,
-  onPickLogo,
   onSetLocation,
 }: ShopInfoCardProps) {
-  const fileRef = useRef<HTMLInputElement>(null)
-
   return (
     <section
       id={settingsSectionId("shop")}
@@ -59,30 +54,16 @@ export function ShopInfoCard({
 
         <button
           type="button"
-          onClick={() => fileRef.current?.click()}
-          className="flex flex-1 flex-col items-center justify-center rounded-md border-2 border-dashed border-border bg-background px-3 py-2 text-center transition-colors outline-none hover:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+          disabled
+          title="Coming soon"
+          className="flex flex-1 flex-col items-center justify-center rounded-md border-2 border-dashed border-border bg-background px-3 py-2 text-center transition-colors outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:border-primary disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Upload className="size-4 text-primary" strokeWidth={3} />
           <span className="pt-1 text-xs font-bold text-foreground">
             Logo upload
           </span>
-          <span className="text-[11px] text-muted-foreground">
-            Square • PNG / SVG
-          </span>
+          <span className="text-[11px] text-muted-foreground">Coming soon</span>
         </button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/png,image/svg+xml"
-          hidden
-          aria-label="Choose shop logo"
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) onPickLogo(file)
-            // Clearing lets the same file be picked again after a change.
-            event.target.value = ""
-          }}
-        />
       </div>
 
       <TextField

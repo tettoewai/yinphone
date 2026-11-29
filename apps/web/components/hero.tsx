@@ -72,10 +72,11 @@ export default async function Hero() {
 
         <div className="relative min-h-[380px] md:min-h-[560px] lg:min-h-[660px]">
           <Image
-            src="https://i.pinimg.com/1200x/94/02/b9/9402b935c41d12fa8946855f122dab50.jpg"
+            src="/hero.webp"
             alt={t("imageAlt")}
             fill
             priority
+            quality={90}
             sizes="(min-width: 1280px) 56vw, (min-width: 768px) 58vw, 100vw"
             className="object-cover object-center"
           />

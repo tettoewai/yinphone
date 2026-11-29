@@ -37,6 +37,9 @@
   --color-brand-sand: var(--brand-sand);
   --color-brand-taupe: var(--brand-taupe);
   --color-brand-clay: var(--brand-clay);
+  /* Photo scrim: fixed in both themes. It sits over unknown imagery, so it has
+     to guarantee white text rather than follow the surface palette. */
+  --color-brand-scrim: var(--brand-scrim);
 
   /*
    * Legacy aliases kept so components written against the earlier blush/plum
@@ -186,6 +189,7 @@
   --brand-sand: #e8e1d7;
   --brand-taupe: #a39483;
   --brand-clay: #9a5e68;
+  --brand-scrim: #2a221e;
 }
 
 /*

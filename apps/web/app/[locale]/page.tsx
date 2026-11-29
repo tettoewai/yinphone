@@ -40,6 +40,13 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Homepage grids: the curated arrivals, then the rest of the catalogue. */
 const GRID_SIZE = 4
 
+/**
+ * Campaign band photo, kept as a fixed asset in `public/` so the banner always
+ * shows the current campaign instead of whichever product happens to be second
+ * in the catalogue. Replace `public/banner.webp` to change it.
+ */
+const BANNER_IMAGE = "/banner.webp"
+
 export default async function Page() {
   const locale = await getLocale()
   const t = await getTranslations("Home")
@@ -59,9 +66,7 @@ export default async function Page() {
     toCatalogCategory(category, locale)
   )
 
-  // Campaign photography reuses catalogue photos rather than shipping new
-  // assets: the bands can only ever show pieces the shop really sells.
-  const bannerImage = featured[1] ?? more[0] ?? featured[0]
+  // The story band still reuses a catalogue photo so it can never ship empty.
   const storyImage = featured[2] ?? featured[0] ?? more[0]
 
   return (
@@ -122,9 +127,7 @@ export default async function Page() {
         </section>
       ) : null}
 
-      {bannerImage ? (
-        <CollectionBanner image={bannerImage.image} alt={bannerImage.alt} />
-      ) : null}
+      <CollectionBanner image={BANNER_IMAGE} alt={t("featured.imageAlt")} />
 
       {more.length > 0 ? (
         <section className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20">

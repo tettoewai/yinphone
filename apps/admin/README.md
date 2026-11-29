@@ -158,9 +158,8 @@ and price in the browser, and return to the list once the request settles. The
 category select reads `GET /api/admin/categories`, and `sizes` is the S/M/L/XL
 chip row (all off means one-size). Images are a full replacement: the editor
 sends the ordered grid it shows, so removing a photo removes it from the
-product. There is no upload endpoint yet, so a picked file only previews through
-an object URL and is left out of the payload — a pasted http(s) URL is what
-saves an image. The editor says so rather than implying the file was uploaded.
+product. Image uploads are disabled for now — the dropzone stays visible but
+says “Coming soon” — so a pasted http(s) URL is what saves an image.
 
 `/categories` creates, renames and deletes through the API; dragging a row
 writes the new `sortOrder` for every row that moved. Delete stays disabled while

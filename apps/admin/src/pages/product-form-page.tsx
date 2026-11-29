@@ -41,9 +41,9 @@ type EditState = { id: string | null; draft: ProductDraft }
  * returns to the list.
  *
  * Photos are the one thing the API cannot take from this screen: there is no
- * upload endpoint, so a picked file previews through an object URL and is left
- * out of the payload, while a pasted http(s) URL is saved. Those object URLs are
- * revoked when the photo is removed or the page unmounts.
+ * upload endpoint, so file uploads are disabled for now (the dropzone says
+ * "Coming soon") and only a pasted http(s) URL is saved. Blob URLs from an
+ * earlier pick are still revoked when removed or when the page unmounts.
  */
 export function ProductFormPage() {
   const { id } = useParams<{ id: string }>()
@@ -118,25 +118,6 @@ export function ProductFormPage() {
       next.add(field)
       return next
     })
-  }
-
-  function addPhotos(files: readonly File[]) {
-    const room = MAX_PHOTOS - draft.photos.length
-    const picked = files
-      .filter((file) => file.type.startsWith("image/"))
-      .slice(0, Math.max(room, 0))
-    if (picked.length === 0) return
-
-    // Built outside the state updater: Strict Mode runs updaters twice, which
-    // would mint — and leak — a second object URL per file.
-    const added = picked.map((file) => {
-      photoSerial.current += 1
-      const url = URL.createObjectURL(file)
-      objectUrls.current.push(url)
-      return { id: `local-${photoSerial.current}`, url, altText: null }
-    })
-
-    update({ photos: [...draft.photos, ...added] })
   }
 
   function addPhotoUrl(url: string) {
@@ -278,7 +259,6 @@ export function ProductFormPage() {
 
               <PhotosCard
                 photos={draft.photos}
-                onAddFiles={addPhotos}
                 onAddUrl={addPhotoUrl}
                 onRemove={removePhoto}
                 onReorder={reorderPhotos}

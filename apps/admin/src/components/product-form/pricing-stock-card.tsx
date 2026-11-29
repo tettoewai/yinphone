@@ -28,6 +28,11 @@ function toggleSize(
   )
 }
 
+/** `"03"` → `"3"`; anything that is not a digit is dropped. */
+function stockDigitsFrom(input: string) {
+  return input.replace(/\D/g, "").replace(/^0+(?=\d)/, "")
+}
+
 type PricingStockCardProps = {
   draft: ProductDraft
   onChange: (patch: Partial<ProductDraft>) => void
@@ -43,6 +48,7 @@ export function PricingStockCard({
   onBlurField,
 }: PricingStockCardProps) {
   const priceError = errorFor("price")
+  const stock = draft.stock === "" ? 0 : Number(draft.stock)
 
   return (
     <FormCard step={2} title="ဈေးနှုန်းနှင့် စတော့ • Pricing & stock">
@@ -81,32 +87,43 @@ export function PricingStockCard({
         </Field>
 
         <div className="flex flex-col gap-1.5">
-          <span className="font-body text-sm font-bold text-foreground">
+          <label
+            htmlFor="product-stock"
+            className="font-body text-sm font-bold text-foreground"
+          >
             စတော့{" "}
             <span className="text-xs font-normal text-muted-foreground">
               • Stock
             </span>
-          </span>
-          <div className="flex min-h-12 items-center justify-between rounded-md border border-border bg-background px-1.5">
+          </label>
+          <div className="flex min-h-12 items-center justify-between rounded-md border border-border bg-background px-1.5 transition-colors focus-within:border-primary">
             <button
               type="button"
               aria-label="Decrease stock"
-              onClick={() => onChange({ stock: Math.max(0, draft.stock - 1) })}
-              disabled={draft.stock <= 0}
+              onClick={() =>
+                onChange({ stock: String(Math.max(0, stock - 1)) })
+              }
+              disabled={stock <= 0}
               className="flex h-10 w-11 items-center justify-center rounded-sm bg-muted text-foreground transition-colors outline-none hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40"
             >
               <Minus className="size-4" strokeWidth={3} />
             </button>
-            <span
-              aria-live="polite"
-              className="text-base font-bold text-foreground tabular-nums"
-            >
-              {draft.stock}
-            </span>
+            <input
+              id="product-stock"
+              inputMode="numeric"
+              autoComplete="off"
+              aria-label="Stock"
+              value={draft.stock}
+              onChange={(event) =>
+                onChange({ stock: stockDigitsFrom(event.target.value) })
+              }
+              placeholder="0"
+              className="w-14 min-w-0 bg-transparent text-center text-base font-bold text-foreground tabular-nums outline-none placeholder:text-muted-foreground"
+            />
             <button
               type="button"
               aria-label="Increase stock"
-              onClick={() => onChange({ stock: draft.stock + 1 })}
+              onClick={() => onChange({ stock: String(stock + 1) })}
               className="flex h-10 w-11 items-center justify-center rounded-sm bg-primary text-primary-foreground transition-colors outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <Plus className="size-4" strokeWidth={3} />

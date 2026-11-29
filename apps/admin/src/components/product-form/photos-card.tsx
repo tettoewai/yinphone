@@ -1,8 +1,7 @@
 import { Button } from "@workspace/ui/components/button"
 import { Input } from "@workspace/ui/components/input"
-import { cn } from "@workspace/ui/lib/utils"
 import { CloudUpload, FolderOpen, Info, TriangleAlert } from "lucide-react"
-import { useRef, useState } from "react"
+import { useState } from "react"
 
 import { FormCard } from "@/components/product-form/form-card"
 import { PhotoTile } from "@/components/product-form/photo-tile"
@@ -16,7 +15,6 @@ import {
 
 type PhotosCardProps = {
   photos: readonly ProductPhoto[]
-  onAddFiles: (files: readonly File[]) => void
   onAddUrl: (url: string) => void
   onRemove: (id: string) => void
   onReorder: (from: number, to: number) => void
@@ -27,32 +25,23 @@ type PhotosCardProps = {
 /**
  * Card 4: the dropzone, the grid of photos and the shop-card preview.
  *
- * Photos are stored as URLs, but there is no upload endpoint yet, so the
- * dropzone only previews a picked file locally — a "Add photo by URL" field is
- * how an image actually reaches the product. The card says so rather than
- * letting a picked file look saved.
+ * There is no upload endpoint yet, so file uploads are switched off for now —
+ * the dropzone stays visible but disabled and says "Coming soon". An "Add photo
+ * by URL" field is how an image actually reaches the product today.
  */
 export function PhotosCard({
   photos,
-  onAddFiles,
   onAddUrl,
   onRemove,
   onReorder,
   preview,
 }: PhotosCardProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [dragOver, setDragOver] = useState(false)
   const [dragIndex, setDragIndex] = useState<number | null>(null)
   const [urlValue, setUrlValue] = useState("")
   const [urlError, setUrlError] = useState<string | null>(null)
 
   const full = photos.length >= MAX_PHOTOS
   const localOnly = photos.filter((photo) => !isSavedPhoto(photo)).length
-
-  function pick(list: FileList | null) {
-    if (!list) return
-    onAddFiles([...list])
-  }
 
   function submitUrl() {
     const value = urlValue.trim()
@@ -84,22 +73,7 @@ export function PhotosCard({
       step={4}
       title={`ဓာတ်ပုံများ • Photos (${photos.length}/${MAX_PHOTOS})`}
     >
-      <div
-        onDragOver={(event) => {
-          event.preventDefault()
-          if (!full) setDragOver(true)
-        }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={(event) => {
-          event.preventDefault()
-          setDragOver(false)
-          if (!full) pick(event.dataTransfer.files)
-        }}
-        className={cn(
-          "flex flex-col items-center gap-2 rounded-lg border-2 border-dashed bg-background px-5 py-7 text-center transition-colors",
-          dragOver ? "border-primary" : "border-border"
-        )}
-      >
+      <div className="flex flex-col items-center gap-2 rounded-lg border-2 border-dashed border-border bg-background px-5 py-7 text-center">
         <span className="flex size-12 items-center justify-center rounded-xl bg-secondary">
           <CloudUpload className="size-[22px] text-primary" strokeWidth={2.2} />
         </span>
@@ -108,32 +82,18 @@ export function PhotosCard({
           ဓာတ်ပုံများ ဆွဲချထည့်ပါ
         </div>
         <div className="text-xs text-muted-foreground">
-          Drag &amp; drop • JPG, PNG, WebP • ≤ 5 MB each
+          JPG, PNG, WebP • Coming soon
         </div>
 
         <Button
           variant="secondary"
-          onClick={() => inputRef.current?.click()}
-          disabled={full}
+          disabled
+          title="Coming soon"
           className="mt-1 min-h-11 gap-1.5 px-5 text-sm font-bold"
         >
           <FolderOpen className="size-[15px]" strokeWidth={3.2} />
-          {full ? "Photo limit reached" : "Choose files"}
+          {full ? "Photo limit reached" : "Coming soon"}
         </Button>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          multiple
-          hidden
-          aria-label="Choose product photos"
-          onChange={(event) => {
-            pick(event.target.files)
-            // Clearing the value lets the same file be picked again after a
-            // removal, which the browser would otherwise ignore.
-            event.target.value = ""
-          }}
-        />
       </div>
 
       <form
@@ -207,8 +167,8 @@ export function PhotosCard({
           />
           <span>
             {localOnly} file{localOnly === 1 ? "" : "s"} picked in this browser
-            will not be saved — photo uploads are not connected yet. Add a photo
-            URL to keep an image with the product.
+            will not be saved — photo uploads are coming soon. Add a photo URL
+            to keep an image with the product.
           </span>
         </div>
       ) : null}

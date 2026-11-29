@@ -1,6 +1,6 @@
 import { Button } from "@workspace/ui/components/button"
 import { Plus } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 
 import { useSession } from "@/auth/session-context"
 import { AdminPageHeader } from "@/components/admin-page-header"
@@ -34,6 +34,7 @@ import { formatClockTime } from "@/lib/yangon-time"
  * The shop profile, logo and opening hours are still local state: there is no
  * `GET/POST /api/settings` yet, so they start from the mocks in
  * `lib/settings.ts` and every edit lives here until "Save settings" is pressed.
+ * Logo uploads are disabled for now, so the logo stays the letter mark.
  * The team is real: it reads `GET /api/admin/staff`, and invites, role changes
  * and removals write through the API and refetch.
  *
@@ -44,36 +45,11 @@ export function SettingsPage() {
   const { user } = useSession()
   const { staff, error, loading, reload } = useStaff()
   const [shop, setShop] = useState<ShopInfo>(shopInfoFromMock)
-  const [logoUrl, setLogoUrl] = useState<string | null>(null)
   const [savedAt, setSavedAt] = useState<Date | null>(null)
   const [active, setActive] = useState<SettingsSection>("shop")
   const [locationOpen, setLocationOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
-
-  const logoUrls = useRef<string[]>([])
-
-  // A picked logo is an object URL owned by this page; without this the blob
-  // would stay alive for the whole tab session after navigating away.
-  useEffect(
-    () => () => {
-      for (const url of logoUrls.current) URL.revokeObjectURL(url)
-    },
-    []
-  )
-
-  function pickLogo(file: File) {
-    if (!file.type.startsWith("image/")) return
-
-    if (logoUrl) {
-      URL.revokeObjectURL(logoUrl)
-      logoUrls.current = logoUrls.current.filter((url) => url !== logoUrl)
-    }
-
-    const url = URL.createObjectURL(file)
-    logoUrls.current.push(url)
-    setLogoUrl(url)
-  }
 
   async function inviteMember(
     email: string,
@@ -176,11 +152,10 @@ export function SettingsPage() {
           <div className="flex flex-col gap-4">
             <ShopInfoCard
               info={shop}
-              logoUrl={logoUrl}
+              logoUrl={null}
               onChange={(patch) =>
                 setShop((current) => ({ ...current, ...patch }))
               }
-              onPickLogo={pickLogo}
               onSetLocation={() => setLocationOpen(true)}
             />
             <ShopHoursCard hours={SHOP_HOURS_MOCK} />

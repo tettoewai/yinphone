@@ -37,7 +37,7 @@ import {
 import { Link } from "@/i18n/navigation"
 import { createOrder } from "@/lib/api"
 import { channelSupportsPrefill, chatHref, type ChatChannel } from "@/lib/chat"
-import { formatDigits, formatPrice } from "@/lib/format"
+import { formatDigits, formatPrice, toAsciiDigits } from "@/lib/format"
 import { useClipboard } from "@/lib/use-clipboard"
 
 type ChannelOption = {
@@ -168,6 +168,17 @@ export default function OrderSummaryCard({
 
   const isPlaced = Boolean(placedCode)
   const isLocked = isPlaced || isPlacing
+
+  /**
+   * The quantity is typed as well as stepped. Anything outside 1–maxQty clamps,
+   * and digits from a Myanmar keyboard are read as the numbers they are.
+   */
+  function typeQty(raw: string) {
+    const digits = toAsciiDigits(raw).replace(/\D/g, "")
+    if (digits === "") return
+
+    setQty(clampQty(Number(digits), maxQty))
+  }
 
   // Only a confirmed order has a code; a guess would not match the database.
   const message = buildOrderMessage(draft, {
@@ -317,12 +328,22 @@ export default function OrderSummaryCard({
           >
             <Minus className="size-[17px]" strokeWidth={2.82} />
           </button>
-          <div
-            aria-live="polite"
-            className="w-8 text-center text-base font-bold text-foreground"
-          >
+          <input
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            autoComplete="off"
+            value={formatDigits(qty, locale)}
+            onChange={(event) => typeQty(event.target.value)}
+            onFocus={(event) => event.target.select()}
+            disabled={isLocked}
+            aria-label={common("quantity")}
+            className="w-9 bg-transparent p-0 text-center text-base font-bold text-foreground tabular-nums outline-none disabled:opacity-50"
+          />
+          {/* The input announces on typing; this keeps +/- changes announced too. */}
+          <span aria-live="polite" className="sr-only">
             {formatDigits(qty, locale)}
-          </div>
+          </span>
           <button
             type="button"
             onClick={() => setQty((value) => clampQty(value + 1, maxQty))}
