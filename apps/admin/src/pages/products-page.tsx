@@ -21,9 +21,8 @@ import { RequestError } from "@/components/states/request-error"
 import { useCategories } from "@/hooks/use-categories"
 import { useProductList } from "@/hooks/use-products"
 import { ApiError, productsApi } from "@/lib/api"
-import { pageCountFor } from "@/lib/paging"
+import { DEFAULT_PAGE_SIZE, pageCountFor, type PageSize } from "@/lib/paging"
 import {
-  PRODUCTS_PAGE_SIZE,
   UNDO_SECONDS,
   type ProductCategory,
   type ProductChange,
@@ -52,6 +51,7 @@ export function ProductsPage() {
   const [visibility, setVisibility] = useState<VisibilityFilter>("active")
   const [sort, setSort] = useState<ProductSort>("default")
   const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState<PageSize>(DEFAULT_PAGE_SIZE)
   const [change, setChange] = useState<ProductChange | null>(null)
   const [hideTarget, setHideTarget] = useState<ProductSummary | null>(null)
   const [pending, setPending] = useState(false)
@@ -70,7 +70,7 @@ export function ProductsPage() {
     visibility,
     sort,
     page,
-    pageSize: PRODUCTS_PAGE_SIZE,
+    pageSize,
   })
 
   // The dropdown reads the real categories, so a new one shows up here at once.
@@ -88,7 +88,7 @@ export function ProductsPage() {
   const counts = list?.counts ?? EMPTY_COUNTS
   const pageTotal = list?.total ?? 0
   const scopeTotal = counts.in + counts.low + counts.out
-  const pageCount = pageCountFor(pageTotal, PRODUCTS_PAGE_SIZE)
+  const pageCount = pageCountFor(pageTotal, pageSize)
   const rows = list?.items ?? []
   const busy = pending || refreshing
 
@@ -136,6 +136,11 @@ export function ProductsPage() {
   /** Stay inside the pages the current result actually has. */
   function changePage(value: number) {
     setPage(Math.min(Math.max(1, value), pageCount))
+  }
+
+  function changePageSize(value: PageSize) {
+    setPageSize(value)
+    setPage(1)
   }
 
   /** Runs a write, reports a failure, then refetches whatever the list is. */
@@ -271,7 +276,7 @@ export function ProductsPage() {
             onRetry={reload}
           />
         ) : loading ? (
-          <TableSkeleton rows={PRODUCTS_PAGE_SIZE} className="rounded-lg" />
+          <TableSkeleton rows={pageSize} className="rounded-lg" />
         ) : rows.length === 0 ? (
           hasFilters ? (
             <ProductsListEmpty onClear={clearFilters} />
@@ -294,10 +299,11 @@ export function ProductsPage() {
             </div>
             <ProductsPagination
               page={page}
-              pageSize={PRODUCTS_PAGE_SIZE}
+              pageSize={pageSize}
               total={pageTotal}
               pageCount={pageCount}
               onPageChange={changePage}
+              onPageSizeChange={changePageSize}
             />
           </section>
         )}

@@ -35,6 +35,12 @@ export type ProductPhoto = {
 export type ProductDraft = {
   nameMy: string
   nameEn: string
+  /**
+   * The storefront URL segment, and empty means "derive it from the English
+   * name". Only the create form offers this: once a product exists the URL is
+   * what shared links and saved favourites point at, so edit mode locks it.
+   */
+  slug: string
   /** Category **id**, or `""` before one is chosen. */
   category: string
   /** Digits only; `formatPriceDigits` adds the grouping. */
@@ -91,6 +97,54 @@ export function missingFields(draft: ProductDraft): DraftField[] {
 }
 
 /**
+ * The API's own derivation (`apps/api/src/admin/slug.ts`): Latin letters and
+ * digits survive, everything else collapses to a hyphen. NFKD lets "Café"
+ * become "cafe", and the 100-character cap matches the server.
+ */
+export function slugifyProduct(text: string) {
+  return text
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 100)
+    .replace(/-+$/g, "")
+}
+
+/**
+ * What the field accepts while it is typed: lowercase letters, digits and
+ * hyphens. A trailing hyphen is kept so "silk-blend" can be typed a piece at a
+ * time; `normalizeSlug` trims it before the value reaches the API.
+ */
+export function sanitizeSlugInput(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+/, "")
+    .slice(0, 100)
+}
+
+/** The slug exactly as it will be stored: no surrounding whitespace or hyphens. */
+export function normalizeSlug(value: string) {
+  return value.trim().replace(/^-+|-+$/g, "")
+}
+
+/**
+ * The URL the product would get if it were saved now: the typed slug, else the
+ * one the API derives from the English name (then the Myanmar name), else the
+ * server's `product` fallback. Used as the field's placeholder so the admin can
+ * see the URL before a single keystroke.
+ */
+export function effectiveSlug(draft: ProductDraft) {
+  return (
+    normalizeSlug(draft.slug) ||
+    slugifyProduct(draft.nameEn) ||
+    slugifyProduct(draft.nameMy) ||
+    "product"
+  )
+}
+
+/**
  * Whether the user has typed anything yet. The unsaved-changes strip and the
  * Discard action are both keyed off this rather than off a comparison with the
  * seed, so discarding really does leave a blank editor.
@@ -99,6 +153,7 @@ export function isDraftBlank(draft: ProductDraft) {
   return (
     draft.nameMy.trim() === "" &&
     draft.nameEn.trim() === "" &&
+    draft.slug.trim() === "" &&
     draft.category === "" &&
     draft.price === "" &&
     draft.stock === "" &&
@@ -147,6 +202,7 @@ export function createBlankDraft(): ProductDraft {
   return {
     nameMy: "",
     nameEn: "",
+    slug: "",
     category: "",
     price: "",
     stock: "",
@@ -163,6 +219,7 @@ export function draftFromProduct(product: AdminProductDetail): ProductDraft {
   return {
     nameMy: product.nameMy,
     nameEn: product.nameEn,
+    slug: product.slug,
     category: product.category.id,
     price: String(product.priceMmk),
     stock: String(product.stock),
@@ -184,11 +241,21 @@ export function draftFromProduct(product: AdminProductDetail): ProductDraft {
  * The create body, also used for `PATCH` — sending every field is the same as
  * sending only the changed ones, and it keeps the mapping in one place. Images
  * are a full replacement: the draft's grid is exactly what the product keeps.
+ *
+ * `slug` is only sent when the product is being created: the editor locks it
+ * afterwards, and an update that omitted it leaves the stored URL untouched.
+ * An empty slug is left out too, so the API derives one from the names.
  */
-export function draftToBody(draft: ProductDraft): CreateProductBody {
+export function draftToBody(
+  draft: ProductDraft,
+  options: { includeSlug?: boolean } = {}
+): CreateProductBody {
+  const slug = options.includeSlug ? normalizeSlug(draft.slug) : ""
+
   return {
     nameMy: draft.nameMy.trim(),
     nameEn: draft.nameEn.trim(),
+    ...(slug ? { slug } : {}),
     descriptionMy: draft.descriptionMy.trim(),
     descriptionEn: draft.descriptionEn.trim(),
     priceMmk: Number(draft.price),

@@ -40,6 +40,10 @@ type EditState = { id: string | null; draft: ProductDraft }
  * posts `POST /api/admin/products` or `PATCH /api/admin/products/:id` and then
  * returns to the list.
  *
+ * The storefront URL is the one field that differs between the modes: the add
+ * form may set it (empty means "let the API derive it"), while the edit form
+ * shows the stored slug read-only — it is what already-shared links point at.
+ *
  * Photos are the one thing the API cannot take from this screen: there is no
  * upload endpoint, so file uploads are disabled for now (the dropzone says
  * "Coming soon") and only a pasted http(s) URL is saved. Blob URLs from an
@@ -173,7 +177,7 @@ export function ProductFormPage() {
     setSaveError(null)
 
     try {
-      const body = draftToBody(draft)
+      const body = draftToBody(draft, { includeSlug: !productId })
       if (productId) {
         await productsApi.update(productId, body)
       } else {
@@ -250,6 +254,7 @@ export function ProductFormPage() {
               <div className="flex flex-col gap-4">
                 <BasicInfoCard
                   {...handlers}
+                  isEdit={isEdit}
                   categories={categories ?? []}
                   categoriesLoading={categoriesLoading}
                 />

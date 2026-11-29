@@ -79,7 +79,7 @@ export default async function OrderPage({
     : MIN_ORDER_QTY
 
   return (
-    <div className="mx-auto w-full max-w-md min-w-0 flex-1 bg-background font-body">
+    <div className="mx-auto w-full max-w-md min-w-0 flex-1 bg-background font-body md:max-w-lg">
       <OrderConfirmHeader
         productSlug={detail.id}
         title={detail.title}

@@ -28,7 +28,7 @@ export default function OrderBar({
     "flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-md text-[15px] font-bold transition-colors"
 
   return (
-    <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-border bg-card px-4 py-3">
+    <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-border bg-card px-4 py-3 md:px-6 lg:px-8">
       <div className="shrink-0">
         <div className="text-xs leading-none text-muted-foreground">
           {t("total")}

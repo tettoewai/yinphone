@@ -7,6 +7,13 @@
  * string and the slices here stop being used.
  */
 
+/** Rows-per-page choices offered in the list footers. */
+export const PAGE_SIZES = [10, 25, 50] as const
+
+export type PageSize = (typeof PAGE_SIZES)[number]
+
+export const DEFAULT_PAGE_SIZE: PageSize = 10
+
 export function paginate<T>(
   items: readonly T[],
   page: number,

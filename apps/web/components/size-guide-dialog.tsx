@@ -72,7 +72,7 @@ export default function SizeGuideDialog({
   return (
     <BottomSheet title={t("title")} description={t("unit")} onClose={onClose}>
       <div className="px-4 pb-4">
-        <div className="overflow-hidden rounded-md border border-border">
+        <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-secondary text-left">

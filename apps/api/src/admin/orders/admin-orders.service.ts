@@ -1,5 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 
+import type { Prisma } from '../../generated/prisma/client.js';
 import type {
   OrderGetPayload,
   OrderWhereInput,
@@ -76,6 +81,35 @@ const ORDER_DETAIL_INCLUDE = {
     },
   },
 } as const;
+
+/**
+ * Statuses that hold their units against inventory. Confirming an order takes
+ * the units out of stock and they stay out through delivery; moving back to NEW
+ * or on to CANCELLED returns them. Stock follows the *transition*, not the
+ * absolute status, so `CONFIRMED → DELIVERED` leaves it alone and replaying the
+ * same status is a no-op.
+ */
+const STOCK_HELD_STATUSES: ReadonlySet<OrderStatus> = new Set([
+  'CONFIRMED',
+  'DELIVERED',
+]);
+
+function holdsStock(status: OrderStatus) {
+  return STOCK_HELD_STATUSES.has(status);
+}
+
+/** Units per product, summed across sizes — stock is tracked per product. */
+function unitsByProduct(
+  items: readonly { productId: string; quantity: number }[],
+) {
+  const units = new Map<string, number>();
+
+  for (const item of items) {
+    units.set(item.productId, (units.get(item.productId) ?? 0) + item.quantity);
+  }
+
+  return units;
+}
 
 type OrderSummaryRow = OrderGetPayload<{ select: typeof ORDER_SUMMARY_SELECT }>;
 
@@ -237,22 +271,87 @@ export class AdminOrdersService {
   }
 
   async updateStatus(code: string, input: UpdateOrderStatusInput) {
-    const existing = await this.prisma.order.findUnique({
-      where: { code },
-      select: { id: true },
-    });
+    // Status and stock move together or not at all: a partial write would leave
+    // the two disagreeing about whether the order's units are sold.
+    await this.prisma.$transaction(async (tx) => {
+      const existing = await tx.order.findUnique({
+        where: { code },
+        select: {
+          id: true,
+          status: true,
+          items: { select: { productId: true, quantity: true } },
+        },
+      });
 
-    if (!existing) {
-      throw new NotFoundException(`Order "${code}" was not found`);
-    }
+      if (!existing) {
+        throw new NotFoundException(`Order "${code}" was not found`);
+      }
 
-    // Any status is accepted: staff correct data by hand too, and the admin
-    // screen already limits the offered transitions to the happy path + cancel.
-    await this.prisma.order.update({
-      where: { id: existing.id },
-      data: { status: input.status },
+      // Replaying the current status must not move stock twice (e.g. the undo
+      // banner patching CONFIRMED back when it is already CONFIRMED).
+      if (existing.status !== input.status) {
+        const units = unitsByProduct(existing.items);
+
+        if (holdsStock(input.status) && !holdsStock(existing.status)) {
+          await this.takeStock(tx, units);
+        } else if (!holdsStock(input.status) && holdsStock(existing.status)) {
+          await this.returnStock(tx, units);
+        }
+
+        // Any status is accepted: staff correct data by hand too, and the admin
+        // screen already limits the offered transitions to the happy path + cancel.
+        await tx.order.update({
+          where: { id: existing.id },
+          data: { status: input.status },
+        });
+      }
     });
 
     return this.findByCode(code);
+  }
+
+  /**
+   * Takes the ordered units out of stock. Each decrement is conditional on the
+   * stock still being there, so two confirmations racing for the last unit
+   * cannot both succeed — the loser throws, rolling the whole transaction back.
+   */
+  private async takeStock(
+    tx: Prisma.TransactionClient,
+    units: ReadonlyMap<string, number>,
+  ) {
+    const products = await tx.product.findMany({
+      where: { id: { in: [...units.keys()] } },
+      select: { id: true, nameEn: true, stock: true },
+    });
+    const byId = new Map(products.map((product) => [product.id, product]));
+
+    for (const [productId, quantity] of units) {
+      const { count } = await tx.product.updateMany({
+        where: { id: productId, stock: { gte: quantity } },
+        data: { stock: { decrement: quantity } },
+      });
+
+      if (count === 0) {
+        const name = byId.get(productId)?.nameEn ?? productId;
+        const available = byId.get(productId)?.stock ?? 0;
+
+        throw new ConflictException(
+          `Not enough stock for ${name}: need ${quantity}, have ${available}.`,
+        );
+      }
+    }
+  }
+
+  /** Puts the units back — used by cancelling and by undoing a confirmation. */
+  private async returnStock(
+    tx: Prisma.TransactionClient,
+    units: ReadonlyMap<string, number>,
+  ) {
+    for (const [productId, quantity] of units) {
+      await tx.product.updateMany({
+        where: { id: productId },
+        data: { stock: { increment: quantity } },
+      });
+    }
   }
 }

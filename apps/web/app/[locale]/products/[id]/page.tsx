@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .slice(0, 4)
 
   return (
-    <div className="mx-auto w-full max-w-md min-w-0 flex-1 bg-background font-body">
+    <div className="mx-auto w-full max-w-7xl min-w-0 flex-1 bg-background font-body">
       <ProductDetailView detail={detail} related={related} />
     </div>
   )

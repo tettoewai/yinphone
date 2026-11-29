@@ -159,7 +159,11 @@ category select reads `GET /api/admin/categories`, and `sizes` is the S/M/L/XL
 chip row (all off means one-size). Images are a full replacement: the editor
 sends the ordered grid it shows, so removing a photo removes it from the
 product. Image uploads are disabled for now — the dropzone stays visible but
-says “Coming soon” — so a pasted http(s) URL is what saves an image.
+says “Coming soon” — so a pasted http(s) URL is what saves an image. The
+storefront URL is an optional field in the create form: left empty it is derived
+from the English name (the field previews the result), and a typed value is sent
+as the product's `slug`. Edit mode shows the stored slug read-only, because
+shared links and saved favourites point at it.
 
 `/categories` creates, renames and deletes through the API; dragging a row
 writes the new `sortOrder` for every row that moved. Delete stays disabled while

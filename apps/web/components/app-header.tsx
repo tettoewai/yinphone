@@ -34,7 +34,7 @@ export default function AppHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 md:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 md:grid-cols-[1fr_auto_1fr] md:px-6 lg:px-8">
           <Link
             href="/"
             aria-label={common("home")}
@@ -46,7 +46,10 @@ export default function AppHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          <nav
+            aria-label="Main"
+            className="hidden items-center gap-5 md:flex lg:gap-8"
+          >
             {NAV.map(({ href, key }) => (
               <Link
                 key={href}

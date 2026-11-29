@@ -2,8 +2,15 @@
 
 import { X } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useEffect, type ReactNode } from "react"
+import type { ReactNode } from "react"
 
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from "@workspace/ui/components/sheet"
 import { cn } from "@workspace/ui/lib/utils"
 
 type BottomSheetProps = {
@@ -16,8 +23,11 @@ type BottomSheetProps = {
 }
 
 /**
- * Mobile bottom sheet used by the menu, filters and size guide. Handles the
- * overlay, Escape key and body scroll lock so each caller only owns content.
+ * The menu, filters and size guide all open through this. Built on the shared
+ * shadcn `Sheet`, so the overlay, focus trap, Escape key and body scroll lock
+ * come from the primitive. On phones it is a bottom sheet; from `sm` up the
+ * same surface centres as a dialog so it never pins to the bottom of a desktop
+ * viewport. Callers only own the content.
  */
 export default function BottomSheet({
   title,
@@ -29,61 +39,45 @@ export default function BottomSheet({
 }: BottomSheetProps) {
   const t = useTranslations("Common")
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
-    }
-    document.addEventListener("keydown", onKeyDown)
-
-    return () => {
-      document.removeEventListener("keydown", onKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [onClose])
-
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
-      <div
-        aria-hidden
-        onClick={onClose}
-        className="absolute inset-0 bg-foreground/40"
-      />
-
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
+    <Sheet
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose()
+      }}
+    >
+      <SheetContent
+        side="bottom"
+        showCloseButton={false}
         className={cn(
-          "relative flex max-h-[88svh] w-full max-w-md flex-col overflow-hidden rounded-t-lg border border-border bg-card",
+          "max-h-[88svh] gap-0 overflow-hidden p-0 sm:max-h-[85svh]",
           className
         )}
       >
-        <div className="flex justify-center pt-2 pb-1" aria-hidden="true">
+        <div
+          className="flex justify-center pt-2 pb-1 sm:hidden"
+          aria-hidden="true"
+        >
           <div className="h-1 w-10 rounded-sm bg-muted" />
         </div>
 
         <div className="flex items-center justify-between gap-2 px-4 py-2">
           <div className="min-w-0">
-            <div className="font-body text-base leading-[1.7] font-bold text-foreground">
+            <SheetTitle className="font-body text-base leading-[1.7] font-bold">
               {title}
-            </div>
+            </SheetTitle>
             {description ? (
-              <div className="-mt-1 text-xs text-muted-foreground">
+              <SheetDescription className="-mt-1 text-xs">
                 {description}
-              </div>
+              </SheetDescription>
             ) : null}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
+          <SheetClose
             aria-label={t("closeDialog", { title })}
-            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center"
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
-            <X className="size-5 text-muted-foreground" strokeWidth={2.4} />
-          </button>
+            <X className="size-5" strokeWidth={2.4} />
+          </SheetClose>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
@@ -91,7 +85,7 @@ export default function BottomSheet({
         {footer ? (
           <div className="border-t border-border p-4">{footer}</div>
         ) : null}
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }

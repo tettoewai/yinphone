@@ -18,12 +18,8 @@ import {
   type AdminOrderDetail,
   type AdminOrderPage,
 } from "@/lib/api"
-import type {
-  ChannelSlug,
-  DateRangeKey,
-  OrderStatus,
-  PageSize,
-} from "@/lib/orders"
+import type { ChannelSlug, DateRangeKey, OrderStatus } from "@/lib/orders"
+import type { PageSize } from "@/lib/paging"
 
 /** Typing a search should not fire a request per keystroke. */
 const QUERY_DEBOUNCE_MS = 250

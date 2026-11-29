@@ -1,4 +1,8 @@
-import { BadRequestException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { CreateOrderInput } from '../../orders/dto/create-order.schema.js';
@@ -7,12 +11,26 @@ import type { PrismaService } from '../../prisma/prisma.service.js';
 import { AdminOrdersService } from './admin-orders.service.js';
 
 function createPrismaMock() {
-  return {
+  const prisma = {
     order: {
       findUnique: vi.fn(),
       count: vi.fn(),
+      update: vi.fn(),
     },
+    product: {
+      findMany: vi.fn(),
+      updateMany: vi.fn(),
+    },
+    $transaction: vi.fn(),
   };
+
+  // Run the interactive-transaction callback against the same mock, so
+  // assertions see the calls the service makes inside `tx`.
+  prisma.$transaction.mockImplementation(
+    (callback: (tx: typeof prisma) => Promise<unknown>) => callback(prisma),
+  );
+
+  return prisma;
 }
 
 function createOrdersMock() {
@@ -98,6 +116,151 @@ describe('AdminOrdersService', () => {
         createService(prisma, orders).create(input),
       ).rejects.toBeInstanceOf(BadRequestException);
       expect(prisma.order.findUnique).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('updateStatus', () => {
+    /** Wires the transaction read and the `findByCode` read that follows it. */
+    function mockOrder(
+      prisma: ReturnType<typeof createPrismaMock>,
+      status: 'NEW' | 'CONFIRMED' | 'DELIVERED' | 'CANCELLED',
+      items: { productId: string; quantity: number }[],
+    ) {
+      prisma.order.findUnique
+        .mockResolvedValueOnce({ id: 'o1', status, items })
+        .mockResolvedValueOnce(detailRow);
+      prisma.order.count.mockResolvedValue(0);
+    }
+
+    it('takes the ordered units out of stock when an order is confirmed', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      mockOrder(prisma, 'NEW', [
+        { productId: 'p1', quantity: 2 },
+        { productId: 'p1', quantity: 1 },
+        { productId: 'p2', quantity: 1 },
+      ]);
+      prisma.product.findMany.mockResolvedValue([
+        { id: 'p1', nameEn: 'Dress', stock: 10 },
+        { id: 'p2', nameEn: 'Bag', stock: 4 },
+      ]);
+      prisma.product.updateMany.mockResolvedValue({ count: 1 });
+
+      await createService(prisma, orders).updateStatus('YP-2026-0001', {
+        status: 'CONFIRMED',
+      });
+
+      // Two lines of p1 are summed into one decrement.
+      expect(prisma.product.updateMany).toHaveBeenCalledWith({
+        where: { id: 'p1', stock: { gte: 3 } },
+        data: { stock: { decrement: 3 } },
+      });
+      expect(prisma.product.updateMany).toHaveBeenCalledWith({
+        where: { id: 'p2', stock: { gte: 1 } },
+        data: { stock: { decrement: 1 } },
+      });
+      expect(prisma.order.update).toHaveBeenCalledWith({
+        where: { id: 'o1' },
+        data: { status: 'CONFIRMED' },
+      });
+    });
+
+    it('leaves stock alone when a confirmed order is delivered', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      mockOrder(prisma, 'CONFIRMED', [{ productId: 'p1', quantity: 2 }]);
+
+      await createService(prisma, orders).updateStatus('YP-2026-0001', {
+        status: 'DELIVERED',
+      });
+
+      expect(prisma.product.updateMany).not.toHaveBeenCalled();
+      expect(prisma.order.update).toHaveBeenCalledWith({
+        where: { id: 'o1' },
+        data: { status: 'DELIVERED' },
+      });
+    });
+
+    it('returns the units when a confirmation is undone back to NEW', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      mockOrder(prisma, 'CONFIRMED', [{ productId: 'p1', quantity: 2 }]);
+      prisma.product.updateMany.mockResolvedValue({ count: 1 });
+
+      await createService(prisma, orders).updateStatus('YP-2026-0001', {
+        status: 'NEW',
+      });
+
+      expect(prisma.product.updateMany).toHaveBeenCalledWith({
+        where: { id: 'p1' },
+        data: { stock: { increment: 2 } },
+      });
+      expect(prisma.order.update).toHaveBeenCalledWith({
+        where: { id: 'o1' },
+        data: { status: 'NEW' },
+      });
+    });
+
+    it('returns the units when a confirmed order is cancelled', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      mockOrder(prisma, 'CONFIRMED', [{ productId: 'p1', quantity: 3 }]);
+      prisma.product.updateMany.mockResolvedValue({ count: 1 });
+
+      await createService(prisma, orders).updateStatus('YP-2026-0001', {
+        status: 'CANCELLED',
+      });
+
+      expect(prisma.product.updateMany).toHaveBeenCalledWith({
+        where: { id: 'p1' },
+        data: { stock: { increment: 3 } },
+      });
+    });
+
+    it('refuses to confirm when stock is short, leaving the order unchanged', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      mockOrder(prisma, 'NEW', [{ productId: 'p1', quantity: 5 }]);
+      prisma.product.findMany.mockResolvedValue([
+        { id: 'p1', nameEn: 'Dress', stock: 2 },
+      ]);
+      prisma.product.updateMany.mockResolvedValue({ count: 0 });
+
+      await expect(
+        createService(prisma, orders).updateStatus('YP-2026-0001', {
+          status: 'CONFIRMED',
+        }),
+      ).rejects.toBeInstanceOf(ConflictException);
+
+      expect(prisma.order.update).not.toHaveBeenCalled();
+      // The transaction threw, so `findByCode` never ran.
+      expect(prisma.order.findUnique).toHaveBeenCalledTimes(1);
+    });
+
+    it('does nothing when the status is unchanged', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      mockOrder(prisma, 'CONFIRMED', [{ productId: 'p1', quantity: 2 }]);
+
+      await createService(prisma, orders).updateStatus('YP-2026-0001', {
+        status: 'CONFIRMED',
+      });
+
+      expect(prisma.product.updateMany).not.toHaveBeenCalled();
+      expect(prisma.order.update).not.toHaveBeenCalled();
+    });
+
+    it('throws NotFoundException for unknown codes', async () => {
+      const prisma = createPrismaMock();
+      const orders = createOrdersMock();
+      prisma.order.findUnique.mockResolvedValue(null);
+
+      await expect(
+        createService(prisma, orders).updateStatus('YP-9999-0001', {
+          status: 'CONFIRMED',
+        }),
+      ).rejects.toBeInstanceOf(NotFoundException);
+      expect(prisma.order.update).not.toHaveBeenCalled();
     });
   });
 });

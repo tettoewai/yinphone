@@ -78,8 +78,5 @@ export type ProductChange =
   | { kind: "hidden"; id: string; name: string }
   | { kind: "duplicated"; id: string; name: string }
 
-/** Rows per page in the design's footer ("1–5 of 24 • Page 1/5"). */
-export const PRODUCTS_PAGE_SIZE = 5
-
 /** Undo window after hiding or duplicating, matching the orders screen. */
 export const UNDO_SECONDS = 10

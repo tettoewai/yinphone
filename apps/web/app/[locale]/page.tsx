@@ -66,8 +66,7 @@ export default async function Page() {
     toCatalogCategory(category, locale)
   )
 
-  // The story band still reuses a catalogue photo so it can never ship empty.
-  const storyImage = featured[2] ?? featured[0] ?? more[0]
+  const storyImage = "/our-story.webp"
 
   return (
     <div className="flex w-full flex-1 flex-col bg-background font-body">
@@ -156,9 +155,7 @@ export default async function Page() {
         </section>
       ) : null}
 
-      {storyImage ? (
-        <BrandStory image={storyImage.image} alt={storyImage.alt} />
-      ) : null}
+      {storyImage ? <BrandStory image={storyImage} alt="Our story" /> : null}
 
       <div className="pb-4">
         <TrustStrip />

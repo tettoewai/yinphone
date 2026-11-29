@@ -11,7 +11,12 @@ import { Link } from "react-router-dom"
 import { Field, TextField } from "@/components/field"
 import { FormCard } from "@/components/product-form/form-card"
 import type { AdminProductCategory } from "@/lib/api"
-import type { DraftField, ProductDraft } from "@/lib/product-form"
+import {
+  effectiveSlug,
+  sanitizeSlugInput,
+  type DraftField,
+  type ProductDraft,
+} from "@/lib/product-form"
 import { ROUTES } from "@/lib/routes"
 
 type BasicInfoCardProps = {
@@ -19,22 +24,27 @@ type BasicInfoCardProps = {
   categories: readonly AdminProductCategory[]
   /** True while the category list is still arriving. */
   categoriesLoading?: boolean
+  /** Edit mode shows the stored URL read-only; only a new product may set one. */
+  isEdit: boolean
   onChange: (patch: Partial<ProductDraft>) => void
   errorFor: (field: DraftField) => string | undefined
   onBlurField: (field: DraftField) => void
 }
 
 /**
- * Card 1: both names and the category the storefront files the product under.
+ * Card 1: both names, the storefront URL and the category the storefront files
+ * the product under.
  *
  * The options are the shop's real categories (`GET /api/admin/categories`), and
  * the draft keeps the category **id** because that is what the product body
- * takes.
+ * takes. The slug is editable only while creating: it is the product's URL, so
+ * renaming a product afterwards must not break links that were already shared.
  */
 export function BasicInfoCard({
   draft,
   categories,
   categoriesLoading = false,
+  isEdit,
   onChange,
   errorFor,
   onBlurField,
@@ -70,6 +80,24 @@ export function BasicInfoCard({
         onBlur={() => onBlurField("nameEn")}
         placeholder="Cotton Midi Dress"
         error={errorFor("nameEn")}
+      />
+
+      <TextField
+        id="product-slug"
+        label="လင့်ခ်"
+        labelEn="URL"
+        aside={isEdit ? "Fixed" : "Optional"}
+        value={draft.slug}
+        onChange={(value) => onChange({ slug: sanitizeSlugInput(value) })}
+        placeholder={effectiveSlug(draft)}
+        prefix="/products/"
+        autoComplete="off"
+        readOnly={isEdit}
+        hint={
+          isEdit
+            ? "Locked after creation — shared links and saved favourites point here."
+            : "Leave empty to build it from the English name. It locks once the product is created."
+        }
       />
 
       <Field

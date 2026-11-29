@@ -41,7 +41,7 @@ export default function ProductGallery({
             alt={alt}
             width={720}
             height={900}
-            sizes="(min-width: 448px) 448px, 100vw"
+            sizes="(min-width: 1024px) 47vw, (min-width: 768px) 48vw, 100vw"
             priority
             className="aspect-[4/5] w-full object-cover"
           />

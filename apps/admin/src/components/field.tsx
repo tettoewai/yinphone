@@ -87,10 +87,13 @@ type TextFieldProps = {
   type?: "text" | "email"
   autoComplete?: string
   placeholder?: string
+  /** Fixed leading text in the well, e.g. the product URL's `/products/`. */
+  prefix?: ReactNode
   aside?: ReactNode
   hint?: string
   error?: string
   disabled?: boolean
+  readOnly?: boolean
 }
 
 export function TextField({
@@ -103,10 +106,12 @@ export function TextField({
   type = "text",
   autoComplete,
   placeholder,
+  prefix,
   aside,
   hint,
   error,
   disabled,
+  readOnly,
 }: TextFieldProps) {
   return (
     <Field
@@ -120,6 +125,11 @@ export function TextField({
       <div
         className={cn(inputShell, error ? "border-accent" : "border-border")}
       >
+        {prefix ? (
+          <span className="shrink-0 font-body text-sm text-muted-foreground select-none">
+            {prefix}
+          </span>
+        ) : null}
         <input
           id={id}
           type={type}
@@ -129,9 +139,10 @@ export function TextField({
           autoComplete={autoComplete}
           placeholder={placeholder}
           disabled={disabled}
+          readOnly={readOnly}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-message` : undefined}
-          className={inputText}
+          className={cn(inputText, readOnly && "text-muted-foreground")}
         />
       </div>
     </Field>

@@ -47,7 +47,7 @@ export default function ProductDetailHeader({
   }
 
   return (
-    <header className="flex items-center justify-between border-b border-border bg-background/95 px-3 py-2">
+    <header className="flex items-center justify-between border-b border-border bg-background/95 px-3 py-2 md:px-6 lg:px-8">
       <Link
         href="/catalog"
         aria-label={t("backToCatalog")}

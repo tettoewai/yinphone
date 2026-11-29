@@ -7,21 +7,20 @@ import {
 } from "@workspace/ui/components/pagination"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { pageWindow } from "@/lib/paging"
+import { pageWindow, PAGE_SIZES, type PageSize } from "@/lib/paging"
 
 type ProductsPaginationProps = {
   page: number
-  pageSize: number
+  pageSize: PageSize
   total: number
   pageCount: number
   onPageChange: (page: number) => void
+  onPageSizeChange: (size: PageSize) => void
 }
 
 /**
- * The table footer from the design: "1–5 of 24 • Page 1/5" on the left, the
- * page window on the right.
+ * The table footer: rows-per-page on the left, the page window on the right.
  *
- * There is no page-size switcher because the design fixes five rows per page.
  * Paging is local state, not a URL, so the controls are real buttons rather
  * than anchors with an empty href.
  */
@@ -31,15 +30,31 @@ export function ProductsPagination({
   total,
   pageCount,
   onPageChange,
+  onPageSizeChange,
 }: ProductsPaginationProps) {
   const first = total === 0 ? 0 : (page - 1) * pageSize + 1
   const last = Math.min(page * pageSize, total)
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-3">
-      <p className="text-xs text-muted-foreground tabular-nums">
-        {first}–{last} of {total} • Page {page}/{pageCount}
-      </p>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span>Rows:</span>
+        {PAGE_SIZES.map((size) => (
+          <Button
+            key={size}
+            variant={size === pageSize ? "default" : "outline"}
+            size="sm"
+            aria-pressed={size === pageSize}
+            onClick={() => onPageSizeChange(size)}
+            className="min-h-9 rounded-sm px-3 font-bold"
+          >
+            {size}
+          </Button>
+        ))}
+        <span className="pl-2 tabular-nums">
+          {first}–{last} of {total} • Page {page}/{pageCount}
+        </span>
+      </div>
 
       <Pagination className="mx-0 w-auto justify-end">
         <PaginationContent>
