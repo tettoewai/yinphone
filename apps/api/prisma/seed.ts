@@ -44,6 +44,29 @@ const categories = [
     nameEn: 'Dresses & Sets',
     sortOrder: 3,
   },
+  // Added from the admin console and copied as-is so a fresh seed matches the
+  // live catalogue. Two rough edges came along with them: `tops-blouses` shares
+  // sortOrder 3 with `dresses-sets` (so that pair has no stable display order)
+  // and `coord-sets` still uses its slug as the English name. Fix both in the
+  // admin console first, then mirror the result here.
+  {
+    slug: 'tops-blouses',
+    nameMy: 'အင်္ကျီများ',
+    nameEn: 'Tops & Blouses',
+    sortOrder: 3,
+  },
+  {
+    slug: 'coord-sets',
+    nameMy: 'နှစ်ထည်တွဲ ဝတ်စုံ',
+    nameEn: 'coord-sets',
+    sortOrder: 6,
+  },
+  {
+    slug: 'pants-skirts',
+    nameMy: 'ဘောင်းဘီနှင့် စကတ်',
+    nameEn: 'Pants & Skirts',
+    sortOrder: 7,
+  },
 ];
 
 // ---------- Products ----------
@@ -59,6 +82,8 @@ type SeedProduct = {
   stock: number;
   /** Empty means one size fits all (e.g. longyi), not out of stock. */
   sizes: ProductSize[];
+  /** Omitted means active (`true`); retired products stay but are hidden. */
+  isActive?: boolean;
 };
 
 const products: SeedProduct[] = [
@@ -210,6 +235,21 @@ const products: SeedProduct[] = [
     priceMmk: 35000,
     stock: 6,
     sizes: ['S', 'M', 'L'],
+    // Retired in the admin console in favour of the v-neck cut below.
+    isActive: false,
+  },
+  {
+    slug: 'floral-v-neck-midi-dress',
+    category: 'dresses-sets',
+    nameMy: 'ပန်းပွင့် ဂါဝန်ရှည်',
+    nameEn: 'Floral V-Neck Midi Dress',
+    descriptionMy:
+      'ခါးစည်းကြိုးပါဝင်ပြီး အပြင်တွေသွားတဲ့အခါ ဝတ်လို့ကောင်းတဲ့ ပန်းပွင့်ဂါဝန်',
+    descriptionEn:
+      'A-line floral midi dress with a tie-waist detail for weekend outings.',
+    priceMmk: 35000,
+    stock: 17,
+    sizes: ['S', 'M', 'L'],
   },
   {
     slug: 'linen-wrap-dress',
@@ -245,18 +285,81 @@ const products: SeedProduct[] = [
     stock: 2,
     sizes: ['M', 'L', 'XL'],
   },
+
+  // Tops & blouses
+  {
+    slug: 'puff-sleeve-linen-blouse',
+    category: 'tops-blouses',
+    nameMy: 'လက်ဖောင်း လီနင်အင်္ကျီ',
+    nameEn: 'Puff-Sleeve Linen Blouse',
+    descriptionMy:
+      'နေ့စဉ်နှင့် ရုံးတက်ဝတ်ရန် သင့်တော်သော ပေါ့ပါးအေးမြသည့် လီနင်အင်္ကျီ',
+    descriptionEn:
+      'Lightweight, breathable linen blouse suitable for casual outings and office wear.',
+    priceMmk: 25000,
+    stock: 35,
+    sizes: ['S', 'M', 'L', 'XL'],
+  },
+  {
+    slug: 'ribbed-knit-crop-top',
+    category: 'tops-blouses',
+    nameMy: 'ခါးတို ချည်သားတီရှပ်',
+    nameEn: 'Ribbed Knit Crop Top',
+    descriptionMy:
+      'ဂျင်းဘောင်းဘီ၊ စကတ်တို့နှင့် တွဲဝတ်ရင် အရမ်းလိုက်တဲ့ ခါးတိုတီရှပ်',
+    descriptionEn:
+      'Stretchy ribbed crop top that pairs cleanly with high-waist trousers or skirts.',
+    priceMmk: 15000,
+    stock: 17,
+    sizes: ['S', 'M', 'L'],
+  },
+
+  // Co-ord sets
+  {
+    slug: 'batwing-top-wide-leg-pant-co-ord-set',
+    category: 'coord-sets',
+    nameMy: 'အင်္ကျီနှင့် ဘောင်းဘီပွ နှစ်ထည်တွဲ',
+    nameEn: 'Batwing Top & Wide-Leg Pant Co-ord Set',
+    descriptionMy:
+      'ဂျင်းဘောင်းဘီ၊ စကတ်တို့နှင့် တွဲဝတ်ရင် အရမ်းလှတဲ့ ခါးတိုတီရှပ်',
+    descriptionEn:
+      'Stretchy ribbed crop top that pairs cleanly with high-waist trousers or skirts.',
+    priceMmk: 15000,
+    stock: 50,
+    sizes: ['S', 'M', 'L'],
+  },
+
+  // Pants & skirts
+  {
+    slug: 'high-waist-wide-leg-trousers',
+    category: 'pants-skirts',
+    nameMy: 'ခါးမြင့် ဘောင်းဘီပွ',
+    nameEn: 'High-Waist Wide-Leg Trousers',
+    descriptionMy:
+      'အသားပျော့ပျောင်းပြီး ဝတ်ရသက်သောင့်သက်သာရှိတဲ့ ခါးမြင့်ဘောင်းဘီရှည်',
+    descriptionEn:
+      'Tailored high-rise wide-leg pants with a relaxed drape for daily wear.',
+    priceMmk: 28000,
+    stock: 30,
+    sizes: ['S', 'M', 'L', 'XL'],
+  },
 ];
 
 // ---------- Product images ----------
-// One photo per product, found by searching Pinterest for the product's Myanmar
-// name (see the board https://www.pinterest.com/cssaung/myanmar-dress/ for the
-// same look). Each pin belongs to the shop or photographer that posted it, so
-// these are third-party photos: fine for local demos, but NOT licensed for
-// production, and hotlinking i.pinimg.com is against Pinterest's terms.
+// Mostly one photo per product, found by searching Pinterest for the product's
+// Myanmar name (see the board https://www.pinterest.com/cssaung/myanmar-dress/
+// for the same look). Each pin belongs to the shop or photographer that posted
+// it, so these are third-party photos: fine for local demos, but NOT licensed
+// for production, and hotlinking i.pinimg.com is against Pinterest's terms.
 // Replace with the shop's own product photos before go-live.
 //
-// `hash` is the i.pinimg.com path; `altText` describes the garment in the photo.
-const PRODUCT_IMAGES: Record<string, { hash: string; altText: string }> = {
+// A `hash` is the i.pinimg.com path, expanded to a 736x URL; products whose
+// photos came from elsewhere (or that list several) use full `url` entries.
+// `altText` describes the garment in the photo.
+type SeedImage =
+  { hash: string; altText: string } | { url: string; altText?: string | null };
+
+const PRODUCT_IMAGES: Record<string, SeedImage | SeedImage[]> = {
   // Blouses
   'classic-cotton-yin-phone': {
     hash: 'f0/51/be/f051becc0fb4b560ab8042c8e4699e62',
@@ -322,17 +425,51 @@ const PRODUCT_IMAGES: Record<string, { hash: string; altText: string }> = {
     hash: '07/9c/bc/079cbcce9efa129c54b423a2664d85b3',
     altText: 'Maroon satin blouse with a gold acheik longyi for celebrations',
   },
+  'floral-v-neck-midi-dress': [
+    {
+      url: 'https://i.pinimg.com/736x/8e/5e/9a/8e5e9a842127e3772909c84ccdc008e9.jpg',
+    },
+    {
+      url: 'https://i.pinimg.com/1200x/a5/c0/33/a5c033afc6ce2e92c271c086bc86b92a.jpg',
+    },
+  ],
+
+  // Tops & blouses
+  'puff-sleeve-linen-blouse': {
+    url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE-2RuiMYwHR17HfwT6_TF0qjo4Qz6BA1fZkUkegb7iBLXCrxI_O4mlNI&s=10',
+  },
+  'ribbed-knit-crop-top': {
+    url: 'https://images.airspaceonline.com/photo/2620729010/f95b2ece-e5f1-4b80-8528-2301cbaeac31.webp',
+  },
+
+  // Co-ord sets
+  'batwing-top-wide-leg-pant-co-ord-set': {
+    url: 'https://i.pinimg.com/1200x/c1/73/99/c17399c3fd2c29005ba68420a6a0e7f7.jpg',
+  },
+
+  // Pants & skirts
+  'high-waist-wide-leg-trousers': [
+    {
+      url: 'https://i.pinimg.com/1200x/21/f4/bc/21f4bcfe3994e59a31a44ee4afa90ecd.jpg',
+    },
+    {
+      url: 'https://i.pinimg.com/736x/80/ca/83/80ca8349a3474a9850c3c6f5cbb8b8fe.jpg',
+    },
+  ],
 };
 
-function imagesFor(slug: string): { url: string; altText: string }[] {
-  const image = PRODUCT_IMAGES[slug];
-  if (!image) return [];
-  return [
-    {
-      url: `https://i.pinimg.com/736x/${image.hash}.jpg`,
-      altText: image.altText,
-    },
-  ];
+function imagesFor(slug: string): { url: string; altText: string | null }[] {
+  const entry = PRODUCT_IMAGES[slug];
+  if (!entry) return [];
+
+  return (Array.isArray(entry) ? entry : [entry]).map((image) =>
+    'hash' in image
+      ? {
+          url: `https://i.pinimg.com/736x/${image.hash}.jpg`,
+          altText: image.altText,
+        }
+      : { url: image.url, altText: image.altText ?? null },
+  );
 }
 
 // ---------- Order timestamps ----------
