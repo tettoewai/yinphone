@@ -124,6 +124,65 @@ set `DATABASE_URL` yourself and run `pnpm --filter api db:seed`.
 The seed runs after `turbo build` as a separate command, not inside a task, so
 it does not affect Turborepo's cache keys.
 
+### Resetting the database during a deploy (one-off)
+
+Vercel has no shell into a project, so a one-off `prisma migrate reset` has to
+ride along with a build. The API build command checks `DB_RESET` first:
+
+```json
+"buildCommand": "if [ \"$DB_RESET\" = \"1\" ]; then pnpm db:reset; fi && pnpm exec turbo build && pnpm db:seed"
+```
+
+The build runs in `apps/api`, so `pnpm db:reset` there is the `api` script,
+`prisma migrate reset --force`: it drops every table and replays
+`prisma/migrations`. The seed is the trailing `pnpm db:seed` the deploy already
+runs, so the demo data comes back in the same build. `--force` is required
+because the build has no TTY to answer the confirmation prompt.
+
+From the repo root, `pnpm db:reset` is the same pair (`prisma migrate reset
+--force` then `pnpm db:seed`), for resets outside Vercel.
+
+To trigger it once, set the switch and redeploy:
+
+```bash
+vercel env add DB_RESET --project yinphone-api \
+  --environment production --value "1"
+
+vercel deploy --project yinphone-api --prod
+
+# After the deploy succeeds, remove the switch or the NEXT deploy resets again.
+vercel env rm DB_RESET --project yinphone-api --environment production
+```
+
+`SEED_ADMIN_PASSWORD` must be present on the project (it already is on
+`yinphone-api`): the reset empties `AdminUser`, so the seed that follows has no
+owner and aborts with `Set SEED_ADMIN_PASSWORD in your .env before seeding`
+unless the build can create one. A push alone does **not** reset anything —
+without `DB_RESET` the guard is skipped and the deploy only reseeds, which is
+idempotent.
+
+If `DATABASE_URL` for Preview points at the same database, keep `DB_RESET` off
+Preview: a preview deploy would reset production too.
+
+Notes:
+
+- **All data is dropped**, not just the demo rows — real orders created through
+  the storefront go with it, and the seed only recreates the 16 `YP-DEMO-*`
+  orders plus the catalogue.
+- The deployed `DATABASE_URL` authenticates as the `prisma_migration` role (see
+  [Database connections](#database-connections-read-this-before-going-live)),
+  which is what `migrate reset` needs. A pooled / application URL can fail on the
+  schema drop.
+- To reset from your laptop instead, copy that migration connection string out
+  of the Prisma Console and run, from the repo root:
+  `DATABASE_URL="postgresql://…" pnpm db:reset`. `vercel env pull` and
+  `vercel env run` will not hand out a sensitive `DATABASE_URL`, so this needs
+  the value from the provider.
+- The command is guarded rather than always-on so an ordinary deploy can never
+  wipe the database; `DB_RESET` must be set explicitly, per environment.
+- Locally, `pnpm db:reset` is the same reset + seed without the guard. It does
+  not ask for confirmation, so point `DATABASE_URL` at the right database first.
+
 ### `main.ts` and Vercel's server capture
 
 Vercel's Node runtime patches `http.Server#listen` while importing the
