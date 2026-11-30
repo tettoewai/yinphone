@@ -83,7 +83,7 @@ export default function CatalogCard({ product }: CatalogCardProps) {
       <div className="flex flex-1 flex-col gap-1 pt-3">
         <Link
           href={href}
-          className="line-clamp-2 min-h-[2lh] leading-[1.7] font-bold text-foreground transition-colors duration-150 group-hover:text-primary"
+          className="line-clamp-2 leading-[1.7] font-bold text-foreground transition-colors duration-150 group-hover:text-primary"
         >
           {title}
         </Link>

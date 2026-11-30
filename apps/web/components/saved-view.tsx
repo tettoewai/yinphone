@@ -44,7 +44,7 @@ export default function SavedView({ products }: SavedViewProps) {
       />
 
       {saved.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
+        <div className="mt-28 flex flex-1 flex-col items-center gap-3 px-6 py-12 text-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-secondary">
             <Heart className="size-[34px] text-primary" strokeWidth={1.6} />
           </div>
