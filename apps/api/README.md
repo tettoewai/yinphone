@@ -31,10 +31,11 @@ database never ends up with a published credential unless it is set on purpose.
 The demo is an `OWNER` so a reviewer sees the whole console; reseeding restores
 that role.
 
-The Vercel build ends with `pnpm db:seed` (see `DEPLOYMENT.md`), so a deployment
-also seeds the demo data it points at: that is the reset button for the public
-demo, and `SEED_STAFF_PASSWORD` is set on the project so the demo `OWNER`
-exists there too.
+The Vercel build runs `pnpm db:deploy && pnpm db:seed` after `turbo build` (see
+`DEPLOYMENT.md`), so a deployment first applies pending migrations and then
+seeds the demo data it points at: that is the reset button for the public demo,
+and `SEED_STAFF_PASSWORD` is set on the project so the demo `OWNER` exists there
+too.
 
 > > > > > > > SEARCH
 
@@ -418,18 +419,19 @@ reason.
 
 ## Scripts
 
-| Command            | Description                                 |
-| ------------------ | ------------------------------------------- |
-| `pnpm dev`         | Watch mode on port 4000                     |
-| `pnpm build`       | `nest build` + `tsc-alias`                  |
-| `pnpm start`       | Run `dist/main.js`                          |
-| `pnpm typecheck`   | `tsc --noEmit`                              |
-| `pnpm lint`        | `oxlint --type-aware src/ test/`            |
-| `pnpm test`        | Vitest unit tests (no database needed)      |
-| `pnpm test:e2e`    | Vitest e2e tests (needs `E2E_DATABASE_URL`) |
-| `pnpm db:generate` | Regenerate the Prisma client                |
-| `pnpm db:migrate`  | `prisma migrate dev`                        |
-| `pnpm db:seed`     | `prisma db seed`                            |
+| Command            | Description                                  |
+| ------------------ | -------------------------------------------- |
+| `pnpm dev`         | Watch mode on port 4000                      |
+| `pnpm build`       | `nest build` + `tsc-alias`                   |
+| `pnpm start`       | Run `dist/main.js`                           |
+| `pnpm typecheck`   | `tsc --noEmit`                               |
+| `pnpm lint`        | `oxlint --type-aware src/ test/`             |
+| `pnpm test`        | Vitest unit tests (no database needed)       |
+| `pnpm test:e2e`    | Vitest e2e tests (needs `E2E_DATABASE_URL`)  |
+| `pnpm db:generate` | Regenerate the Prisma client                 |
+| `pnpm db:migrate`  | `prisma migrate dev`                         |
+| `pnpm db:deploy`   | `prisma migrate deploy` (pending migrations) |
+| `pnpm db:seed`     | `prisma db seed`                             |
 
 ## Tests
 

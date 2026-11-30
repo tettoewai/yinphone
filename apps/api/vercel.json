@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nestjs",
-  "buildCommand": "pnpm exec turbo build && pnpm db:seed",
+  "buildCommand": "pnpm exec turbo build && pnpm db:deploy && pnpm db:seed",
   "outputDirectory": "dist"
 }
