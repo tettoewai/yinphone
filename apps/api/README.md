@@ -31,11 +31,10 @@ database never ends up with a published credential unless it is set on purpose.
 The demo is an `OWNER` so a reviewer sees the whole console; reseeding restores
 that role.
 
-The Vercel build runs `pnpm db:deploy && pnpm db:seed` after `turbo build` (see
-`DEPLOYMENT.md`), so a deployment first applies pending migrations and then
-seeds the demo data it points at: that is the reset button for the public demo,
-and `SEED_STAFF_PASSWORD` is set on the project so the demo `OWNER` exists there
-too.
+The Vercel build runs `pnpm db:deploy` after `turbo build` (see
+`DEPLOYMENT.md`), so a deployment applies pending migrations. The seed is not
+part of the build: run `pnpm db:seed` yourself when you want the demo data, and
+`SEED_STAFF_PASSWORD` decides whether the demo `OWNER` is created.
 
 > > > > > > > SEARCH
 

@@ -4,11 +4,11 @@ This repo deploys as **three Vercel Projects**, all imported from the same Git
 repository. Each project sets a different **Root Directory**, so Vercel builds
 and deploys one app per project:
 
-| Project    | Vercel project   | Root Directory | Framework preset | Build Command                                             | Output Directory |
-| ---------- | ---------------- | -------------- | ---------------- | --------------------------------------------------------- | ---------------- |
-| storefront | `yinphone-web`   | `apps/web`     | Next.js          | `pnpm exec turbo build`                                   | Next.js default  |
-| admin      | `yinphone-admin` | `apps/admin`   | Vite             | `pnpm exec turbo build`                                   | `dist`           |
-| api        | `yinphone-api`   | `apps/api`     | NestJS           | `pnpm exec turbo build && pnpm db:deploy && pnpm db:seed` | `dist`           |
+| Project    | Vercel project   | Root Directory | Framework preset | Build Command                             | Output Directory |
+| ---------- | ---------------- | -------------- | ---------------- | ----------------------------------------- | ---------------- |
+| storefront | `yinphone-web`   | `apps/web`     | Next.js          | `pnpm exec turbo build`                   | Next.js default  |
+| admin      | `yinphone-admin` | `apps/admin`   | Vite             | `pnpm exec turbo build`                   | `dist`           |
+| api        | `yinphone-api`   | `apps/api`     | NestJS           | `pnpm exec turbo build && pnpm db:deploy` | `dist`           |
 
 The three `vercel.json` files in those directories already carry these settings;
 the dashboard fields exist so you can change them per project.
@@ -49,13 +49,13 @@ render (its catalog pages are `force-dynamic` and fetch on every request).
 
 ## 1. API (`apps/api`)
 
-| Setting          | Value                                                     |
-| ---------------- | --------------------------------------------------------- |
-| Root Directory   | `apps/api`                                                |
-| Framework Preset | NestJS (auto-detected)                                    |
-| Build Command    | `pnpm exec turbo build && pnpm db:deploy && pnpm db:seed` |
-| Output Directory | `dist`                                                    |
-| Install Command  | auto (`pnpm install`)                                     |
+| Setting          | Value                                     |
+| ---------------- | ----------------------------------------- |
+| Root Directory   | `apps/api`                                |
+| Framework Preset | NestJS (auto-detected)                    |
+| Build Command    | `pnpm exec turbo build && pnpm db:deploy` |
+| Output Directory | `dist`                                    |
+| Install Command  | auto (`pnpm install`)                     |
 
 ### Why the app is built to `dist` instead of letting the preset trace source
 
@@ -97,13 +97,12 @@ Cannot find module '../../generated/prisma/models.js'
 Generating inside the `build` task also means Turborepo caches the result, so a
 cache hit skips both the generate and the compile.
 
-### Migrating and seeding the demo database on deploy
+### Migrating the database on deploy
 
-The build command runs `pnpm db:deploy && pnpm db:seed` after `turbo build`, so
-every API deployment applies pending Prisma migrations and then reseeds the
-database it points at. Migrations are what keeps the deployed schema in step
-with `prisma/schema.prisma`; skipping them is how a deploy ends up seeding a
-column the database does not have yet (`P2022` / `ColumnNotFound`).
+The build command runs `pnpm db:deploy` after `turbo build`, so every API
+deployment applies pending Prisma migrations. Migrations are what keeps the
+deployed schema in step with `prisma/schema.prisma`; without this step a deploy
+starts against a database that lacks whatever the last merged migration added.
 
 `migrate deploy` is idempotent: it applies only the migrations recorded as
 pending in `_prisma_migrations` and is a no-op once the database is current. It
@@ -113,37 +112,45 @@ If Preview shares the production database, a Preview deploy applies its pending
 migrations there too, so merge schema changes only when they are ready for
 production.
 
-Seeding every deploy is deliberate for this demo: the seed is idempotent
-(catalogue, channels and categories are upserted, the 16 `YP-DEMO-*` orders are
-re-dated into the last seven days), so the dashboard's chart is never empty and
-redeploying is the reset button after a visitor has edited the public demo.
+The migration step runs after `turbo build` as a separate command, not inside a
+task, so it does not affect Turborepo's cache keys (and `DATABASE_URL` does not
+need to be declared in `turbo.json`).
+
+### Seeding the demo database (manual)
+
+The seed is **not** part of the build. It is idempotent (catalogue, channels and
+categories are upserted, the 16 `YP-DEMO-*` orders are re-dated into the last
+seven days), so run it whenever you want the demo data or a chart-safe
+dashboard:
+
+```bash
+export DATABASE_URL="postgresql://…"
+pnpm --filter api db:seed
+```
+
+If the deployed `DATABASE_URL` is a sensitive Vercel variable, `vercel env pull`
+and `vercel env run` will not hand it to a local command. In that case, append
+`&& pnpm db:seed` to the build command for one deploy and revert it afterwards —
+the same edit-and-revert workflow described under
+[Resetting the database](#resetting-the-database-one-off-never-automatic).
 
 The demo `OWNER` (`staff@yinphone.shop`) is only created when
-`SEED_STAFF_PASSWORD` is set, because `NODE_ENV` is `production` during a Vercel
-build. Set it on the `yinphone-api` project for Production and Preview
-(`lumi1234`, matching `apps/admin/src/lib/demo-account.ts`) or the deploy will
-seed everything except the demo account.
+`SEED_STAFF_PASSWORD` is set: a production database has no default password
+(the development default is `lumi1234`, matching
+`apps/admin/src/lib/demo-account.ts`), so without it the seed creates everything
+except the demo account.
 
 `SEED_ADMIN_PASSWORD` is only needed when the database has no shop owner yet. A
-redeploy finds the existing account and restores its `OWNER` role without
-touching the password hash, so the published demo password cannot take over the
-real owner.
-
-This is also the only way to seed a database whose `DATABASE_URL` is stored as a
-sensitive variable: `vercel env run` and `vercel env pull` refuse to hand it to
-a local command, but the build environment can use it. To seed locally instead,
-set `DATABASE_URL` yourself and run `pnpm --filter api db:seed`.
-
-The migration and seed steps run after `turbo build` as separate commands, not
-inside a task, so they do not affect Turborepo's cache keys (and `DATABASE_URL`
-does not need to be declared in `turbo.json`).
+reseed finds the existing account and restores its `OWNER` role without touching
+the password hash, so the published demo password cannot take over the real
+owner.
 
 ### Resetting the database (one-off, never automatic)
 
 Every push to `main` deploys, so the API build command is left as
-`pnpm exec turbo build && pnpm db:deploy && pnpm db:seed`: migrations and the
-seed are idempotent, and nothing in the pipeline resets. Anything wedged into
-that command runs on **every** push, so a reset does not belong there.
+`pnpm exec turbo build && pnpm db:deploy`: the migration is idempotent, and
+nothing in the pipeline resets. Anything wedged into that command runs on
+**every** push, so a reset does not belong there.
 
 To reset once, either edit the build command for a single deploy or run the
 reset from your machine.
@@ -222,7 +229,7 @@ branch runs, so behaviour is unchanged.
 | `COOKIE_SECURE`                                                                          | no       | Defaults to on because Vercel runs in production mode                                                                                           |
 | `COOKIE_DOMAIN`                                                                          | no       | Only if you want the session cookie shared across subdomains, e.g. `.yinphone.shop`. Leave unset for the normal `api.` + `admin.` setup.        |
 | `SESSION_TTL_HOURS`, `SESSION_REMEMBER_DAYS`, `LOGIN_MAX_ATTEMPTS`, `LOGIN_LOCK_MINUTES` | no       | Defaults are in `apps/api/README.md`                                                                                                            |
-| `SEED_STAFF_PASSWORD`                                                                    | no       | Create the demo `OWNER` during the build's seed step. Production seeds skip that account when it is unset.                                      |
+| `SEED_STAFF_PASSWORD`                                                                    | no       | Create the demo `OWNER` when the seed runs. Production seeds skip that account when it is unset.                                                |
 | `SEED_ADMIN_EMAIL`                                                                       | no       | Email of the existing shop owner the seed restores. Set it to the address already in the deployed database, or a reseed creates a second owner. |
 | `PORT`                                                                                   | no       | Leave unset; on Vercel the port is irrelevant because the runtime chooses it                                                                    |
 
@@ -234,9 +241,9 @@ runs builds and functions with `NODE_ENV=production` (which is what makes
 skip devDependencies, which would remove `prisma`, `turbo`, `vite` and the
 TypeScript toolchain that the builds need.
 
-**Migrations and seed** run automatically on deploy (`db:deploy` then
-`db:seed`). To work against the production database from your machine — for a
-reset, or to apply migrations without deploying — use the same commands:
+**Migrations** run automatically on deploy (`db:deploy`). The **seed** does not
+run on deploy; run it manually when you want demo data. To work against the
+production database from your machine:
 
 ```bash
 export DATABASE_URL="postgresql://…"
@@ -258,9 +265,9 @@ Turborepo prints a warning during the build that `DATABASE_URL`,
 `CORS_ORIGINS`, `SEED_*` and friends are set on the project but missing from
 `turbo.json`. That is expected and harmless: those variables are read at
 request time by the function, never during the `build` task, and declaring them
-would only make cache keys churn. `db:deploy` and `db:seed` read
-`DATABASE_URL`, but they run after `turbo build`, outside the cache. (If a
-variable ever _is_ read inside a task, declare it — see
+would only make cache keys churn. `db:deploy` reads `DATABASE_URL`, but it runs
+after `turbo build`, outside the cache. (If a variable ever _is_ read inside a
+task, declare it — see
 [Adding new environment variables later](#adding-new-environment-variables-later).)
 
 ### API on serverless — what changes
