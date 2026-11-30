@@ -47,9 +47,9 @@ export default function CatalogHeader({
         </Link>
 
         <div className="min-w-0 flex-1 text-center md:text-left">
-          <div className="truncate font-body text-base leading-[1.7] font-bold text-foreground">
+          <h1 className="truncate font-body text-base leading-[1.7] font-bold text-foreground">
             {title}
-          </div>
+          </h1>
           <div className="-mt-1 text-xs text-muted-foreground md:mt-0">
             {subtitle}
           </div>

@@ -52,6 +52,10 @@ export type ProductDraft = {
   descriptionMy: string
   descriptionEn: string
   isActive: boolean
+  /** Shown in the homepage "New arrivals" grid. */
+  isFeatured: boolean
+  /** Digits only; 1 shows first, empty means "unranked". */
+  featuredRank: string
   photos: readonly ProductPhoto[]
 }
 
@@ -210,6 +214,8 @@ export function createBlankDraft(): ProductDraft {
     descriptionMy: "",
     descriptionEn: "",
     isActive: true,
+    isFeatured: false,
+    featuredRank: "",
     photos: [],
   }
 }
@@ -227,6 +233,8 @@ export function draftFromProduct(product: AdminProductDetail): ProductDraft {
     descriptionMy: product.descriptionMy ?? "",
     descriptionEn: product.descriptionEn ?? "",
     isActive: product.isActive,
+    isFeatured: product.isFeatured,
+    featuredRank: product.featuredRank > 0 ? String(product.featuredRank) : "",
     photos: [...product.images]
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((image) => ({
@@ -263,6 +271,8 @@ export function draftToBody(
     sizes: [...draft.sizes],
     categoryId: draft.category,
     isActive: draft.isActive,
+    isFeatured: draft.isFeatured,
+    featuredRank: draft.featuredRank === "" ? 0 : Number(draft.featuredRank),
     images: draft.photos.filter(isSavedPhoto).map((photo, sortOrder) => ({
       url: photo.url,
       altText: photo.altText ?? undefined,

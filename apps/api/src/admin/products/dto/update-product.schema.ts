@@ -18,6 +18,8 @@ export const updateProductSchema = z.object({
   sizes: z.array(z.enum(PRODUCT_SIZES)).max(4).optional(),
   categoryId: z.string().trim().min(1).optional(),
   isActive: z.boolean().optional(),
+  isFeatured: z.boolean().optional(),
+  featuredRank: z.coerce.number().int().min(0).optional(),
   images: z
     .array(
       z.object({

@@ -11,6 +11,7 @@ import CategoryShowcase from "@/components/category-showcase"
 import CollectionBanner from "@/components/collection-banner"
 import ContactTeaser from "@/components/contact-teaser"
 import Hero from "@/components/hero"
+import JsonLd from "@/components/json-ld"
 import TrustStrip from "@/components/trust-strip"
 import {
   pickFeatured,
@@ -19,22 +20,25 @@ import {
 } from "@/components/catalog-data"
 import { Link } from "@/i18n/navigation"
 import { fetchCategories, fetchProducts } from "@/lib/api"
-import { alternatesFor } from "@/lib/metadata"
+import { pageMetadata } from "@/lib/metadata"
+import { websiteSchema } from "@/lib/structured-data"
 import { headingLeading } from "@/lib/typography"
 
-// The catalogue is the source of truth for prices and stock, so the page is
-// rendered per request rather than baked in at build time.
-export const dynamic = "force-dynamic"
+// Prices and stock come from the live catalogue. ISR keeps the page fast and
+// CDN-cacheable while refreshing at most once a minute.
+export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
   const t = await getTranslations("Metadata.home")
 
-  return {
-    title: { absolute: t("title") },
+  return pageMetadata({
+    locale,
+    href: "/",
+    title: t("title"),
     description: t("description"),
-    alternates: alternatesFor(locale, "/"),
-  }
+    absoluteTitle: true,
+  })
 }
 
 /** Homepage grids: the curated arrivals, then the rest of the catalogue. */
@@ -70,6 +74,7 @@ export default async function Page() {
 
   return (
     <div className="flex w-full flex-1 flex-col bg-background font-body">
+      <JsonLd data={websiteSchema(locale)} />
       <AnnouncementBar />
       <AppHeader />
       <Hero />

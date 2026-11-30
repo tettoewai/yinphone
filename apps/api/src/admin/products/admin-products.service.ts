@@ -36,6 +36,8 @@ const PRODUCT_SUMMARY_SELECT = {
   // without a second request per selection.
   sizes: true,
   isActive: true,
+  isFeatured: true,
+  featuredRank: true,
   category: { select: { id: true, slug: true, nameMy: true, nameEn: true } },
   // Just the MAIN photo (lowest sort order): the list row shows one thumbnail
   // and never needs the rest. `PRODUCT_DETAIL_SELECT` below re-selects the full
@@ -83,6 +85,8 @@ function toSummary(row: ProductSummaryRow) {
     stock: row.stock,
     sizes: row.sizes,
     isActive: row.isActive,
+    isFeatured: row.isFeatured,
+    featuredRank: row.featuredRank,
     category: row.category,
     /** The MAIN photo's URL, or null when the product has none. */
     imageUrl: row.images[0]?.url ?? null,
@@ -238,6 +242,8 @@ export class AdminProductsService {
         stock: input.stock,
         sizes: input.sizes,
         isActive: input.isActive,
+        isFeatured: input.isFeatured,
+        featuredRank: input.featuredRank,
         categoryId: input.categoryId,
         images: input.images.length
           ? { create: imageData(input.images) }
@@ -279,6 +285,12 @@ export class AdminProductsService {
           ? { categoryId: input.categoryId }
           : {}),
         ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+        ...(input.isFeatured !== undefined
+          ? { isFeatured: input.isFeatured }
+          : {}),
+        ...(input.featuredRank !== undefined
+          ? { featuredRank: input.featuredRank }
+          : {}),
         // Images are a full replacement: the form submits its ordered list.
         ...(input.images !== undefined
           ? { images: { deleteMany: {}, create: imageData(input.images) } }
@@ -328,6 +340,8 @@ export class AdminProductsService {
         stock: source.stock,
         sizes: source.sizes,
         isActive: false,
+        isFeatured: false,
+        featuredRank: 0,
         categoryId: source.category.id,
         images: source.images.length
           ? {

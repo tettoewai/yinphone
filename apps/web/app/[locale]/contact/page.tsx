@@ -9,17 +9,20 @@ import ContactHeader from "@/components/contact-header"
 import ContactHours from "@/components/contact-hours"
 import ContactMap from "@/components/contact-map"
 import ContactQuickActions from "@/components/contact-quick-actions"
-import { alternatesFor } from "@/lib/metadata"
+import JsonLd from "@/components/json-ld"
+import { pageMetadata } from "@/lib/metadata"
+import { faqSchema } from "@/lib/structured-data"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
   const t = await getTranslations("Metadata.contact")
 
-  return {
+  return pageMetadata({
+    locale,
+    href: "/contact",
     title: t("title"),
     description: t("description"),
-    alternates: alternatesFor(locale, "/contact"),
-  }
+  })
 }
 
 export default async function ContactPage() {
@@ -28,6 +31,7 @@ export default async function ContactPage() {
 
   return (
     <div className="mx-auto w-full max-w-md min-w-0 flex-1 bg-background font-body md:max-w-3xl lg:max-w-7xl">
+      <JsonLd data={faqSchema(items)} />
       <ContactHeader />
 
       {/* Widened shell for the footer, readable measure for the content. */}

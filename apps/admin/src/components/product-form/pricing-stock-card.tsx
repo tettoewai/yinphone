@@ -2,7 +2,7 @@ import { Switch } from "@workspace/ui/components/switch"
 import { cn } from "@workspace/ui/lib/utils"
 import { Minus, Plus } from "lucide-react"
 
-import { Field } from "@/components/field"
+import { Field, TextField } from "@/components/field"
 import { FormCard } from "@/components/product-form/form-card"
 import type { AdminProductSize } from "@/lib/api"
 import {
@@ -181,6 +181,39 @@ export function PricingStockCard({
           className="h-[30px] w-[52px] rounded-xl border-0 p-1 [--switch-thumb-size:22px] [--switch-thumb-travel:22px]"
         />
       </div>
+
+      <div className="flex min-h-14 items-center justify-between gap-3 rounded-md border border-border bg-background px-3.5">
+        <div className="min-w-0">
+          <div className="font-body text-sm font-bold text-foreground">
+            Featured • ပင်မစာမျက်နှာတွင် ပြမည်
+          </div>
+          <div className="text-xs text-muted-foreground">
+            Shows in “New arrivals” on the homepage
+          </div>
+        </div>
+        <Switch
+          checked={draft.isFeatured}
+          onCheckedChange={(checked) => onChange({ isFeatured: checked })}
+          aria-label="Feature this product on the homepage"
+          className="h-[30px] w-[52px] rounded-xl border-0 p-1 [--switch-thumb-size:22px] [--switch-thumb-travel:22px]"
+        />
+      </div>
+
+      {draft.isFeatured ? (
+        <TextField
+          id="product-featured-rank"
+          label="အစဉ်လိုက်"
+          labelEn="Position (optional)"
+          value={draft.featuredRank}
+          onChange={(value) =>
+            onChange({
+              featuredRank: value.replace(/\D/g, "").replace(/^0+(?=\d)/, ""),
+            })
+          }
+          placeholder="1"
+          hint="1 shows first. Leave empty to keep the newest first."
+        />
+      ) : null}
     </FormCard>
   )
 }

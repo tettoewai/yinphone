@@ -363,6 +363,10 @@ export type AdminProductSummary = {
   /** Empty for one-size items such as longyi and accessories. */
   sizes: AdminProductSize[]
   isActive: boolean
+  /** Shown in the homepage "New arrivals" grid. */
+  isFeatured: boolean
+  /** Position among featured products; 1 shows first, 0 means unranked. */
+  featuredRank: number
   category: AdminProductCategory
   /** The MAIN photo's URL, or `null` when the product has none. */
   imageUrl: string | null
@@ -431,6 +435,8 @@ export type CreateProductBody = {
   sizes?: AdminProductSize[]
   categoryId: string
   isActive?: boolean
+  isFeatured?: boolean
+  featuredRank?: number
   images?: { url: string; altText?: string; sortOrder?: number }[]
 }
 

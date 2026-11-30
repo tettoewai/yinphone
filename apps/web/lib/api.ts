@@ -10,6 +10,18 @@
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"
 
+/**
+ * How long a cached catalogue read stays fresh, in seconds. This is what turns
+ * the storefront's data fetching into ISR instead of a fetch-per-request; pass
+ * `revalidate: false` to a read when it must be live (e.g. the sitemap).
+ */
+export const CATALOG_REVALIDATE_SECONDS = 60
+
+type ReadOptions = {
+  /** Seconds before the read is re-fetched, or `false` to always re-read. */
+  revalidate?: number | false
+}
+
 export type ApiProductImage = {
   id: string
   url: string
@@ -36,6 +48,8 @@ export type ApiProduct = {
   stock: number
   sizes: string[]
   isActive: boolean
+  isFeatured: boolean
+  featuredRank: number
   createdAt: string
   inStock: boolean
   category: { id: string; slug: string; nameMy: string; nameEn: string }
@@ -92,8 +106,12 @@ export type ApiOrder = {
   }[]
 }
 
-async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, { cache: "no-store" })
+async function getJson<T>(path: string, options: ReadOptions = {}): Promise<T> {
+  const { revalidate = CATALOG_REVALIDATE_SECONDS } = options
+  const response = await fetch(
+    `${API_BASE_URL}${path}`,
+    revalidate === false ? { cache: "no-store" } : { next: { revalidate } }
+  )
 
   if (!response.ok) {
     throw new Error(`GET ${path} failed (${response.status})`)
@@ -107,7 +125,10 @@ async function getJson<T>(path: string): Promise<T> {
  * The storefront filters the returned page in the browser, so unresolved
  * filters default to a single page large enough for the whole catalogue.
  */
-export async function fetchProducts(query: ProductQuery = {}) {
+export async function fetchProducts(
+  query: ProductQuery = {},
+  options: ReadOptions = {}
+) {
   const params = new URLSearchParams()
 
   if (query.category) params.set("category", query.category)
@@ -125,17 +146,22 @@ export async function fetchProducts(query: ProductQuery = {}) {
 
   const search = params.toString()
   const payload = await getJson<ApiProductList>(
-    `/api/products${search ? `?${search}` : ""}`
+    `/api/products${search ? `?${search}` : ""}`,
+    options
   )
 
   return payload.items
 }
 
 /** A single product by slug, or `null` when the API has no such product. */
-export async function fetchProduct(slug: string): Promise<ApiProduct | null> {
+export async function fetchProduct(
+  slug: string,
+  options: ReadOptions = {}
+): Promise<ApiProduct | null> {
+  const { revalidate = CATALOG_REVALIDATE_SECONDS } = options
   const response = await fetch(
     `${API_BASE_URL}/api/products/${encodeURIComponent(slug)}`,
-    { cache: "no-store" }
+    revalidate === false ? { cache: "no-store" } : { next: { revalidate } }
   )
 
   if (response.status === 404) return null
@@ -147,8 +173,10 @@ export async function fetchProduct(slug: string): Promise<ApiProduct | null> {
   return (await response.json()) as ApiProduct
 }
 
-export async function fetchCategories(): Promise<ApiCategory[]> {
-  return getJson<ApiCategory[]>("/api/categories")
+export async function fetchCategories(
+  options: ReadOptions = {}
+): Promise<ApiCategory[]> {
+  return getJson<ApiCategory[]>("/api/categories", options)
 }
 
 /** Registers the order so the shop sees it before the chat message arrives. */

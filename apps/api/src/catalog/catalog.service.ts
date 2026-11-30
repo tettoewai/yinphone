@@ -19,6 +19,8 @@ const PRODUCT_SELECT = {
   stock: true,
   sizes: true,
   isActive: true,
+  isFeatured: true,
+  featuredRank: true,
   createdAt: true,
   category: {
     select: { id: true, slug: true, nameMy: true, nameEn: true },

@@ -52,6 +52,9 @@ export type CatalogProduct = {
   compareAtPrice?: number
   stockLeft?: number
   soldOut?: boolean
+  /** Admin-curated homepage flag, and its position (1 = shown first). */
+  isFeatured: boolean
+  featuredRank: number
 }
 
 /** Bounds only; the labels live in the message catalogues. */
@@ -76,17 +79,6 @@ export const SORT_OPTIONS: CatalogSort[] = ["newest", "price-asc", "price-desc"]
  * turned on, which would be a bad trade for a placeholder.
  */
 const FALLBACK_IMAGE = "/product-placeholder.png"
-
-/**
- * Curated home-page selection, in the order they should appear. The API has no
- * "featured" flag, so the shop curates the grid here.
- */
-const FEATURED_SLUGS = [
-  "classic-cotton-yin-phone",
-  "silk-blend-longyi-gold",
-  "floral-midi-dress",
-  "linen-wrap-dress",
-]
 
 function isSizeId(value: string): value is SizeId {
   return (SIZES as readonly string[]).includes(value)
@@ -118,6 +110,8 @@ export function toCatalogProduct(
     sizes: product.sizes.filter(isSizeId),
     stockLeft: product.stock,
     soldOut: !product.inStock,
+    isFeatured: product.isFeatured,
+    featuredRank: product.featuredRank,
   }
 }
 
@@ -133,13 +127,17 @@ export function toCatalogCategory(
   }
 }
 
-/** Home-page grid: the curated slugs that are still in the catalogue. */
+/** Home-page "New arrivals": the products an admin flagged as featured. */
 export function pickFeatured(products: CatalogProduct[]): CatalogProduct[] {
-  const bySlug = new Map(products.map((product) => [product.id, product]))
+  // `featuredRank` 1 shows first; 0 means "no explicit position" and sorts
+  // after the ranked ones. The sort is stable, so equal ranks keep the API's
+  // newest-first order.
+  const rank = (product: CatalogProduct) =>
+    product.featuredRank > 0 ? product.featuredRank : Number.POSITIVE_INFINITY
 
-  return FEATURED_SLUGS.map((slug) => bySlug.get(slug)).filter(
-    (product): product is CatalogProduct => Boolean(product)
-  )
+  return products
+    .filter((product) => product.isFeatured)
+    .sort((a, b) => rank(a) - rank(b))
 }
 
 /** Saved-items grid: favourites in catalogue order. */

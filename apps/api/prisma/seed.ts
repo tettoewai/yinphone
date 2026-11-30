@@ -702,6 +702,22 @@ async function main() {
     }
   }
 
+  // The homepage "New arrivals" selection used to be hard-coded in the web app
+  // (`FEATURED_SLUGS`). Seed the same four so a fresh database looks unchanged;
+  // `updateMany` is a no-op for any slug that is not present.
+  const featuredSeed = [
+    'classic-cotton-yin-phone',
+    'silk-blend-longyi-gold',
+    'floral-midi-dress',
+    'linen-wrap-dress',
+  ];
+  for (const [index, slug] of featuredSeed.entries()) {
+    await prisma.product.updateMany({
+      where: { slug },
+      data: { isFeatured: true, featuredRank: index + 1 },
+    });
+  }
+
   console.log('Seeding admin user...');
   const email = process.env.SEED_ADMIN_EMAIL ?? 'owner@yinphone.example';
   const password = process.env.SEED_ADMIN_PASSWORD;

@@ -6,17 +6,18 @@ import AboutHeader from "@/components/about-header"
 import AboutHero from "@/components/about-hero"
 import AboutValues from "@/components/about-values"
 import { Link } from "@/i18n/navigation"
-import { alternatesFor } from "@/lib/metadata"
+import { pageMetadata } from "@/lib/metadata"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
   const t = await getTranslations("Metadata.about")
 
-  return {
+  return pageMetadata({
+    locale,
+    href: "/about",
     title: t("title"),
     description: t("description"),
-    alternates: alternatesFor(locale, "/about"),
-  }
+  })
 }
 
 export default async function AboutPage() {

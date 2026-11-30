@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google"
 import localFont from "next/font/local"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
@@ -10,10 +10,13 @@ import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@workspace/ui/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils"
 import Footer from "@/components/footer"
+import JsonLd from "@/components/json-ld"
 import ScrollToTop from "@/components/scroll-to-top"
 import SiteHeader from "@/components/site-header"
 import { routing } from "@/i18n/routing"
 import { FavouritesProvider } from "@/lib/favourites"
+import { SITE_NAME, SITE_URL } from "@/lib/metadata"
+import { localBusinessSchema } from "@/lib/structured-data"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -34,8 +37,6 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-
 type LocaleLayoutProps = {
   children: React.ReactNode
   params: Promise<{ locale: string }>
@@ -54,15 +55,40 @@ export async function generateMetadata({
 
   const t = await getTranslations({ locale, namespace: "Metadata" })
 
+  const localeTag = locale === "my" ? "my_MM" : "en_US"
+
   return {
     metadataBase: new URL(SITE_URL),
-    applicationName: t("siteName"),
+    applicationName: SITE_NAME,
     title: {
       default: t("home.title"),
       template: `%s — YinPhone`,
     },
     description: t("home.description"),
+    // Defaults for any page that does not set its own social metadata.
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: localeTag,
+      title: t("home.title"),
+      description: t("home.description"),
+      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("home.title"),
+      description: t("home.description"),
+      images: ["/og.jpg"],
+    },
   }
+}
+
+/** Brand colours, matching `--background` in the shared stylesheet. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b1614" },
+  ],
 }
 
 export default async function LocaleLayout({
@@ -88,6 +114,7 @@ export default async function LocaleLayout({
       )}
     >
       <body className="flex min-h-svh flex-col bg-background">
+        <JsonLd data={localBusinessSchema()} />
         <NextIntlClientProvider>
           <ThemeProvider>
             <FavouritesProvider>

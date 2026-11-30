@@ -28,6 +28,8 @@ export const createProductSchema = z.object({
   sizes: z.array(z.enum(PRODUCT_SIZES)).max(4).default([]),
   categoryId: z.string().trim().min(1, 'categoryId is required'),
   isActive: z.boolean().default(true),
+  isFeatured: z.boolean().default(false),
+  featuredRank: z.coerce.number().int().min(0).default(0),
   images: z
     .array(
       z.object({

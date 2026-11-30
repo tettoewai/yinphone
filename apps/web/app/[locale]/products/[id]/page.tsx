@@ -4,15 +4,19 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { toCatalogProduct } from "@/components/catalog-data"
+import JsonLd from "@/components/json-ld"
 import {
   toProductDetail,
   type ProductDetail,
 } from "@/components/product-detail-data"
 import ProductDetailView from "@/components/product-detail-view"
 import { fetchProduct, fetchProducts } from "@/lib/api"
-import { alternatesFor } from "@/lib/metadata"
+import { pageMetadata } from "@/lib/metadata"
+import { breadcrumbSchema, productSchema } from "@/lib/structured-data"
 
-export const dynamic = "force-dynamic"
+// Product pages are the organic landing pages, so they are prerendered on first
+// request and then served from cache, refreshing once a minute.
+export const revalidate = 60
 
 type ProductPageProps = {
   params: Promise<{ locale: string; id: string }>
@@ -35,14 +39,22 @@ export async function generateMetadata({
 
   if (!detail) {
     const t = await getTranslations("Metadata.product")
-    return { title: t("notFound") }
+    return { title: t("notFound"), robots: { index: false, follow: false } }
   }
 
-  return {
+  // Skip the 1:1 placeholder so the shared landscape card is used instead.
+  const ogImage = detail.gallery.find(
+    (url) => url !== "/product-placeholder.png"
+  )
+
+  return pageMetadata({
+    locale,
+    href: `/products/${detail.id}`,
     title: detail.title,
     description: detail.description || undefined,
-    alternates: alternatesFor(locale, `/products/${detail.id}`),
-  }
+    image: ogImage,
+    imageAlt: detail.alt,
+  })
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -50,6 +62,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const detail = await loadDetail(id, locale)
 
   if (!detail) notFound()
+
+  const [common, metaCatalog] = await Promise.all([
+    getTranslations("Common"),
+    getTranslations("Metadata.catalog"),
+  ])
 
   // Same-category pieces fill the "you might like" rail; five is enough to
   // leave four after the current product is removed.
@@ -60,6 +77,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="mx-auto w-full max-w-7xl min-w-0 flex-1 bg-background font-body">
+      <JsonLd data={productSchema(locale, detail)} />
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: common("home"), href: "/" },
+          { name: metaCatalog("title"), href: "/catalog" },
+          { name: detail.title, href: `/products/${detail.id}` },
+        ])}
+      />
       <ProductDetailView detail={detail} related={related} />
     </div>
   )

@@ -9,9 +9,10 @@ import OrderSummaryCard from "@/components/order-summary-card"
 import { toProductDetail } from "@/components/product-detail-data"
 import { redirect } from "@/i18n/navigation"
 import { fetchProduct } from "@/lib/api"
-import { alternatesFor } from "@/lib/metadata"
+import { pageMetadata } from "@/lib/metadata"
 
-export const dynamic = "force-dynamic"
+// Size/colour/quantity arrive as query params, so this screen renders per
+// request. It reads the product live (no cache) to bound quantity by real stock.
 
 type OrderPageProps = {
   params: Promise<{ locale: string; id: string }>
@@ -26,7 +27,7 @@ export async function generateMetadata({
   params,
 }: OrderPageProps): Promise<Metadata> {
   const [{ id }, locale] = await Promise.all([params, getLocale()])
-  const product = await fetchProduct(id)
+  const product = await fetchProduct(id, { revalidate: false })
 
   if (!product) {
     const t = await getTranslations("Metadata.product")
@@ -37,9 +38,14 @@ export async function generateMetadata({
   const detail = toProductDetail(product, locale)
 
   return {
-    title: t("title"),
-    description: t("description", { name: detail.title }),
-    alternates: alternatesFor(locale, `/products/${detail.id}/order`),
+    ...pageMetadata({
+      locale,
+      href: `/products/${detail.id}/order`,
+      title: t("title"),
+      description: t("description", { name: detail.title }),
+    }),
+    // Per-product checkout screen; nothing here belongs in the index.
+    robots: { index: false, follow: false },
   }
 }
 
@@ -49,7 +55,7 @@ export default async function OrderPage({
 }: OrderPageProps) {
   const [{ id }, locale] = await Promise.all([params, getLocale()])
   const query = await searchParams
-  const product = await fetchProduct(id)
+  const product = await fetchProduct(id, { revalidate: false })
 
   if (!product) notFound()
 

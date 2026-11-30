@@ -5,21 +5,22 @@ import { toCatalogCategory, toCatalogProduct } from "@/components/catalog-data"
 import CatalogView from "@/components/catalog-view"
 import { fetchCategories, fetchProducts } from "@/lib/api"
 import { parseCatalogQuery } from "@/lib/catalog-query"
-import { alternatesFor } from "@/lib/metadata"
+import { pageMetadata } from "@/lib/metadata"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
   const t = await getTranslations("Metadata.catalog")
 
-  return {
+  return pageMetadata({
+    locale,
+    href: "/catalog",
     title: t("title"),
     description: t("description"),
-    alternates: alternatesFor(locale, "/catalog"),
-  }
+  })
 }
 
-// Filters, stock and prices all come from the database.
-export const dynamic = "force-dynamic"
+// The initial filter set comes from the query string, so this route is dynamic
+// by nature (searchParams). The catalogue read itself is cached in `lib/api`.
 
 type CatalogPageProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
