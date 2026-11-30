@@ -18,5 +18,15 @@ export default getRequestConfig(async () => {
   return {
     locale,
     messages: (await import(`../messages/${locale}.json`)).default,
+    formats: {
+      number: {
+        // Node and the browser disagree on the default numbering system for
+        // "my": Node resolves it to `mymr` (၁၇) while browsers resolve it to
+        // `latn` (17). Pinning it makes SSR HTML and client hydration match.
+        digits: {
+          numberingSystem: locale === "my" ? "mymr" : "latn",
+        },
+      },
+    },
   }
 })

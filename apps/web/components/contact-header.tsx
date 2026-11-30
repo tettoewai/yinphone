@@ -12,7 +12,7 @@ export default async function ContactHeader() {
       <Link
         href="/"
         aria-label={common("goHome")}
-        className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md"
+        className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md lg:hidden"
       >
         <ArrowLeft className="size-[22px] text-foreground" strokeWidth={2.2} />
       </Link>
@@ -26,7 +26,7 @@ export default async function ContactHeader() {
         </div>
       </div>
 
-      <div className="w-[44px] shrink-0" />
+      <div className="w-[44px] shrink-0 lg:hidden" />
     </header>
   )
 }

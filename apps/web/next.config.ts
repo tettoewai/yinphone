@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     // HTTPS host is allowed instead of a fixed allowlist. Add
     // `{ protocol: "http", hostname: "**" }` if plain-HTTP sources are needed.
     remotePatterns: [{ protocol: "https", hostname: "**" }],
+    // Next.js 16 requires an explicit allowlist; hero images opt into 90.
+    qualities: [75, 90],
   },
 }
 

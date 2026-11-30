@@ -22,7 +22,9 @@ type CatalogCardProps = {
  * product page's sticky order bar.
  *
  * No card chrome: the photo is the card. A 4:5 frame keeps every tile the same
- * height whatever the source image was shot at.
+ * height whatever the source image was shot at, the photo is contained so mixed
+ * portrait/landscape uploads are never sliced, and the title reserves two lines
+ * so a one-line title doesn't produce a shorter tile than its neighbour.
  */
 export default function CatalogCard({ product }: CatalogCardProps) {
   const { id, image, alt, title, price, badge, compareAtPrice, soldOut } =
@@ -34,7 +36,7 @@ export default function CatalogCard({ product }: CatalogCardProps) {
   const t = useTranslations("Common")
 
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group flex h-full w-full flex-col">
       <div className="relative overflow-hidden rounded-lg bg-secondary">
         <Link href={href} aria-label={title} className="block">
           <Image
@@ -43,7 +45,7 @@ export default function CatalogCard({ product }: CatalogCardProps) {
             width={480}
             height={600}
             sizes="(min-width: 1280px) 290px, (min-width: 768px) 30vw, 46vw"
-            className="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="aspect-4/5 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </Link>
 
@@ -81,7 +83,7 @@ export default function CatalogCard({ product }: CatalogCardProps) {
       <div className="flex flex-1 flex-col gap-1 pt-3">
         <Link
           href={href}
-          className="line-clamp-2 leading-[1.7] font-bold text-foreground transition-colors duration-150 group-hover:text-primary"
+          className="line-clamp-2 min-h-[2lh] leading-[1.7] font-bold text-foreground transition-colors duration-150 group-hover:text-primary"
         >
           {title}
         </Link>

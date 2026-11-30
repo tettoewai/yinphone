@@ -53,13 +53,14 @@
     "removeFromFavourites": "အကြိုက်ဆုံးစာရင်းမှ ဖယ်ရှားရန်",
     "shareProduct": "မျှဝေရန်",
     "linkCopied": "လင့်ခ် ကူးယူပြီးပါပြီ",
-    "showPhoto": "ဓာတ်ပုံ {index, number} / {total, number} ကို ပြရန်",
+    "showPhoto": "ဓာတ်ပုံ {index, number, digits} / {total, number, digits} ကို ပြရန်",
     "closeDialog": "{title} ကို ပိတ်ရန်",
     "decreaseQuantity": "အရေအတွက် လျှော့ရန်",
     "increaseQuantity": "အရေအတွက် တိုးရန်",
     "quantity": "အရေအတွက်",
     "zoomIn": "ချဲ့ကြည့်ရန်",
-    "zoomOut": "ချုံ့ကြည့်ရန်"
+    "zoomOut": "ချုံ့ကြည့်ရန်",
+    "scrollToTop": "အပေါ်ဆုံးသို့ ပြန်သွားရန်"
   },
   "Nav": {
     "home": "ပင်မစာမျက်နှာ",
@@ -70,7 +71,7 @@
     "saved": "သိမ်းထားသည်များ",
     "savedShort": "သိမ်းထားသည်",
     "savedAria": "သိမ်းထားသော ပစ္စည်းများ",
-    "savedAriaCount": "သိမ်းထားသော ပစ္စည်း ({count, number}) ခု",
+    "savedAriaCount": "သိမ်းထားသော ပစ္စည်း ({count, number, digits}) ခု",
     "menu": "မီနူး",
     "menuDescription": "YinPhone Boutique Yangon",
     "openMenu": "မီနူး ဖွင့်ရန်",
@@ -128,8 +129,8 @@
   "Catalog": {
     "allItems": "ပစ္စည်းအားလုံး",
     "all": "အားလုံး",
-    "results": "{count, number} ထည်",
-    "found": "{count, number} ထည် တွေ့ရှိပါတယ်",
+    "results": "{count, number, digits} ထည်",
+    "found": "{count, number, digits} ထည် တွေ့ရှိပါတယ်",
     "filter": "စစ်ထုတ်ရန်",
     "category": "အမျိုးအစား",
     "price": "ဈေးနှုန်း",
@@ -147,7 +148,7 @@
     "closeSearch": "ရှာဖွေမှု ပိတ်ရန်",
     "searchResults": "“{query}” အတွက် ရှာဖွေမှုရလဒ်",
     "loadMore": "ထပ်မံကြည့်ရှုရန်",
-    "shown": "စုစုပေါင်း {total, number} ထည်မှ {visible, number} ထည် ပြထားပါသည်",
+    "shown": "စုစုပေါင်း {total, number, digits} ထည်မှ {visible, number, digits} ထည် ပြထားပါသည်",
     "empty": {
       "title": "ဤအမျိုးအစားတွင် ပစ္စည်းမရှိသေးပါ",
       "hint": "တခြားဈေးနှုန်း သို့မဟုတ် ဆိုဒ်ပြောင်း၍ ရှာကြည့်ပါ",
@@ -160,18 +161,18 @@
       "price": "ဈေးနှုန်း (ကျပ်)",
       "size": "ဆိုဒ်",
       "clear": "ပြန်စရန်",
-      "apply": "ရလဒ် {count, number} ခု ကြည့်ရန်"
+      "apply": "ရလဒ် {count, number, digits} ခု ကြည့်ရန်"
     },
     "priceRanges": {
-      "between": "{min, number} – {max, number} ကျပ်",
-      "above": "{min, number} ကျပ် အထက်",
+      "between": "{min, number, digits} – {max, number, digits} ကျပ်",
+      "above": "{min, number, digits} ကျပ် အထက်",
       "under35kShort": "၂၀k–၃၅k",
       "mid35k50kShort": "၃၅k–၅၀k",
       "over50kShort": "၅၀k+"
     }
   },
   "Product": {
-    "stockLeft": "{count, number} ထည်သာ ကျန်ပါတော့သည်",
+    "stockLeft": "{count, number, digits} ထည်သာ ကျန်ပါတော့သည်",
     "sizeChoose": "ဆိုဒ် ရွေးချယ်ပါ",
     "modelWears": "မော်ဒယ် ဝတ်ဆင်ထားသောဆိုဒ် - {size}",
     "color": "အရောင်",
@@ -199,7 +200,7 @@
     "title": "မှာယူမှု အကျဉ်းချုပ်",
     "subtitle": "မှာယူမည့် အချက်အလက်များကို စစ်ဆေးပြီး အတည်ပြုပါ",
     "total": "စုစုပေါင်း ကျသင့်ငွေ",
-    "maxQty": "တစ်ကြိမ်လျှင် အများဆုံး {count, number} ထည်",
+    "maxQty": "တစ်ကြိမ်လျှင် အများဆုံး {count, number, digits} ထည်",
     "required": "ဝယ်ယူသူ အချက်အလက်",
     "name": "အမည်",
     "namePlaceholder": "မသီတာ",
@@ -227,7 +228,7 @@
   },
   "Saved": {
     "title": "သိမ်းထားသော ပစ္စည်းများ",
-    "count": "{count, number} ထည် သိမ်းထားသည်",
+    "count": "{count, number, digits} ထည် သိမ်းထားသည်",
     "empty": {
       "title": "သိမ်းထားသော ပစ္စည်း မရှိသေးပါ",
       "hint": "နှစ်သက်ရာ အထည်ပေါ်ရှိ အသည်းပုံလေးကို နှိပ်ပြီး ဤနေရာတွင် သိမ်းထားနိုင်ပါသည်။"
@@ -255,15 +256,15 @@
     },
     "stats": {
       "buyers": {
-        "value": "{count, number}+",
+        "value": "{count, number, digits}+",
         "label": "အားပေးသူများ"
       },
       "designs": {
-        "value": "{count, number}+",
+        "value": "{count, number, digits}+",
         "label": "ဒီဇိုင်းပေါင်း"
       },
       "rating": {
-        "value": "{value, number}",
+        "value": "{value, number, digits}",
         "label": "သုံးသပ်ချက် ရမှတ်"
       }
     },

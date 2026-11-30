@@ -10,6 +10,8 @@ import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@workspace/ui/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils"
 import Footer from "@/components/footer"
+import ScrollToTop from "@/components/scroll-to-top"
+import SiteHeader from "@/components/site-header"
 import { routing } from "@/i18n/routing"
 import { FavouritesProvider } from "@/lib/favourites"
 
@@ -89,8 +91,10 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ThemeProvider>
             <FavouritesProvider>
+              <SiteHeader />
               {children}
               <Footer />
+              <ScrollToTop />
             </FavouritesProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

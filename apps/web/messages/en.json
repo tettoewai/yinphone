@@ -59,7 +59,8 @@
     "increaseQuantity": "Increase quantity",
     "quantity": "Quantity",
     "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out"
+    "zoomOut": "Zoom out",
+    "scrollToTop": "Back to top"
   },
   "Nav": {
     "home": "Home",

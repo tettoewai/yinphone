@@ -38,7 +38,7 @@ export default function CatalogHeader({
         <Link
           href="/"
           aria-label={common("goHome")}
-          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md"
+          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md lg:hidden"
         >
           <ArrowLeft
             className="size-[22px] text-foreground"
