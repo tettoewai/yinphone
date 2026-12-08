@@ -3,8 +3,8 @@ import createMiddleware from "next-intl/middleware"
 import { routing } from "./i18n/routing"
 
 /**
- * Locale routing: rewrites unprefixed requests to the default (Myanmar)
- * locale and keeps `/en/...` for English. This file is `proxy.ts` rather than
+ * Locale routing: rewrites unprefixed requests to the default (English)
+ * locale and keeps `/my/...` for Myanmar. This file is `proxy.ts` rather than
  * `middleware.ts` because Next 16 renamed the convention.
  */
 export default createMiddleware(routing)

@@ -17,14 +17,14 @@ export const SITE_NAME = "YinPhone Boutique Yangon"
 /** Open Graph wants a territory-qualified locale, not the bare i18n code. */
 const OG_LOCALES: Record<Locale, string> = { my: "my_MM", en: "en_US" }
 
-/** Absolute URL for a locale-aware path, e.g. `/en/catalog`. */
+/** Absolute URL for a locale-aware path, e.g. `/my/catalog`. */
 export function localizedUrl(locale: Locale, href: string) {
   return `${SITE_URL}${getPathname({ locale, href })}`
 }
 
 /**
  * Canonical and `hreflang` links for a route that exists at the same path in
- * both locales. `getPathname` honours `localePrefix: "as-needed"`, so Myanmar
+ * both locales. `getPathname` honours `localePrefix: "as-needed"`, so English
  * stays unprefixed.
  */
 export function alternatesFor(locale: Locale, href: string) {
@@ -33,7 +33,7 @@ export function alternatesFor(locale: Locale, href: string) {
     languages: {
       my: getPathname({ locale: "my", href }),
       en: getPathname({ locale: "en", href }),
-      "x-default": getPathname({ locale: "my", href }),
+      "x-default": getPathname({ locale: "en", href }),
     },
   }
 }

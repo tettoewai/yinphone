@@ -22,7 +22,7 @@ function languagesFor(href: string) {
   return {
     my: localizedUrl("my", href),
     en: localizedUrl("en", href),
-    "x-default": localizedUrl("my", href),
+    "x-default": localizedUrl("en", href),
   }
 }
 
@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ).catch(() => [])
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: localizedUrl("my", route.href),
+    url: localizedUrl("en", route.href),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
     alternates: { languages: languagesFor(route.href) },
@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const href = `/products/${product.slug}`
 
     return {
-      url: localizedUrl("my", href),
+      url: localizedUrl("en", href),
       lastModified: product.createdAt,
       changeFrequency: "weekly",
       priority: 0.8,

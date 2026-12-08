@@ -6,7 +6,7 @@ import { routing } from "./routing"
 
 /**
  * Resolves the locale from the `[locale]` root segment and loads its message
- * catalogue. Unknown segments fall back to Myanmar instead of 404ing here, so
+ * catalogue. Unknown segments fall back to English instead of 404ing here, so
  * the proxy can still rewrite them.
  */
 export default getRequestConfig(async () => {
