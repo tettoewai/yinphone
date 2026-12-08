@@ -13,6 +13,12 @@ import { formatPrice } from "@/lib/format"
 
 type CatalogCardProps = {
   product: CatalogProduct
+  /**
+   * Load the photo immediately instead of lazily. Set this for the cards in the
+   * first grid row so the above-the-fold image is not deferred (it is often the
+   * Largest Contentful Paint element).
+   */
+  eager?: boolean
 }
 
 /**
@@ -26,7 +32,7 @@ type CatalogCardProps = {
  * portrait/landscape uploads are never sliced, and the title reserves two lines
  * so a one-line title doesn't produce a shorter tile than its neighbour.
  */
-export default function CatalogCard({ product }: CatalogCardProps) {
+export default function CatalogCard({ product, eager }: CatalogCardProps) {
   const { id, image, alt, title, price, badge, compareAtPrice, soldOut } =
     product
   const href = `/products/${id}`
@@ -45,6 +51,7 @@ export default function CatalogCard({ product }: CatalogCardProps) {
             width={480}
             height={600}
             sizes="(min-width: 1280px) 290px, (min-width: 768px) 30vw, 46vw"
+            loading={eager ? "eager" : "lazy"}
             className="aspect-4/5 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </Link>

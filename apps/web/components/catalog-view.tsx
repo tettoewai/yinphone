@@ -242,8 +242,14 @@ export default function CatalogView({
             isPending && "opacity-60"
           )}
         >
-          {visible.map((product) => (
-            <CatalogCard key={product.id} product={product} />
+          {visible.map((product, index) => (
+            <CatalogCard
+              key={product.id}
+              product={product}
+              // The first page of cards sits above the fold; leaving them lazy
+              // makes the grid's largest image the LCP element.
+              eager={index < PAGE_SIZE}
+            />
           ))}
         </div>
       ) : (
