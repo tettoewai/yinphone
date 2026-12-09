@@ -35,42 +35,47 @@ const channels = [
 ];
 
 // ---------- Categories ----------
+// The product lines the shop actually sells, taken from its Facebook page
+// (https://www.facebook.com/dresstoslay.chaton). Product names stay in the
+// brand's own English so the storefront, the admin console and the page all
+// agree.
 const categories = [
-  { slug: 'blouses', nameMy: 'ရင်ဖုံး', nameEn: 'Blouses', sortOrder: 1 },
-  { slug: 'longyi', nameMy: 'လုံချည်', nameEn: 'Longyi', sortOrder: 2 },
+  { slug: 'tops', nameMy: 'အင်္ကျီများ', nameEn: 'Tops', sortOrder: 1 },
+  { slug: 'dresses', nameMy: 'ဂါဝန်', nameEn: 'Dresses', sortOrder: 2 },
   {
-    slug: 'dresses-sets',
-    nameMy: 'ဂါဝန်နှင့် အစုံ',
-    nameEn: 'Dresses & Sets',
-    sortOrder: 3,
-  },
-  // Added from the admin console and copied as-is so a fresh seed matches the
-  // live catalogue. Two rough edges came along with them: `tops-blouses` shares
-  // sortOrder 3 with `dresses-sets` (so that pair has no stable display order)
-  // and `coord-sets` still uses its slug as the English name. Fix both in the
-  // admin console first, then mirror the result here.
-  {
-    slug: 'tops-blouses',
-    nameMy: 'အင်္ကျီများ',
-    nameEn: 'Tops & Blouses',
-    sortOrder: 3,
-  },
-  {
-    slug: 'coord-sets',
-    nameMy: 'နှစ်ထည်တွဲ ဝတ်စုံ',
-    nameEn: 'coord-sets',
-    sortOrder: 6,
-  },
-  {
-    slug: 'pants-skirts',
+    slug: 'bottoms',
     nameMy: 'ဘောင်းဘီနှင့် စကတ်',
     nameEn: 'Pants & Skirts',
-    sortOrder: 7,
+    sortOrder: 3,
+  },
+  {
+    slug: 'outerwear',
+    nameMy: 'အင်္ကျီအပေါ်',
+    nameEn: 'Jackets & Coats',
+    sortOrder: 4,
+  },
+  {
+    slug: 'menswear',
+    nameMy: 'အမျိုးသား',
+    nameEn: "Men's Wear",
+    sortOrder: 5,
+  },
+  {
+    slug: 'one-set',
+    nameMy: 'One Set',
+    nameEn: 'One Set',
+    sortOrder: 6,
   },
 ];
 
 // ---------- Products ----------
-// Prices and stock are sample values. Burmese text should be reviewed by a native speaker.
+// Names, prices, colours and size ranges come from the launch posts on the
+// shop's Facebook page. Only pieces the page has really photographed are kept:
+// products it has only shown in video are left out until real photos exist.
+// The page sells XS–2XL while the storefront enum stops at XL, so those ends are
+// folded into S/M/L/XL here. Pieces the shop has retired stay in the list with
+// `isActive: false` so past orders keep resolving, while the storefront hides
+// them.
 type SeedProduct = {
   slug: string;
   category: string;
@@ -80,380 +85,349 @@ type SeedProduct = {
   descriptionEn: string;
   priceMmk: number;
   stock: number;
-  /** Empty means one size fits all (e.g. longyi), not out of stock. */
+  /** Empty means one size fits all (free-size pieces), not out of stock. */
   sizes: ProductSize[];
   /** Omitted means active (`true`); retired products stay but are hidden. */
   isActive?: boolean;
 };
 
 const products: SeedProduct[] = [
-  // Blouses
+  // Tops
   {
-    slug: 'classic-cotton-yin-phone',
-    category: 'blouses',
-    nameMy: 'ရိုးရာ ရင်ဖုံး',
-    nameEn: 'Classic Cotton Yin Phone',
-    descriptionMy: 'နေ့စဉ်ဝတ်ရန် အသင့်တော်ဆုံး ရိုးရှင်းသော ဝါဂွန်ရင်ဖုံး။',
-    descriptionEn:
-      'Simple everyday cotton yin phone, comfortable for all-day wear.',
-    priceMmk: 18000,
-    stock: 12,
-    sizes: ['S', 'M', 'L'],
-  },
-  {
-    slug: 'embroidered-yin-phone-white',
-    category: 'blouses',
-    nameMy: 'ပန်းပွင့်ထိုး ရင်ဖုံး (ဖြူ)',
-    nameEn: 'Embroidered Yin Phone (White)',
-    descriptionMy: 'ဖြူရောင်အခြေခံပေါ်တွင် ပန်းပွင့်ထိုးအလုပ်ပါဝင်သည်။',
-    descriptionEn:
-      'White base with hand-finished floral embroidery on the front panel.',
-    priceMmk: 26000,
-    stock: 6,
-    sizes: ['S', 'M'],
-  },
-  {
-    slug: 'everyday-linen-blouse',
-    category: 'blouses',
-    nameMy: 'လိနင် ရင်ဖုံး',
-    nameEn: 'Everyday Linen Blouse',
+    slug: 'boat-neck-top',
+    category: 'tops',
+    nameMy: 'Boat Neck Top',
+    nameEn: 'Boat Neck Top',
     descriptionMy:
-      'လေဝင်လေထွက်ကောင်းသော လိနင်အထည်။ ပူသော ရာသီအတွက် သင့်တော်သည်။',
-    descriptionEn: 'Breathable linen for hot weather, with a relaxed fit.',
-    priceMmk: 22000,
-    stock: 9,
+      'ချည်ဆွဲသားဖြင့် ချုပ်ထားပြီး လည်ပင်းဖြတ်ပုံ ရိုးရှင်းလှပသည့် Boat Neck Top။ Grey နှင့် Black နှစ်ရောင် ရရှိသည်။',
+    descriptionEn:
+      'Soft cotton-knit boat-neck top with a clean neckline. The grey colourway joins the original black; easy with tailoring or denim.',
+    priceMmk: 29500,
+    stock: 18,
     sizes: ['S', 'M', 'L'],
-  },
-  {
-    slug: 'mandalay-style-yin-phone-navy',
-    category: 'blouses',
-    nameMy: 'မန္တလေးပုံစံ ရင်ဖုံး (နီလာ)',
-    nameEn: 'Mandalay-Style Yin Phone (Navy)',
-    descriptionMy: 'မန္တလေးပုံစံ ဖြတ်တောက်ချုပ်ဆိုထားသော နီလာရောင် ရင်ဖုံး။',
-    descriptionEn: 'Traditional Mandalay cut in deep navy.',
-    priceMmk: 24000,
-    stock: 8,
-    sizes: ['M', 'L', 'XL'],
-  },
-  {
-    slug: 'mandarin-collar-blouse',
-    category: 'blouses',
-    nameMy: 'မန်ဒရင်း ကော်လံ ရင်ဖုံး',
-    nameEn: 'Mandarin Collar Fusion Blouse',
-    descriptionMy:
-      'ရိုးရာပုံစံကို ခေတ်သစ် မန်ဒရင်းကော်လံဖြင့် ပေါင်းစပ်ထားသည်။',
-    descriptionEn:
-      'Traditional silhouette with a modern mandarin collar. Works for office and events.',
-    priceMmk: 28000,
-    stock: 5,
-    sizes: ['S', 'M', 'L'],
-  },
-
-  // Longyi
-  // Longyi are sold free-size, so they carry no size options. Swap in real
-  // sizes if the shop stocks waist-sized longyi.
-  {
-    slug: 'checked-cotton-longyi',
-    category: 'longyi',
-    nameMy: 'စစ်ကွင်း လုံချည်',
-    nameEn: 'Checked Cotton Longyi',
-    descriptionMy: 'ကြီးမားသော စစ်ကွင်းပုံစံ ဝါဂွန်လုံချည်။',
-    descriptionEn:
-      'Classic checked cotton longyi with a comfortable waistband.',
-    priceMmk: 32000,
-    stock: 10,
-    sizes: [],
-  },
-  {
-    slug: 'silk-blend-longyi-gold',
-    category: 'longyi',
-    nameMy: 'ပိုးရောထည် လုံချည် (ရွှေအစွန်း)',
-    nameEn: 'Silk-Blend Longyi (Gold Trim)',
-    descriptionMy: 'ပိုးရောထည်ဖြင့် ရွှေအစွန်းပါသော အထူးအခမ်းအနား လုံချည်။',
-    descriptionEn:
-      'Silk-blend longyi with gold trim, suited for ceremonies and celebrations.',
-    priceMmk: 65000,
-    stock: 4,
-    sizes: [],
-  },
-  {
-    slug: 'everyday-plain-cotton-longyi',
-    category: 'longyi',
-    nameMy: 'သာမန် လုံချည်',
-    nameEn: 'Everyday Plain Cotton Longyi',
-    descriptionMy: 'အရောင်တစ်ထည်တည်းဖြင့် နေ့စဉ်သုံး ဝါဂွန်လုံချည်။',
-    descriptionEn:
-      'Solid-color everyday cotton longyi that pairs with any blouse.',
-    priceMmk: 19000,
-    stock: 15,
-    sizes: [],
-  },
-  {
-    slug: 'ikat-style-longyi',
-    category: 'longyi',
-    nameMy: 'ရောင်စုံ လုံချည်',
-    nameEn: 'Colorful Ikat-Style Longyi',
-    descriptionMy: 'အရောင်စုံ ဒီဇိုင်းဖြင့် ထူးခြားသော လုံချည်။',
-    descriptionEn:
-      'Colorful ikat-inspired pattern for a standout everyday look.',
-    priceMmk: 38000,
-    stock: 6,
-    sizes: [],
-  },
-  {
-    slug: 'pastel-striped-longyi',
-    category: 'longyi',
-    nameMy: 'ဆော့ဖ်ရောင် မျဉ်းကြောင်း လုံချည်',
-    nameEn: 'Pastel Striped Longyi',
-    descriptionMy: 'ပေါ့ပါးသော ပါစတယ်ရောင် မျဉ်းကြောင်းပုံစံ။',
-    descriptionEn:
-      'Light pastel stripes, ideal for warm days and casual outings.',
-    priceMmk: 27000,
-    stock: 7,
-    sizes: [],
-  },
-
-  // Dresses & sets
-  {
-    slug: 'classic-yin-phone-longyi-set',
-    category: 'dresses-sets',
-    nameMy: 'ရင်ဖုံးနှင့် လုံချည် အစုံ',
-    nameEn: 'Classic Yin Phone & Longyi Set',
-    descriptionMy: 'ရင်ဖုံးနှင့် လုံချည် တွဲဖက်ဝတ်စုံ။',
-    descriptionEn: 'Matching yin phone and longyi set, ready to wear.',
-    priceMmk: 45000,
-    stock: 5,
-    sizes: ['S', 'M', 'L'],
-  },
-  {
-    slug: 'floral-midi-dress',
-    category: 'dresses-sets',
-    nameMy: 'ပန်းပွင့်ဝတ်စုံ ဂါဝန်',
-    nameEn: 'Floral Midi Dress',
-    descriptionMy: 'ခါးသေးသော ပန်းပွင့်ပုံ မီဒီဂါဝန်။',
-    descriptionEn: 'Fitted waist with a flowing floral midi skirt.',
-    priceMmk: 35000,
-    stock: 6,
-    sizes: ['S', 'M', 'L'],
-    // Retired in the admin console in favour of the v-neck cut below.
     isActive: false,
   },
   {
-    slug: 'floral-v-neck-midi-dress',
-    category: 'dresses-sets',
-    nameMy: 'ပန်းပွင့် ဂါဝန်ရှည်',
-    nameEn: 'Floral V-Neck Midi Dress',
+    slug: 'shoulder-off-top',
+    category: 'tops',
+    nameMy: 'Shoulder Off Top',
+    nameEn: 'Shoulder Off Top',
     descriptionMy:
-      'ခါးစည်းကြိုးပါဝင်ပြီး အပြင်တွေသွားတဲ့အခါ ဝတ်လို့ကောင်းတဲ့ ပန်းပွင့်ဂါဝန်',
+      'ပခုံးပေါ်ဖြတ် Shoulder Off ဒီဇိုင်းနှင့် Premium Soft T-Shirt ဆွဲသားဖြင့် ချုပ်ထားသော အင်္ကျီ။ Dark Blue နှင့် Grey နှစ်ရောင် ရရှိသည်။',
     descriptionEn:
-      'A-line floral midi dress with a tie-waist detail for weekend outings.',
-    priceMmk: 35000,
-    stock: 17,
+      'Off-shoulder top in a premium soft t-shirt fabric, with a minimalist cut that shows off the shoulder line. Dark blue and grey.',
+    priceMmk: 39500,
+    stock: 11,
     sizes: ['S', 'M', 'L'],
+    isActive: false,
   },
   {
-    slug: 'linen-wrap-dress',
-    category: 'dresses-sets',
-    nameMy: 'လိနင် ခြုံဝတ်ဂါဝန်',
-    nameEn: 'Linen Wrap Dress',
-    descriptionMy: 'လိနင်အထည်ဖြင့် ချုပ်ထားသော ခြုံဝတ် ဂါဝန်။',
+    slug: 'ribbon-tops',
+    category: 'tops',
+    nameMy: 'Ribbon Tops',
+    nameEn: 'Ribbon Tops',
+    descriptionMy:
+      'ပခုံးကြိုးချည် Ribbon ဒီဇိုင်းပါသော နွေရာသီအင်္ကျီ။ Baby Blue၊ Sunny Yellow နှင့် Candy Pink အရောင်များ ရရှိသည်။',
     descriptionEn:
-      'Adjustable wrap-style linen dress for everyday and casual events.',
-    priceMmk: 39000,
-    stock: 4,
+      'Tie-shoulder ribbon top in soft pastel shades — baby blue, sunny yellow and candy pink.',
+    priceMmk: 28500,
+    stock: 13,
+    sizes: ['S', 'M', 'L', 'XL'],
+    isActive: false,
+  },
+  {
+    slug: 'a-cheik-vest',
+    category: 'tops',
+    nameMy: 'A Cheik Vest',
+    nameEn: 'A Cheik Vest',
+    descriptionMy:
+      'နေ့စဉ်ဘဝမှာ Stylish ဖြစ်ပြီး သက်တောင့်သက်သာရှိစေမယ့် Essential Set လေးတွေရှာနေတယ်ဆိုရင်တော့ char ရဲ့ ELORA Top, A Cheik Vest & The Everyday Tailored Skort လေးတွေက အဖြေပါပဲ။ 🫶🏻❤️\nသေသပ်လှပတဲ့ Tailoring အချိုးအစားလေးတွေကြောင့် ဝတ်လိုက်တာနဲ့ ပုံကျပြီး Blouse လေးတွေကElegance ဖြစ်စေမယ့်အပြင်၊ Shorts ပါဝင်တာမို့ တစ်နေ့လုံး ဘာပဲလုပ်လုပ် လွတ်လပ်စွာ နဲ့ သွားလာလှုပ်ရှားနိုင်မှာပါ။',
+    descriptionEn:
+      "If you're looking for an essential set that keeps you stylish and comfortable in everyday life, char's ELORA Top, A Cheik Vest & The Everyday Tailored Skort are the answer. 🫶🏻❤️\n\nThanks to their neat, flattering tailored proportions, they drape nicely the moment you put them on—while the blouse brings an elegant touch, and the built-in shorts let you move around freely all day no matter what you're doing.",
+    priceMmk: 45500,
+    stock: 8,
+    sizes: ['S', 'M', 'L', 'XL'],
+  },
+
+  // Dresses
+  {
+    slug: 'the-lotus-dress',
+    category: 'dresses',
+    nameMy: 'The Lotus Dress',
+    nameEn: 'The Lotus Dress',
+    descriptionMy:
+      'Mandarin Collar လည်ပင်းနှင့် ရှေ့ကြယ်သီးဒီဇိုင်း၊ Korea Twill အထည်ဖြင့် ချုပ်ထားသော The Lotus Dress။ Oatmeal နှင့် Maroon။',
+    descriptionEn:
+      'Mandarin-collar dress in Korea twill with a buttoned front and a waist-defining cut, in oatmeal and maroon.',
+    priceMmk: 68500,
+    stock: 10,
     sizes: ['S', 'M', 'L', 'XL'],
   },
   {
-    slug: 'two-piece-cotton-set',
-    category: 'dresses-sets',
-    nameMy: 'ဝါဂွန် နှစ်ထပ် အစုံ',
-    nameEn: 'Two-Piece Cotton Set',
-    descriptionMy: 'ရင်ဖုံးပုံစံ အပေါ်ပိုင်းနှင့် စကတ် အောက်ပိုင်း အစုံ။',
-    descriptionEn: 'Cropped top and skirt set in soft cotton.',
-    priceMmk: 42000,
-    stock: 5,
-    sizes: ['S', 'M'],
-  },
-  {
-    slug: 'festive-celebration-gown',
-    category: 'dresses-sets',
-    nameMy: 'ပွဲတော်ဝတ် ဂါဝန်',
-    nameEn: 'Festive Celebration Gown',
-    descriptionMy: 'ပွဲတော်နှင့် အခမ်းအနားများအတွက် အထူးဂါဝန်။',
-    descriptionEn: 'Statement gown for festivals and formal celebrations.',
-    priceMmk: 85000,
-    stock: 2,
-    sizes: ['M', 'L', 'XL'],
-  },
-
-  // Tops & blouses
-  {
-    slug: 'puff-sleeve-linen-blouse',
-    category: 'tops-blouses',
-    nameMy: 'လက်ဖောင်း လီနင်အင်္ကျီ',
-    nameEn: 'Puff-Sleeve Linen Blouse',
+    slug: 'contour-dress',
+    category: 'dresses',
+    nameMy: 'Contour Dress',
+    nameEn: 'Contour Dress',
     descriptionMy:
-      'နေ့စဉ်နှင့် ရုံးတက်ဝတ်ရန် သင့်တော်သော ပေါ့ပါးအေးမြသည့် လီနင်အင်္ကျီ',
+      'Char ရဲ့ ဒီဇိုင်းအသစ်စက်စက် "Contour Dress" ကို ဒီနေ့မှာပဲ New Arrival အဖြစ် စတင်မိတ်ဆက်ပေးလိုက်ပါပြီ။ ခန္ဓာကိုယ်ကောက်ကြောင်းကို လှလှပပ Shape ထွက်စေတဲ့အပြင် Premium ဖြစ်တဲ့ Korea Twill (Hugo) Fabric ကို အသုံးပြုထားလို့ ကိုယ်ကြပ်ဒီဇိုင်းဆိုပေမယ့် ဝတ်လိုက်ရင် သက်တောင့်သက်သာရှိမှုကို အပြည့်အဝ ပေးစွမ်းနိုင်မယ့် design အသစ်လေးပါ။ 😘\nအရောင်အနေနဲ့လည်း Classy ဖြစ်တဲ့ Beige နဲ့ Burgundy ဆိုပြီး (၂) ရောင်လုံး စိတ်ကြိုက်ရွေးချယ်နိုင်ပါတယ်။',
     descriptionEn:
-      'Lightweight, breathable linen blouse suitable for casual outings and office wear.',
-    priceMmk: 25000,
-    stock: 35,
-    sizes: ['S', 'M', 'L', 'XL'],
+      'Today, Char is officially launching its brand-new design, the “Contour Dress,” as a New Arrival. Not only does it beautifully accentuate your silhouette, it is also crafted from premium Korea Twill (Hugo) fabric—so even with a body-hugging cut, this new design delivers complete comfort when worn. 😘\n\nFor colors, you can take your pick between two classy shades: Beige and Burgundy.',
+    priceMmk: 62500,
+    stock: 12,
+    sizes: ['S', 'L', 'XL'],
   },
   {
-    slug: 'ribbed-knit-crop-top',
-    category: 'tops-blouses',
-    nameMy: 'ခါးတို ချည်သားတီရှပ်',
-    nameEn: 'Ribbed Knit Crop Top',
+    slug: 'vintage-floral-dress',
+    category: 'dresses',
+    nameMy: 'Vintage Floral Dress',
+    nameEn: 'Vintage Floral Dress',
     descriptionMy:
-      'ဂျင်းဘောင်းဘီ၊ စကတ်တို့နှင့် တွဲဝတ်ရင် အရမ်းလိုက်တဲ့ ခါးတိုတီရှပ်',
+      'Floral Dress လေးတွေက အမြဲတမ်း Classic ဖြစ်နေမှာပဲလားဆိုတဲ့ မေးခွန်းအတွက် Char ရဲ့ Vintage Floral Dress လေးကအဖြေပေးပါလိမ့်မယ်။ 😍\nမိန်းကလေးဆန်ဆန် နူးညံ့တဲ့ Look ကို အပြည့်အဝပေးစွမ်းနိုင်ရုံတင်မကဘဲ အထာကျကျနဲ့ ဓာတ်ဖမ်းချင်တဲ့သူတွေအတွက်လည်း အကောင်းဆုံး Outfit ဖြစ်မှာ အသေအချာပါပဲ။ Cutting ပိုင်းမှာလည်း သေသပ်ပြီး summer အတွက် သင့်တော်တဲ့အပြင် Colorful ဖြစ်တဲ့ ဒီပန်းပွင့်လေးတွေက ကောင်မလေးတွေ ကို အလှဆုံးဖြစ်အောင် ပံ့ပိုးပေးမှာမို့ အခုပဲ order တင်လိုက်တော့နော်။',
     descriptionEn:
-      'Stretchy ribbed crop top that pairs cleanly with high-waist trousers or skirts.',
-    priceMmk: 15000,
-    stock: 17,
-    sizes: ['S', 'M', 'L'],
-  },
-
-  // Co-ord sets
-  {
-    slug: 'batwing-top-wide-leg-pant-co-ord-set',
-    category: 'coord-sets',
-    nameMy: 'အင်္ကျီနှင့် ဘောင်းဘီပွ နှစ်ထည်တွဲ',
-    nameEn: 'Batwing Top & Wide-Leg Pant Co-ord Set',
-    descriptionMy:
-      'ဂျင်းဘောင်းဘီ၊ စကတ်တို့နှင့် တွဲဝတ်ရင် အရမ်းလှတဲ့ ခါးတိုတီရှပ်',
-    descriptionEn:
-      'Stretchy ribbed crop top that pairs cleanly with high-waist trousers or skirts.',
-    priceMmk: 15000,
-    stock: 50,
-    sizes: ['S', 'M', 'L'],
+      "For anyone wondering whether floral dresses will always remain a classic, Char’s Vintage Floral Dress is the answer. 😍\n\nNot only does it give you a soft, feminine look, it’s also guaranteed to be the ultimate outfit for anyone wanting to take stylish, aesthetic photos. With neat tailoring that's perfect for summer, these colorful floral prints will bring out the prettiest in every girl—so place your order now!",
+    priceMmk: 26000,
+    stock: 13,
+    sizes: ['S', 'L', 'XL'],
   },
 
   // Pants & skirts
   {
-    slug: 'high-waist-wide-leg-trousers',
-    category: 'pants-skirts',
-    nameMy: 'ခါးမြင့် ဘောင်းဘီပွ',
-    nameEn: 'High-Waist Wide-Leg Trousers',
+    slug: 'capri-pants',
+    category: 'bottoms',
+    nameMy: 'Capri Pants',
+    nameEn: 'Capri Pants',
     descriptionMy:
-      'အသားပျော့ပျောင်းပြီး ဝတ်ရသက်သောင့်သက်သာရှိတဲ့ ခါးမြင့်ဘောင်းဘီရှည်',
+      'Cotton အထည်ဖြင့် ချုပ်ထားပြီး ဒူးနားတွင် ငွေရောင်ကြယ်သီးအသေးစိတ်ပါသော Capri Pants။',
     descriptionEn:
-      'Tailored high-rise wide-leg pants with a relaxed drape for daily wear.',
-    priceMmk: 28000,
-    stock: 30,
+      'Cotton capri pants with a zip front and silver buttons at the knee, cut to flatter every body type.',
+    priceMmk: 68500,
+    stock: 16,
+    sizes: ['S', 'M', 'L', 'XL'],
+    isActive: false,
+  },
+  {
+    slug: 'everyday-tailored-skort',
+    category: 'bottoms',
+    nameMy: 'Everyday Tailored Skort',
+    nameEn: 'Everyday Tailored Skort',
+    descriptionMy:
+      'Korea Twill ဖြင့် ချုပ်ထားသော Everyday Tailored Skort။ Maroon၊ Black၊ Dusty Pink၊ Sand၊ Hazel Brown နှင့် Chambray အရောင်များ ရရှိသည်။',
+    descriptionEn:
+      'Tailored Korea-twill skort in maroon, black, dusty pink, sand, hazel brown and chambray. Larger sizes are priced a little higher on the page.',
+    priceMmk: 34500,
+    stock: 12,
+    sizes: ['S', 'M', 'L', 'XL'],
+    isActive: false,
+  },
+  {
+    slug: 'front-slit-skirt',
+    category: 'bottoms',
+    nameMy: 'Front Slit Skirt',
+    nameEn: 'Front Slit Skirt',
+    descriptionMy:
+      'ရှေ့ခွဲဒီဇိုင်းပါသော ရုံးတက်ဝတ်ရန် သင့်တော်သည့် Front Slit Skirt။ Black၊ Taupe နှင့် Blue Gray အရောင်များ ရရှိသည်။',
+    descriptionEn:
+      'Office-friendly front-slit skirt with a clean tailored line, in black, taupe and blue grey.',
+    priceMmk: 32500,
+    stock: 10,
+    sizes: ['S', 'M', 'L'],
+  },
+
+  // Outerwear
+  {
+    slug: 'denim-tweed-jacket',
+    category: 'outerwear',
+    nameMy: 'Denim Tweed Jacket',
+    nameEn: 'Denim Tweed Jacket',
+    descriptionMy:
+      'Denim နှင့် Tweed ကို ပေါင်းစပ်ထားသော Oversized Jacket၊ Black၊ White နှင့် Dark Red အရောင်များ ရရှိသည်။',
+    descriptionEn:
+      'Oversized jacket that pairs vintage denim with tweed, in black, white and dark red. Restocked after selling out.',
+    priceMmk: 78500,
+    stock: 9,
+    sizes: ['S', 'M', 'L', 'XL'],
+  },
+  {
+    slug: 'gold-culture-coat',
+    category: 'outerwear',
+    nameMy: 'Gold Culture Coat',
+    nameEn: 'Gold Culture Coat',
+    descriptionMy:
+      'Gold Culture Coat တစ်ထည် ဖြစ်လာဖို့ ရွေးချယ်ထားတဲ့ High Quality Fabric နဲ့ သေသပ်လွန်းတဲ့ Detail Cutting တွေကို ဒီနေ့မှာ အနီးကပ် မြင်တွေ့ရမှာပါ။ Best Seller တစ်ခုအဖြစ် ရပ်တည်နိုင်ခဲ့တာက ဒီလို Detail အသေးစိတ်ကအစ စိတ်တိုင်းကျအောင် ဖန်တီးထားလို့ပဲ ဖြစ်ပါတယ်။',
+    descriptionEn:
+      'Today, you will get an up-close look at the high-quality fabric and meticulous, detailed cutting chosen to create a Gold Culture Coat. The reason it has been able to stand as a bestseller is because every single detail—down to the smallest touch—has been crafted to perfection.',
+    priceMmk: 68000,
+    stock: 6,
+    sizes: ['S', 'M', 'L', 'XL'],
+  },
+
+  // Men's wear
+  {
+    slug: 'mens-denim-taikpon',
+    category: 'menswear',
+    nameMy: 'ဂျင်းတိုက်ပုံ',
+    nameEn: 'Denim Taikpon',
+    descriptionMy:
+      'သျှာကအမျိုးသားတွေအတွက်ရော မထုတ်ဘူးလားလို့ မေးကြလွန်းလို့ အမျိုးသားတွေလည်း သျှာက Modern Traditional Clothing Fashion လေးထုတ်ပေးလိုက်ပြီနော်။  \nတိုက်ပုံဆိုတာ မြန်မာအမျိုးသားတို့ရဲ့ ယဥ်ကျေးမှုအဆင်တန်ဆာဖြစ်သလို ဂျင်းဆိုတာလည်း အမျိုးသားတို့ရဲ့ မရှိမဖြစ် ဖက်ရှင် Style တစ်မျိုးပါပဲ။ 💙\nဒီနေ့မှာတော့ သျှာကို ခေတ်မီပြီး ဖက်ရှင်ကျတဲ့ အမျိုးသားထုကြီးအတွက် ဂျင်းနဲ့ တိုက်ပုံ ပေါင်းစပ်ဖန်တီးထားတဲ့ ဂျင်းတိုက်ပုံကို မိတ်ဆက်ပေးလိုက်ပါပြီ။',
+    descriptionEn:
+      "Because so many people kept asking if Shar releases items for men too, Shar has now launched a Modern Traditional Clothing Fashion piece for men as well!\nJust as the taikpon (traditional Burmese men's jacket) is a cultural garment for Burmese men, jeans are also an essential fashion style for men. 💙\nToday, for all the modern and stylish men out there, Shar is introducing the Jeans Taikpon—created by combining jeans and the taikpon.",
+    priceMmk: 66500,
+    stock: 6,
+    sizes: ['M', 'L', 'XL'],
+  },
+
+  // One set
+  {
+    slug: 'the-aura-set',
+    category: 'one-set',
+    nameMy: 'The Aura Set',
+    nameEn: 'The Aura Set',
+    descriptionMy:
+      'တစ်ခါတလေကျရင် ရှုပ်ထွေးစွာ ဝတ်ဆင်ထားတာထပ် ရိုးရှင်းပြီး သပ်ရပ်နေတဲ့ Look မျိုးက ပိုပြီး ဆွဲဆောင်မှုရှိတတ်ပါတယ်။ 🥰\nDubai Shimmer Organza အသားလေးက ဝတ်လိုက်ရင် ပေါ့ပါးပြီး ရိုးရိုးရှင်းရှင်းလေးနဲ့ တည်ငြိမ်ပြီး ဆန်းသစ်တဲ့ အလှကို ရရှိစေတာပါ။\nHeels လေးနဲ့ တွဲဖက်လိုက်ရင် Evening Dinner အတွက် အဆင်ပြေသွားသလို၊ Minimal Accessories လေးတွေနဲ့တင် ဘယ်အချိန်မဆို ငြိမ်ငြိမ်လေးနဲ့ ပွဲတိုးနေစေမှာပါ။',
+    descriptionEn:
+      "Sometimes, a simple and neat look is far more captivating than an overly elaborate outfit. 🥰\n\nThe Dubai Shimmer Organza fabric feels light when worn, effortlessly giving you a poised, fresh beauty in its simplicity.\n\nPair it with heels and you're ready for an evening dinner, or style it with just minimal accessories for a quiet, understated elegance that shines at any occasion.",
+    priceMmk: 48500,
+    stock: 10,
     sizes: ['S', 'M', 'L', 'XL'],
   },
 ];
 
 // ---------- Product images ----------
-// Mostly one photo per product, found by searching Pinterest for the product's
-// Myanmar name (see the board https://www.pinterest.com/cssaung/myanmar-dress/
-// for the same look). Each pin belongs to the shop or photographer that posted
-// it, so these are third-party photos: fine for local demos, but NOT licensed
-// for production, and hotlinking i.pinimg.com is against Pinterest's terms.
-// Replace with the shop's own product photos before go-live.
-//
-// A `hash` is the i.pinimg.com path, expanded to a 736x URL; products whose
-// photos came from elsewhere (or that list several) use full `url` entries.
-// `altText` describes the garment in the photo.
-type SeedImage =
-  { hash: string; altText: string } | { url: string; altText?: string | null };
+// Stills published by the shop on its Facebook page. Every product in this
+// catalogue has at least one. These are signed scontent URLs: they render while
+// the links are fresh, but they are not permanent, so copy the shop's own
+// originals into storage before go-live.
+type SeedImage = { url: string; altText?: string | null };
 
 const PRODUCT_IMAGES: Record<string, SeedImage | SeedImage[]> = {
-  // Blouses
-  'classic-cotton-yin-phone': {
-    hash: 'f0/51/be/f051becc0fb4b560ab8042c8e4699e62',
-    altText: 'Cream cotton yin phone with centre-front frog buttons',
+  'boat-neck-top': {
+    url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/916113152_1836575087597273_8148666149802202195_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=S1m9pJJOtRcQ7kNvwGapVHU&_nc_oc=AdpkNNKlPHyN0vvt6SFWpiKJhCTNNmGMJbao8uDSV6tOlGrBHpsx7pekspxtun5FFZw&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=rI23lON7KGnrUSk-TjFcjQ&_nc_ss=7b3a8&oh=00_AQVAlNzdhX1sOxbVmrPQwJgrhDdU7kSOOoB1bkxV6isg4w&oe=6B1ED851',
+    altText: 'Cotton Boat Neck Top in the new grey colourway',
   },
-  'embroidered-yin-phone-white': {
-    hash: '19/d0/0a/19d00ab33b8e58953fd3e63c2908c1e2',
-    altText: 'White yin phone with gold floral embroidery',
+  'shoulder-off-top': {
+    url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/764833039_1733895257865257_3653575497399094755_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x2048&ctp=s1024x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ISepJkVh8GcQ7kNvwEIWOlQ&_nc_oc=AdofANF4BVyD-nPcNEkxvxYYMk7MTFxwtBnYx1VH8vjGtnm63X7xdl2ypOKoT46sm40&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=itUu-trkkhSG6MPtCqQKWw&_nc_ss=7b3a8&oh=00_AQXdG0G8TvKJ97ChLnbRnpDYIdulC-plgwSa8Myr7WN6jg&oe=6B1F0489',
+    altText: 'Shoulder Off Top in the dark blue colourway',
   },
-  'everyday-linen-blouse': {
-    hash: 'e4/f0/94/e4f09431dbd75e55a828fae19aa347e9',
-    altText: 'Cream linen blouse with a relaxed boxy cut',
+  'ribbon-tops': {
+    url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/682724281_1650420199546097_8960046324612087143_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=-zLRCTZzRL0Q7kNvwHc381T&_nc_oc=Adr5YwWlRLuXfEbWcaEYq8X6vgtWKSeGPaOeQYnyLxfNKM3zPQa_ccGXciUfTQy1T2U&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=YqN19EHYJgswmURbl6_Vzw&_nc_ss=7b3a8&oh=00_AQVTQ0wwBLw1qQm0LgizQyv7OJpJT4VgQQ9Ap0fB2jAkng&oe=6B1F22C9',
+    altText: 'Ribbon Tops in the pastel colourways',
   },
-  'mandalay-style-yin-phone-navy': {
-    hash: '04/b7/29/04b72937cba551be1dd09207f4f4ec06',
-    altText: 'Navy Mandalay-cut yin phone with a diagonal front closure',
-  },
-  'mandarin-collar-blouse': {
-    hash: '32/78/a1/3278a1e4beadde7bde94cf821fa284a0',
-    altText: 'Mint green blouse with a stand-up mandarin collar',
-  },
-
-  // Longyi
-  'checked-cotton-longyi': {
-    hash: 'd5/4a/11/d54a11308c01ae8945dffe350c33ec97',
-    altText: 'Fine grey checked cotton weave',
-  },
-  'silk-blend-longyi-gold': {
-    hash: '4c/23/26/4c23268bb7a4680abc1b9e53887bb8ef',
-    altText: 'Gold acheik silk longyi',
-  },
-  'everyday-plain-cotton-longyi': {
-    hash: '5f/c0/f1/5fc0f10a908d2c028874cb736b54bd10',
-    altText: 'Solid champagne everyday longyi',
-  },
-  'ikat-style-longyi': {
-    hash: 'ee/da/c1/eedac105a44763df2d93afe7d59c8560',
-    altText: 'Multicolour ikat diamond patterning',
-  },
-  'pastel-striped-longyi': {
-    hash: '49/8b/b4/498bb4048b624864b49ed2ee4fa8ca10',
-    altText: 'Pastel striped longyi',
-  },
-
-  // Dresses & sets
-  'classic-yin-phone-longyi-set': {
-    hash: '06/45/ae/0645aeab1715b7731aef40d82d0b9bf9',
-    altText: 'Matching red yin phone and longyi set',
-  },
-  'floral-midi-dress': {
-    hash: 'ab/7e/4e/ab7e4e8708a4214b08882fd10a260b91',
-    altText: 'White midi dress with a pink floral print',
-  },
-  'linen-wrap-dress': {
-    hash: '22/06/1e/22061ed911d51a9019a365d068dbeba9',
-    altText: 'Olive linen wrap dress',
-  },
-  'two-piece-cotton-set': {
-    hash: '72/d8/7d/72d87d31839e67357e71afb3f0ee38ae',
-    altText: 'White blouse worn with a gold acheik longyi as a two-piece set',
-  },
-  'festive-celebration-gown': {
-    hash: '07/9c/bc/079cbcce9efa129c54b423a2664d85b3',
-    altText: 'Maroon satin blouse with a gold acheik longyi for celebrations',
-  },
-  'floral-v-neck-midi-dress': [
+  'a-cheik-vest': [
     {
-      url: 'https://i.pinimg.com/736x/8e/5e/9a/8e5e9a842127e3772909c84ccdc008e9.jpg',
+      url: 'https://scontent-sin2-1.xx.fbcdn.net/v/t39.30808-6/757431982_1730483574873092_2857858861102993076_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=nkmqsauwvCcQ7kNvwEmTBRi&_nc_oc=AdpPmF8LPsRV9m_oWAto_q_FPetllrCbuOt2HOMAKDsYyIAe_YZ9QW1WFolzrkoPHwU&_nc_zt=23&_nc_ht=scontent-sin2-1.xx&_nc_gid=LWrp-Og6E0o08xesgvRV3g&_nc_ss=7b3a8&oh=00_AQUhXDW25sQ--rDbNzdFCP7zINzYsP6xxP8OwVjx1qqb7g&oe=6B1F0988',
     },
     {
-      url: 'https://i.pinimg.com/1200x/a5/c0/33/a5c033afc6ce2e92c271c086bc86b92a.jpg',
+      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/668758179_1635537711034346_4908705608515847003_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx938x938&ctp=s938x938&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=YYeI9PC57noQ7kNvwHSedQ9&_nc_oc=AdoItWAyf-NUEVNthIfkwrDVUJ8tln2v50KtnPI_uPGyhXrD67TGc37fCf5cUxMu0MY&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=XCDy5CnDn3bek9LFwi98EA&_nc_ss=7b3a8&oh=00_AQU68tWl7YSM0S5_iaJ9gKdmHs7-DDvrRZwCnadmSEBn7A&oe=6B1F2E11',
+    },
+    {
+      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/626167742_1584039842850800_3208288082392123276_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Rr5bV67deGgQ7kNvwHjW8c2&_nc_oc=AdpBUaEXieQX7ZEqs37V50sI7dYmC00wjL8CJrwvlQtZpcgRHf22AxZ2Lm0SGZpkmHQ&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=imtMUzvCY6-XmS8iPJDxkA&_nc_ss=7b3a8&oh=00_AQVxP5E6vEb72Ave4iDrla0wbj9B8UCtjHCeKglb6ys9FA&oe=6B1F1CA2',
     },
   ],
-
-  // Tops & blouses
-  'puff-sleeve-linen-blouse': {
-    url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSE-2RuiMYwHR17HfwT6_TF0qjo4Qz6BA1fZkUkegb7iBLXCrxI_O4mlNI&s=10',
-  },
-  'ribbed-knit-crop-top': {
-    url: 'https://images.airspaceonline.com/photo/2620729010/f95b2ece-e5f1-4b80-8528-2301cbaeac31.webp',
-  },
-
-  // Co-ord sets
-  'batwing-top-wide-leg-pant-co-ord-set': {
-    url: 'https://i.pinimg.com/1200x/c1/73/99/c17399c3fd2c29005ba68420a6a0e7f7.jpg',
-  },
-
-  // Pants & skirts
-  'high-waist-wide-leg-trousers': [
+  'the-lotus-dress': [
     {
-      url: 'https://i.pinimg.com/1200x/21/f4/bc/21f4bcfe3994e59a31a44ee4afa90ecd.jpg',
+      url: 'https://scontent-sin2-3.xx.fbcdn.net/v/t39.30808-6/861827016_1813461676575281_1766480564874253430_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x2048&ctp=s1024x2048&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Jb6LXZbC6mkQ7kNvwEoB4WI&_nc_oc=AdpLgkVEcfa0IAC_heIFeL-t4z6p2kVBaaATNbgXqqlVltxD-ENGpTbiOKv_pTUW_dU&_nc_zt=23&_nc_ht=scontent-sin2-3.xx&_nc_gid=sm5wgjigjiE_-LSIQN5hAw&_nc_ss=7b3a8&oh=00_AQW-_fbPtxzZfL8858TBCReirxmOFXIUh2uHTdAoGazxBg&oe=6B1EEAEC',
+      altText: 'The Lotus Dress in Korea twill',
     },
     {
-      url: 'https://i.pinimg.com/736x/80/ca/83/80ca8349a3474a9850c3c6f5cbb8b8fe.jpg',
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/875645461_1813461666575282_3415298376289392490_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=U_SKzi6xUOEQ7kNvwE5P2r4&_nc_oc=AdpxMuQdQUCmuLoFxbKXHimHrfU-IMRWoLTZhJ6BZzuUpTQD0ASQQNLkyD_dccjE78I&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=A2j6kvNRq59LaMRuFvS6Ww&_nc_ss=7b3a8&oh=00_AQV7_TjHgXVaHvkH9EjG5EOKyA9Cd-rHPhnhJGNPsJbu8Q&oe=6B1F1BC1',
+    },
+    {
+      url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/870394165_1813462379908544_3245369548949979073_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=a7Ceal4HzSIQ7kNvwEEpdTR&_nc_oc=AdqWeuYCxYqBsC7SzybKHBpXUMGJpGbGFuNgOkMazDSZsgwIcFsWJhmq3YU6nzuIlog&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=YvsjEY8cqNMdcOK_5XJyOQ&_nc_ss=7b3a8&oh=00_AQUWsjRh5PPL_jvUlG99mGDdJqLA-U3Zg0gk-fV2BTUDYQ&oe=6B1F268B',
+    },
+  ],
+  'contour-dress': [
+    {
+      url: 'https://scontent-sin2-3.xx.fbcdn.net/v/t39.30808-6/714243687_1684288572825926_6828687740084490724_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=qO8VNrVIsL4Q7kNvwHrWQTt&_nc_oc=AdoOJPfHmiHvcHGkXPbSt0k1aFwEiOCmfUgopSDIYUOH_ZvWvCLiBqJV1VUuN8vC-9o&_nc_zt=23&_nc_ht=scontent-sin2-3.xx&_nc_gid=efD4JoJFkYQUsZdrUGK4rw&_nc_ss=7b3a8&oh=00_AQWk0hFnOmkCYJYWA_C45_SffKefjyiRKFDAinnPH1txJA&oe=6B1F365A',
+    },
+    {
+      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/715398078_1684288632825920_3351530458387766844_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=LuYQq4WF7l4Q7kNvwGBcGSa&_nc_oc=Adq1v4dBzc8RhCKxpuprRh2hRpJSTiRTrleD3vjjQd86-1siLreWGoC0D4bSOZOfwIc&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=hDzd9wtbvqESnercWhnP-w&_nc_ss=7b3a8&oh=00_AQXpr9_EotjCgyoztDaQCPdENqNmlvOKg5mhmYq3udX8YA&oe=6B1F2D44',
+    },
+    {
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/714722842_1682579069663543_5128317290491345779_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=4d7LZpM-Xf8Q7kNvwE17RcW&_nc_oc=AdpPNEvtyjMtzn6Qw0oDwNkTqEodE8oGzGy_qfjLcvGaRlWpcE45OYBCLNVqEytqQjE&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=sTYRsvQKXZv0K2asF57rjA&_nc_ss=7b3a8&oh=00_AQV59TVNlPoe8qpGq76c9KS07vYQoBqKAo3yWGHq5rz6bA&oe=6B1F2FBF',
+    },
+  ],
+  'vintage-floral-dress': [
+    {
+      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/654349715_1621571935764257_8680822956978171602_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=axZd9m5ZFXIQ7kNvwGVeer5&_nc_oc=AdpbKGET0s3dtHV03ccHG9U9mucc_tVA5-AlDXxUzjOF5L-DgC3mGYVDcTdbYXyK42g&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=eS4qc7Fx4-u0Ig5rbBxJcA&_nc_ss=7b3a8&oh=00_AQWO_Fr3WQnZGoKJH7p_hqQz47IcmBe8p_NjwqCujsq_9A&oe=6B1F418D',
+    },
+    {
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/655940930_1621572042430913_5314631423482417396_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=phv9rZzsS10Q7kNvwFkKrY5&_nc_oc=Ado1Vc1UagkSOe40EIAsY5dFNfSFBZ40_5IeXVMlPoZKhyFi1znEKPSV5yGWajyZ_CE&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=0MN1QLRbOMsQ-Fn0IY9pRQ&_nc_ss=7b3a8&oh=00_AQVf-td_NXgccN-klv4XdF6Y9IwG0Ywbfp1C3oHybHvzGw&oe=6B1F138B',
+    },
+    {
+      url: 'https://scontent-sin11-2.xx.fbcdn.net/v/t39.30808-6/653706143_1621571965764254_1005903369463004794_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=r2chfB988J4Q7kNvwETkZdn&_nc_oc=Adpru2TmLj5RUiPcDPe2Bu2wkTG2UMUXO2iVEh2gseWkIvEgksGuBfInbb-C-VBv8p4&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_gid=Jw5tCzaFG3fpedo-j5DLRg&_nc_ss=7b3a8&oh=00_AQVPBIwzaqWTBLgB5idxkbLDndwGqgcnc-ugqQn7vPlKHg&oe=6B1F0C95',
+    },
+  ],
+  'capri-pants': [
+    {
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/903735436_1832493411338774_2762082009292666582_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=ENyt_wx7BBgQ7kNvwHbRbvO&_nc_oc=Adr8NcverLsirnVJa30ClMIiOelr7cj-zn6oMY1p9DhIQfvRq9Le8rMsX0q4rTeDpIc&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=ogDq3b_BXUfKeduRV3isfA&_nc_ss=7b3a8&oh=00_AQV1ZoNHBwWHVf13Z9bmtIoN2kug525sfM7y-mDCJnqeAA&oe=6B1EC662',
+      altText: 'Cotton Capri Pants with buttons at the knee',
+    },
+    {
+      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/905299553_1832493401338775_2718835840187829_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=MspRZP7HNB4Q7kNvwGvxGDO&_nc_oc=Adrj51besoOX_Hm7cLCWgvMlJiUUnP7uzpteOJII9UZUJdYDmP1Zx7OUS1fa96aAdbk&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=ogDq3b_BXUfKeduRV3isfA&_nc_ss=7b3a8&oh=00_AQXwczaf9IghHYOT-uf1iNKrNFwU0dq1B7L9Xphmz1KNrA&oe=6B1EECE8',
+      altText: 'Capri Pants styled with a fitted top',
+    },
+    {
+      url: 'https://scontent-sin2-1.xx.fbcdn.net/v/t39.30808-6/907663276_1832493308005451_7706102305646529063_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=CIG6ZEvXhlUQ7kNvwEwnyH3&_nc_oc=Ado_r-ZwxTZDJ6a--cpmgWvBGO_YvK2NxikMQ_Wa9UHlbav-odX0OaSfMr2cHMGaRR4&_nc_zt=23&_nc_ht=scontent-sin2-1.xx&_nc_gid=ogDq3b_BXUfKeduRV3isfA&_nc_ss=7b3a8&oh=00_AQWxiB3izZZ-oPzCEFqXp276SaAusI2bUuGjpcKvKDyvZQ&oe=6B1ED2E0',
+      altText: 'Detail of the Capri Pants waist and zip',
+    },
+  ],
+  'everyday-tailored-skort': {
+    url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/733524173_1703921550862628_9116939015241932599_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=2j0rrAs9bcUQ7kNvwHHi5FQ&_nc_oc=AdoivnDK-u2uTIBlTaQqjBd-zKK7-6ftMoeCSSp8lApfVPgWDNDvNvdSFU6xT7wOwaU&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=OsGARJrl_sqJtkqNcdj35w&_nc_ss=7b3a8&oh=00_AQVBUZbVKSJ0Zk0KVX__CZCaU7GKkZm4H5qfHCJAkzVaJg&oe=6B1F05D2',
+    altText: 'Everyday Tailored Skort in chambray',
+  },
+  'front-slit-skirt': {
+    url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/707912465_1676313246956792_3639934513664759623_n.jpg?stp=dst-jpg_tt6&cstp=mx1365x2048&ctp=s1365x2048&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=QH2DD-lhAhIQ7kNvwE5hIuu&_nc_oc=Adr-JtS_bXp0QgCU90B8P-KZN33AGsbHETOj2nsunqWu60SfD0VJnLCcGU9Y0ZF7KA4&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=Dxllb3a4WXolrVtyRqF6Vw&_nc_ss=7b3a8&oh=00_AQUZ4envzISMhqeme7gmM377jt7tXCfzdwlQOJp5nEebpA&oe=6B1F0F2C',
+    altText: 'Front Slit Skirt styled for office wear',
+  },
+  'denim-tweed-jacket': [
+    {
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/723361399_1693778405210276_7643191643926622763_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=p843x403&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Qy58tvWFGKkQ7kNvwFlLRGI&_nc_oc=AdpumuViw8XO2_XDryiRSKuS-xk64gS3MlYN7cELYBA90r08RaJ_SkRhBOqBDbwaP1k&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=-lUmwb3jLIcpzbc2bVxKug&_nc_ss=7b3a8&oh=00_AQU1c6IlYUpf1alSIHFU35-6oZvxpPyOanCZbtfHJrK2ow&oe=6B1F3A01',
+    },
+    {
+      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/678546493_1647133323208118_8920075352016097943_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=18wkkiIlihQQ7kNvwGNBTWC&_nc_oc=AdoAgsr1Zn6G6LOtXJDkSJZK3NINitzLISvfVoF-GUyS4zwWIOVvSpCqSZnOO9DroZs&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=NGU5CBxtOrwdKbxOwtllQA&_nc_ss=7b3a8&oh=00_AQU-3OahCGBMgdSt-DB7lFCB0M5wI5r49vt7p9zs5s7SLw&oe=6B1F2F14',
+    },
+    {
+      url: 'https://scontent-sin11-2.xx.fbcdn.net/v/t39.30808-6/678921102_1647133303208120_7996040879301359388_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=sP7DM_ByIvcQ7kNvwHiDAQE&_nc_oc=AdqGNLFAiAtvTPI6bBNSWAyU6XMqHmBPcqj3FBq3G_fd99YkhD9F2PTCQxNVa2Ly-TA&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_gid=geNEsGRO3wYBbTOBq6Nvdw&_nc_ss=7b3a8&oh=00_AQWHWYunZ4Fj9qAQWRCqeo6KXIvvRNItG9UXZd6tKIpp6A&oe=6B1F2A3F',
+    },
+    {
+      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/678983623_1647133259874791_735862513310358319_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Fq6yTwCTIV4Q7kNvwEyu1B8&_nc_oc=Ado_4KdkCVFdLsZpKjK-3qwr35Vi0J3NYeB2phSmBDjtkD1p1ierCFy-E_Y6-vLHqOY&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=EcO3tXYC-wBOUz3dwY25Hg&_nc_ss=7b3a8&oh=00_AQVJbWBiMDWU8snJXBXri6saqYgXf6Ei-b7NKH59zkDmIQ&oe=6B1F1916',
+    },
+  ],
+  'gold-culture-coat': [
+    {
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/683301125_1652999115954872_3517722002530901464_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1536x2048&ctp=s1080x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=AFubMSYd3vAQ7kNvwFKp1HB&_nc_oc=AdqqbHFLJ68WOq6WsrqCoL4ksaT1wQ2JxEva9xr367XB4LhDBLjU94vhEfgmzjUpsdg&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=q8H_q9IK66cM-qsyB6j8_w&_nc_ss=7b3a8&oh=00_AQUCELJY72UqBGDCNK-2cGUW26F6W9Axe6IYsyOgihJHjg&oe=6B1F241C',
+      altText: 'Gold Culture Coat with gold embroidery',
+    },
+    {
+      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/616041199_1568633134391471_1688163363414369383_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=TTGKgODjoVAQ7kNvwFJePi6&_nc_oc=Ado6yH1d6UUN3w5HqJoUIhmfSgm4DcTulxnKWfVE7dDZRrsbWkxfvOL1PyJcY8T1YE4&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=h9BkU1jHqgNPeumwrGIQGw&_nc_ss=7b3a8&oh=00_AQW3J2mTzrj9jGBK9tN6LWws-hwHwC-0xoh3IDATchrVqQ&oe=6B1F1001',
+    },
+    {
+      url: 'https://scontent-sin2-1.xx.fbcdn.net/v/t39.30808-6/615064265_1568633077724810_2995669082678453626_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=AK7EUEAt6qQQ7kNvwFXhPqO&_nc_oc=AdrNjj22h2_G55lgcdHNmBxxAgTWDd1lmXyGcjz5R_AbsLkQPXKxz2TOgf0FiP391lo&_nc_zt=23&_nc_ht=scontent-sin2-1.xx&_nc_gid=jh22QkXBb7kPYuKRTE0l6w&_nc_ss=7b3a8&oh=00_AQUJEa_IJY2EvgyhmQDoxsFMMNgQg-ktKMPitbOLU4GFEw&oe=6B1F150C',
+    },
+  ],
+  'mens-denim-taikpon': [
+    {
+      url: 'https://scontent-sin11-1.xx.fbcdn.net/v/t39.30808-6/501652516_1387229662531820_2024404072754987440_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s640x640&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=jJWPx6Chb40Q7kNvwET_rmg&_nc_oc=Adr_7Aoyj_cpsYYvLmNVAuwvI2e-qKeWJoYJlBH2Y9L31AJ71-J5cy2roArf1wPKR_w&_nc_zt=23&_nc_ht=scontent-sin11-1.xx&_nc_gid=leSmgXyMJYYLr5KllJftWQ&_nc_ss=7b3a8&oh=00_AQUd-M_apaZMZdzDOFVHQ78PXQuZsoySDTVy2x1pzNPx0A&oe=6B1EEC6B',
+      altText: 'Denim taikpon worn open over a shirt',
+    },
+    {
+      url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/501717032_1387229652531821_6789362369783966317_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s640x640&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gipQaQ2Xp2UQ7kNvwFybHZ2&_nc_oc=AdrizkuNQVz-b70r0pf-dkt91qLDXjyU8YR-IH5ARggy_1E8oiX1KdP-BkWFIQoCYW8&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=leSmgXyMJYYLr5KllJftWQ&_nc_ss=7b3a8&oh=00_AQXpohAgXFo_N6sBVQHtTdrkkDngyX702CKk9ipFbwpKhg&oe=6B1EBD35',
+      altText: 'Detail of the denim taikpon stitching',
+    },
+    {
+      url: 'https://scontent-sin11-2.xx.fbcdn.net/v/t39.30808-6/502661469_1387229665865153_1037491999539446330_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s640x640&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=7Xr29SaxgOQQ7kNvwFFXhWe&_nc_oc=AdoebzYBLZYkX_VEh9ew3kr_gs0lbNExMhhzJQHaFpIGk4MaSwROvE96b3N9A3-ri7I&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_gid=leSmgXyMJYYLr5KllJftWQ&_nc_ss=7b3a8&oh=00_AQWuYYZ1JjHMADCGQd5TbZOmP8Zs5DhBc5dvLXlWiXP3Ug&oe=6B1EE7C7',
+      altText: 'Denim taikpon styled for modern traditional wear',
+    },
+  ],
+  'the-aura-set': [
+    {
+      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/746742938_1717352779519505_7655238935425095946_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ZXP4ADocUPAQ7kNvwEoDNad&_nc_oc=AdqCWHU3yEJz3rN6mZaApEIes-IyVBIBlDUBw04JGcgj_Z4_FcpKQgHy7VprIGgXDhg&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=u2abEs_cmTQeuLrbV-9fGg&_nc_ss=7b3a8&oh=00_AQXzIdpsq3esl-VIvTc1dvl-D4S9tnTXqhHbr7FfOXDJDg&oe=6B1F3217',
+    },
+    {
+      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/694629476_1662019255052858_2962439889547323094_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s960x960&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=sjzVnuECLKAQ7kNvwEpSCrI&_nc_oc=AdqOdItZT8ar0N95MgnucnpmzOGdV0-JPnayEvRq83u-neP-kk8AXAD5_SOCC3aHRXc&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=t4IkrUmTcZj3kfzNWE5G7A&_nc_ss=7b3a8&oh=00_AQV2V4THHmYCPi1K_X5crZNkXPZKn9_t-t8DINCiKpIZ4w&oe=6B1F326A',
+    },
+    {
+      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/747378838_1717352742852842_8097805002665908100_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3Hge4BRZjTYQ7kNvwH-FvJr&_nc_oc=AdrLhCgRBTgy5wQMPKfV36INFdVbxxe33dkF8Cnv_HdeRHCtQ0spZiS6gd5Vm9l23Ts&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=E9b_Ws7m9y_qb7Gn5LeXNw&_nc_ss=7b3a8&oh=00_AQUx4gjjtmVmC9RVl7xnHw6HlyEkgJwe3eTzff15CeFdxw&oe=6B1F3BAC',
     },
   ],
 };
@@ -462,14 +436,10 @@ function imagesFor(slug: string): { url: string; altText: string | null }[] {
   const entry = PRODUCT_IMAGES[slug];
   if (!entry) return [];
 
-  return (Array.isArray(entry) ? entry : [entry]).map((image) =>
-    'hash' in image
-      ? {
-          url: `https://i.pinimg.com/736x/${image.hash}.jpg`,
-          altText: image.altText,
-        }
-      : { url: image.url, altText: image.altText ?? null },
-  );
+  return (Array.isArray(entry) ? entry : [entry]).map((image) => ({
+    url: image.url,
+    altText: image.altText ?? null,
+  }));
 }
 
 // ---------- Order timestamps ----------
@@ -511,8 +481,8 @@ const sampleOrders = [
     status: 'DELIVERED' as const,
     note: 'Deliver before Thingyan.',
     items: [
-      { slug: 'classic-cotton-yin-phone', quantity: 1 },
-      { slug: 'checked-cotton-longyi', quantity: 1 },
+      { slug: 'boat-neck-top', quantity: 1 },
+      { slug: 'capri-pants', quantity: 1 },
     ],
   },
   {
@@ -524,7 +494,7 @@ const sampleOrders = [
     channel: 'viber',
     status: 'CONFIRMED' as const,
     note: null,
-    items: [{ slug: 'floral-midi-dress', quantity: 1 }],
+    items: [{ slug: 'the-lotus-dress', quantity: 1 }],
   },
   {
     code: 'YP-2026-0003',
@@ -535,7 +505,7 @@ const sampleOrders = [
     channel: 'telegram',
     status: 'NEW' as const,
     note: 'Gift wrap please.',
-    items: [{ slug: 'embroidered-yin-phone-white', quantity: 2 }],
+    items: [{ slug: 'boat-neck-top', quantity: 2 }],
   },
 ];
 
@@ -678,7 +648,13 @@ async function main() {
     const { category: _unused, ...data } = p;
     const product = await prisma.product.upsert({
       where: { slug: p.slug },
-      update: { ...data, categoryId: category.id },
+      // `isActive` is written on update too, so a reseed reproduces this list
+      // exactly rather than keeping whatever the console last set.
+      update: {
+        ...data,
+        isActive: p.isActive ?? true,
+        categoryId: category.id,
+      },
       create: { ...data, categoryId: category.id },
     });
     productIds[p.slug] = {
@@ -702,19 +678,30 @@ async function main() {
     }
   }
 
-  // The homepage "New arrivals" selection used to be hard-coded in the web app
-  // (`FEATURED_SLUGS`). Seed the same four so a fresh database looks unchanged;
-  // `updateMany` is a no-op for any slug that is not present.
-  const featuredSeed = [
-    'classic-cotton-yin-phone',
-    'silk-blend-longyi-gold',
-    'floral-midi-dress',
-    'linen-wrap-dress',
+  // The homepage "New arrivals" rail, exactly as the console curates it today:
+  // `featuredRank` 1 shows first, and 0 marks a pick with no explicit position,
+  // which sorts after the numbered ones. Reseeding is authoritative here — it
+  // clears the flag first, so a piece unflagged in this list stops showing on a
+  // database that still has it flagged.
+  const featuredSeed: { slug: string; rank: number }[] = [
+    { slug: 'boat-neck-top', rank: 1 },
+    { slug: 'the-lotus-dress', rank: 3 },
+    { slug: 'capri-pants', rank: 3 },
+    { slug: 'denim-tweed-jacket', rank: 4 },
+    { slug: 'a-cheik-vest', rank: 0 },
+    { slug: 'gold-culture-coat', rank: 0 },
+    { slug: 'mens-denim-taikpon', rank: 0 },
+    { slug: 'the-aura-set', rank: 0 },
   ];
-  for (const [index, slug] of featuredSeed.entries()) {
+
+  await prisma.product.updateMany({
+    where: { isFeatured: true },
+    data: { isFeatured: false, featuredRank: 0 },
+  });
+  for (const { slug, rank } of featuredSeed) {
     await prisma.product.updateMany({
       where: { slug },
-      data: { isFeatured: true, featuredRank: index + 1 },
+      data: { isFeatured: true, featuredRank: rank },
     });
   }
 
