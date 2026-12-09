@@ -12,7 +12,7 @@ import App from "@/App"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider>
+    <ThemeProvider forcedTheme="light">
       <BrowserRouter>
         <SessionProvider>
           <App />
