@@ -43,7 +43,7 @@ export default function AppHeader() {
           >
             <BrandMark className="h-[14px] w-[19px] shrink-0 text-primary" />
             <span className="font-heading text-xl leading-none tracking-[0.01em] text-foreground">
-              YinPhone
+              Burmese Aura
             </span>
           </Link>
 

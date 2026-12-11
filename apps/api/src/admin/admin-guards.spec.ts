@@ -19,7 +19,7 @@ function sessionFor(role: 'OWNER' | 'STAFF') {
     lastUsedAt: new Date(),
     adminUser: {
       id: 'a1',
-      email: 'admin@yinphone.example',
+      email: 'admin@burmeseaura.example',
       name: 'Admin',
       role,
       mustChangePassword: false,

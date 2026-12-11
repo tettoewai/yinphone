@@ -83,7 +83,7 @@ describe.skipIf(!testDatabaseUrl)('API (e2e)', () => {
   it('POST /api/auth/login rejects bad credentials', async () => {
     const response = await request(app.getHttpServer())
       .post('/api/auth/login')
-      .send({ email: 'nobody@yinphone.shop', password: 'wrong-password' })
+      .send({ email: 'nobody@burmeseaura.shop', password: 'wrong-password' })
       .expect(401);
 
     expect(response.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
@@ -92,7 +92,7 @@ describe.skipIf(!testDatabaseUrl)('API (e2e)', () => {
   it('POST /api/auth/login validates the payload', async () => {
     await request(app.getHttpServer())
       .post('/api/auth/login')
-      .send({ email: 'nobody@yinphone.shop', password: 'short' })
+      .send({ email: 'nobody@burmeseaura.shop', password: 'short' })
       .expect(400);
   });
 
@@ -110,7 +110,7 @@ describe.skipIf(!testDatabaseUrl)('API (e2e)', () => {
     it('answers 204 for an email with no account', async () => {
       await request(app.getHttpServer())
         .post('/api/auth/password-reset/request')
-        .send({ email: 'e2e-nobody@yinphone.example' })
+        .send({ email: 'e2e-nobody@burmeseaura.example' })
         .expect(204);
     });
 
@@ -124,7 +124,7 @@ describe.skipIf(!testDatabaseUrl)('API (e2e)', () => {
     it('rejects a code for an unknown account without revealing it', async () => {
       const response = await request(app.getHttpServer())
         .post('/api/auth/password-reset/verify')
-        .send({ email: 'e2e-nobody@yinphone.example', code: '123456' })
+        .send({ email: 'e2e-nobody@burmeseaura.example', code: '123456' })
         .expect(400);
 
       expect(response.body).toMatchObject({ code: 'INVALID_RESET_CODE' });
@@ -149,7 +149,7 @@ describe.skipIf(!testDatabaseUrl)('API (e2e)', () => {
   });
 
   describe('admin routes with a STAFF session', () => {
-    const staffEmail = 'e2e-staff@yinphone.example';
+    const staffEmail = 'e2e-staff@burmeseaura.example';
     let sessionCookie: string;
     let staffId: string;
 

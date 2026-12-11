@@ -1,25 +1,25 @@
 {
   "Metadata": {
-    "siteName": "YinPhone Boutique Yangon",
+    "siteName": "Burmese Aura",
     "home": {
-      "title": "YinPhone — Cotton wear from Yangon",
+      "title": "Burmese Aura — Cotton wear from Yangon",
       "description": "Everyday cotton wear and seasonal fashion from Yangon. Order online in seconds — we confirm on Messenger, Viber or Telegram."
     },
     "catalog": {
       "title": "Catalog",
-      "description": "Blouses, longyis and dress sets from YinPhone — order by Messenger."
+      "description": "Blouses, longyis and dress sets from Burmese Aura — order by Messenger."
     },
     "about": {
       "title": "About",
-      "description": "The YinPhone story — handpicked cotton clothing at fair prices in Yangon since 2019, delivered nationwide."
+      "description": "The Burmese Aura story — handpicked cotton clothing at fair prices in Yangon since 2019, delivered nationwide."
     },
     "contact": {
       "title": "Contact",
-      "description": "Reach YinPhone Boutique Yangon on Messenger, Viber, Telegram or by phone. Opening hours and common questions."
+      "description": "Reach Burmese Aura on Messenger, Viber, Telegram or by phone. Opening hours and common questions."
     },
     "saved": {
       "title": "Saved items",
-      "description": "The pieces you saved at YinPhone — come back any time to order them."
+      "description": "The pieces you saved at Burmese Aura — come back any time to order them."
     },
     "product": {
       "notFound": "Product not found"
@@ -38,7 +38,7 @@
     "en": "English"
   },
   "Common": {
-    "home": "YinPhone home",
+    "home": "Burmese Aura home",
     "goHome": "Go back to home",
     "soldOut": "Sold out",
     "outOfStock": "Out of stock",
@@ -73,7 +73,7 @@
     "savedAria": "Saved items",
     "savedAriaCount": "Saved items ({count, number})",
     "menu": "Menu",
-    "menuDescription": "YinPhone Boutique Yangon",
+    "menuDescription": "Burmese Aura",
     "openMenu": "Open menu",
     "chatWithUs": "Chat with us"
   },
@@ -107,11 +107,11 @@
     "story": {
       "eyebrow": "Our story",
       "title": "Made for everyday Yangon",
-      "body": "YinPhone started in 2019 with a small shopfront in Yangon and one idea: well-cut cotton clothing at a fair price, without the markup that comes with a big label.",
+      "body": "Burmese Aura started in 2019 with a small shopfront in Yangon and one idea: well-cut cotton clothing at a fair price, without the markup that comes with a big label.",
       "body2": "We still choose every piece by hand, publish honest measurements and deliver across Myanmar. Ordering takes a single message — no account, no queue, no hidden fees.",
       "cta": "Read our story"
     },
-    "whyShop": "Why shop with YinPhone?",
+    "whyShop": "Why shop with Burmese Aura?",
     "longyi": "Longyi",
     "trust": {
       "fastReply": "Fast reply within 1 hour",
@@ -123,7 +123,7 @@
   "Footer": {
     "shop": "Shop",
     "chat": "Chat with us",
-    "rights": "YinPhone Boutique Yangon",
+    "rights": "Burmese Aura",
     "location": "Yangon, Myanmar"
   },
   "Catalog": {
@@ -156,7 +156,7 @@
     },
     "filterSheet": {
       "title": "Filter products",
-      "description": "YinPhone catalog",
+      "description": "Burmese Aura catalog",
       "category": "Category",
       "price": "Price (MMK)",
       "size": "Size",
@@ -238,15 +238,15 @@
   "About": {
     "header": {
       "title": "About us",
-      "subtitle": "About YinPhone"
+      "subtitle": "About Burmese Aura"
     },
     "hero": {
       "tags": "Since 2019 • Yangon • Order in seconds",
       "brandLine": "Timeless Burmese elegance",
-      "imageAlt": "YinPhone boutique shop front with cotton dresses on display in morning light"
+      "imageAlt": "Burmese Aura boutique shop front with cotton dresses on display in morning light"
     },
     "heading": "A shop that loves cotton",
-    "body1": "YinPhone started in 2019 from a tiny stall near Bogyoke Market. The idea was simple: light cotton pieces that suit Yangon weather, at fair prices.",
+    "body1": "Burmese Aura started in 2019 from a tiny stall near Bogyoke Market. The idea was simple: light cotton pieces that suit Yangon weather, at fair prices.",
     "body2": "Today we deliver to customers across the country through photo orders on Messenger, Viber and Telegram. Every piece is checked by hand in the shop and packed with care.",
     "founder": "— Ma Yin, founder",
     "values": {
@@ -270,7 +270,7 @@
     },
     "cta": "Browse the collection",
     "ctaHint": "Head to the catalog for the newest arrivals",
-    "ariaValues": "Why shop with YinPhone",
+    "ariaValues": "Why shop with Burmese Aura",
     "ariaStats": "Shop highlights"
   },
   "Contact": {

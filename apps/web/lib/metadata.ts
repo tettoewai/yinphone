@@ -12,7 +12,7 @@ export const SITE_URL = (
 ).replace(/\/+$/, "")
 
 /** Public shop name, kept in sync with `Metadata.siteName` in the messages. */
-export const SITE_NAME = "YinPhone Boutique Yangon"
+export const SITE_NAME = "Burmese Aura"
 
 /** Open Graph wants a territory-qualified locale, not the bare i18n code. */
 const OG_LOCALES: Record<Locale, string> = { my: "my_MM", en: "en_US" }
@@ -43,7 +43,7 @@ type PageMetadataInput = {
   href: string
   title: string
   description?: string
-  /** Render `title` verbatim instead of through the `%s — YinPhone` template. */
+  /** Render `title` verbatim instead of through the `%s — Burmese Aura` template. */
   absoluteTitle?: boolean
   /** Absolute image URL; falls back to the shared `/og.jpg` card. */
   image?: string | null

@@ -58,7 +58,7 @@ export function slugifyCategory(name: string) {
 
 /** The storefront link shown in the dialog, minus the scheme. */
 export function storefrontUrl(slug: string) {
-  return `yinphone.shop/c/${slug || "…"}`
+  return `burmeseaura.shop/c/${slug || "…"}`
 }
 
 /** "Dresses • /dresses • 9 products" — the second line of a row. */

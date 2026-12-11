@@ -57,7 +57,7 @@ export function AdminTopbar({ onOpenNav }: AdminTopbarProps) {
         >
           <Menu className="size-5" />
         </button>
-        <span className="hidden truncate sm:inline">YinPhone Boutique</span>
+        <span className="hidden truncate sm:inline">Burmese Aura</span>
         <ChevronRight
           className="hidden size-[13px] shrink-0 sm:block"
           strokeWidth={3.7}

@@ -75,7 +75,7 @@ export function buildOrderMessage(
     `Total: ${formatPrice(getOrderTotal(draft), "my")}`,
     options.productUrl ?? null,
     "",
-    "— YinPhone Boutique Yangon",
+    "— Burmese Aura",
   ]
     .filter((line): line is string => line !== null)
     .join("\n")

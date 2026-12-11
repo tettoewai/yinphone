@@ -58,7 +58,7 @@ export function AdminSidebar({
         </span>
         <div>
           <div className="font-heading text-[15px] leading-tight font-bold text-primary-foreground">
-            YinPhone
+            Burmese Aura
           </div>
           <div className="text-xs text-primary-foreground/70">
             Boutique • Admin

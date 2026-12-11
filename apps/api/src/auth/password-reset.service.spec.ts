@@ -17,7 +17,7 @@ const CHEAP_ARGON2 = {
   parallelism: 1,
 } as const;
 
-const EMAIL = 'staff@yinphone.shop';
+const EMAIL = 'staff@burmeseaura.shop';
 const MAX_ATTEMPTS = 3;
 const TTL_MINUTES = 10;
 

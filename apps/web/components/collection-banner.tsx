@@ -30,7 +30,7 @@ export default async function CollectionBanner({
         alt={alt}
         fill
         sizes="100vw"
-        className="object-cover object-right"
+        className="object-cover object-right-top"
       />
       {/* Mobile: the copy spans the band, so a flat tint guarantees contrast. */}
       <div className="absolute inset-0 bg-brand-scrim/75 md:bg-transparent" />

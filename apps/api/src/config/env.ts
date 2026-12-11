@@ -60,7 +60,7 @@ export const envSchema = z.object({
         value === undefined ? undefined : value === 'true',
       ),
   ),
-  /** Shares the session cookie with sibling subdomains, e.g. `.yinphone.shop`. */
+  /** Shares the session cookie with sibling subdomains, e.g. `.burmeseaura.shop`. */
   COOKIE_DOMAIN: z.preprocess(
     blankToUndefined,
     z.string().trim().min(1).optional(),
@@ -77,11 +77,7 @@ export const envSchema = z.object({
   /** `From` address on reset emails; the domain must be verified in Resend. */
   RESET_EMAIL_FROM: z.preprocess(
     blankToUndefined,
-    z
-      .string()
-      .trim()
-      .min(1)
-      .default('YinPhone Boutique <onboarding@resend.dev>'),
+    z.string().trim().min(1).default('Burmese Aura <onboarding@resend.dev>'),
   ),
   /** How long a reset code (and its ticket) stays valid, in minutes. */
   RESET_CODE_TTL_MINUTES: optionalInt(10, 1, 60),

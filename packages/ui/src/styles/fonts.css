@@ -19,7 +19,7 @@
  */
 
 @font-face {
-  font-family: "YinPhone Body";
+  font-family: "Burmese Aura Body";
   src: url("../fonts/font-body.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -27,7 +27,7 @@
 }
 
 @font-face {
-  font-family: "YinPhone Heading";
+  font-family: "Burmese Aura Heading";
   src: url("../fonts/font-heading.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -35,8 +35,8 @@
 }
 
 :root {
-  --font-font-body: "YinPhone Body";
-  --font-font-heading: "YinPhone Heading";
+  --font-font-body: "Burmese Aura Body";
+  --font-font-heading: "Burmese Aura Heading";
 
   /*
    * The storefront gets `--font-sans` from `next/font` (Geist). Without a

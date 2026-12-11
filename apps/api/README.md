@@ -1,4 +1,4 @@
-# YinPhone API
+# Burmese Aura API
 
 NestJS 12 (ESM) + Prisma 7 + PostgreSQL. Serves the storefront (`apps/web`) and
 admin dashboard (`apps/admin`) under the `/api` prefix.
@@ -20,9 +20,9 @@ pnpm db:seed          # channels, categories, products, a week of demo orders, u
 pnpm dev              # http://localhost:4000/api
 ```
 
-The seed signs in as `owner@yinphone.example` by default. It also creates the
+The seed signs in as `owner@burmeseaura.example` by default. It also creates the
 shared demo account the admin sign-in screen advertises: an `OWNER` at
-`SEED_STAFF_EMAIL` (default `staff@yinphone.shop`) with
+`SEED_STAFF_EMAIL` (default `staff@burmeseaura.shop`) with
 `SEED_STAFF_PASSWORD`. Outside production that password defaults to
 `lumi1234` — the value `apps/admin`'s demo card uses — so a development
 checkout gets a working demo login with no extra setup. In production the
@@ -58,13 +58,13 @@ ranges never collide.
 | `LOGIN_MAX_ATTEMPTS`            | no        | `5`                                           | Failed sign-ins before the account locks |
 | `LOGIN_LOCK_MINUTES`            | no        | `5`                                           | How long a locked account stays locked   |
 | `COOKIE_SECURE`                 | no        | on in production                              | `true` / `false` override for the flag   |
-| `COOKIE_DOMAIN`                 | no        | host-only                                     | e.g. `.yinphone.shop` for subdomains     |
-| `SEED_ADMIN_EMAIL`              | no        | `owner@yinphone.example`                      | Seed script only                         |
+| `COOKIE_DOMAIN`                 | no        | host-only                                     | e.g. `.burmeseaura.shop` for subdomains  |
+| `SEED_ADMIN_EMAIL`              | no        | `owner@burmeseaura.example`                   | Seed script only                         |
 | `SEED_ADMIN_PASSWORD`           | seed only | –                                             | Required by `db:seed`                    |
-| `SEED_STAFF_EMAIL`              | no        | `staff@yinphone.shop`                         | Seed script only, demo account email     |
+| `SEED_STAFF_EMAIL`              | no        | `staff@burmeseaura.shop`                      | Seed script only, demo account email     |
 | `SEED_STAFF_PASSWORD`           | no        | `lumi1234` in development, – in production    | Creates the demo `OWNER` account         |
 | `RESEND_API_KEY`                | prod      | –                                             | Resend key for password-reset email      |
-| `RESET_EMAIL_FROM`              | no        | `YinPhone Boutique <onboarding@resend.dev>`   | Verified Resend sender address           |
+| `RESET_EMAIL_FROM`              | no        | `Burmese Aura <onboarding@resend.dev>`        | Verified Resend sender address           |
 | `RESET_CODE_TTL_MINUTES`        | no        | `10`                                          | Code/ticket lifetime                     |
 | `RESET_CODE_MAX_ATTEMPTS`       | no        | `5`                                           | Wrong-code guesses before it is burnt    |
 | `RESET_RESEND_COOLDOWN_SECONDS` | no        | `30`                                          | Wait before another code per account     |
@@ -104,7 +104,7 @@ changing a password revokes rows immediately.
 
 ```http
 POST /api/auth/login
-{ "email": "staff@yinphone.shop", "password": "lumi1234", "rememberDevice": false }
+{ "email": "staff@burmeseaura.shop", "password": "lumi1234", "rememberDevice": false }
 
 200 { "user": { "id", "email", "name", "role", "mustChangePassword" }, "expiresAt" }
 401 { "code": "INVALID_CREDENTIALS", "message": "...", "attemptsLeft": 2 }
@@ -137,11 +137,11 @@ session by definition.
 
 ```http
 POST /api/auth/password-reset/request
-{ "email": "staff@yinphone.shop" }
+{ "email": "staff@burmeseaura.shop" }
 204
 
 POST /api/auth/password-reset/verify
-{ "email": "staff@yinphone.shop", "code": "123456" }
+{ "email": "staff@burmeseaura.shop", "code": "123456" }
 200 { "ticket": "<opaque 43-char token>" }
 400 { "code": "INVALID_RESET_CODE", "message": "...", "attemptsLeft": 4 }
 400 { "code": "RESET_CODE_EXPIRED" | "RESET_CODE_EXHAUSTED", "message": "..." }

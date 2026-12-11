@@ -4,15 +4,15 @@ import { MESSENGER_URL } from "@/components/catalog-data"
 import { localizeDigits } from "@/lib/format"
 
 const PHONE_NUMBER = "+959123456789"
-const TELEGRAM_HANDLE = "yinphoneboutique"
+const TELEGRAM_HANDLE = "burmeseaura"
 
 export const CONTACT = {
-  shopName: "YinPhone Boutique",
+  shopName: "Burmese Aura",
   phoneDisplay: "09 123 456 789",
   phoneHref: `tel:${PHONE_NUMBER}`,
   viberHref: `viber://chat?number=${encodeURIComponent(PHONE_NUMBER)}`,
   messengerUrl: MESSENGER_URL,
-  messengerHandle: "m.me/yinphoneboutique",
+  messengerHandle: "m.me/burmeseaura",
   telegramUrl: `https://t.me/${TELEGRAM_HANDLE}`,
   telegramHandle: `@${TELEGRAM_HANDLE}`,
   directionsUrl:

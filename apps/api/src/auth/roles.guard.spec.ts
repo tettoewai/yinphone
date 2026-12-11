@@ -10,8 +10,8 @@ import { RolesGuard } from './roles.guard.js';
 
 const staff: AdminView = {
   id: 'a1',
-  email: 'staff@yinphone.shop',
-  name: 'YinPhone Staff',
+  email: 'staff@burmeseaura.shop',
+  name: 'Burmese Aura Staff',
   role: 'STAFF',
   mustChangePassword: false,
 };
@@ -19,8 +19,8 @@ const staff: AdminView = {
 const owner: AdminView = {
   ...staff,
   id: 'a2',
-  email: 'owner@yinphone.example',
-  name: 'YinPhone Owner',
+  email: 'owner@burmeseaura.example',
+  name: 'Burmese Aura Owner',
   role: 'OWNER',
 };
 

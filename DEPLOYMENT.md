@@ -134,7 +134,7 @@ and `vercel env run` will not hand it to a local command. In that case, append
 the same edit-and-revert workflow described under
 [Resetting the database](#resetting-the-database-one-off-never-automatic).
 
-The demo `OWNER` (`staff@yinphone.shop`) is only created when
+The demo `OWNER` (`staff@burmeseaura.shop`) is only created when
 `SEED_STAFF_PASSWORD` is set: a production database has no default password
 (the development default is `lumi1234`, matching
 `apps/admin/src/lib/demo-account.ts`), so without it the seed creates everything
@@ -227,7 +227,7 @@ branch runs, so behaviour is unchanged.
 | `DATABASE_URL`                                                                           | yes      | Postgres URL. Used at runtime and by `prisma generate`.                                                                                         |
 | `CORS_ORIGINS`                                                                           | yes      | Comma-separated browser origins, e.g. `https://yinphone.vercel.app`                                                                             |
 | `COOKIE_SECURE`                                                                          | no       | Defaults to on because Vercel runs in production mode                                                                                           |
-| `COOKIE_DOMAIN`                                                                          | no       | Only if you want the session cookie shared across subdomains, e.g. `.yinphone.shop`. Leave unset for the normal `api.` + `admin.` setup.        |
+| `COOKIE_DOMAIN`                                                                          | no       | Only if you want the session cookie shared across subdomains, e.g. `.burmeseaura.shop`. Leave unset for the normal `api.` + `admin.` setup.     |
 | `SESSION_TTL_HOURS`, `SESSION_REMEMBER_DAYS`, `LOGIN_MAX_ATTEMPTS`, `LOGIN_LOCK_MINUTES` | no       | Defaults are in `apps/api/README.md`                                                                                                            |
 | `SEED_STAFF_PASSWORD`                                                                    | no       | Create the demo `OWNER` when the seed runs. Production seeds skip that account when it is unset.                                                |
 | `SEED_ADMIN_EMAIL`                                                                       | no       | Email of the existing shop owner the seed restores. Set it to the address already in the deployed database, or a reseed creates a second owner. |
@@ -341,10 +341,10 @@ storefront's runtime logs.
 
 **Environment variables**
 
-| Variable               | Required | Notes                                                                                                 |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL`  | yes      | API **origin only**, no `/api` suffix — the client appends `/api/…`. e.g. `https://api.yinphone.shop` |
-| `NEXT_PUBLIC_SITE_URL` | yes      | Canonical storefront URL used for metadata, e.g. `https://yinphone.shop`                              |
+| Variable               | Required | Notes                                                                                                    |
+| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`  | yes      | API **origin only**, no `/api` suffix — the client appends `/api/…`. e.g. `https://api.burmeseaura.shop` |
+| `NEXT_PUBLIC_SITE_URL` | yes      | Canonical storefront URL used for metadata, e.g. `https://burmeseaura.shop`                              |
 
 Both are **inlined at build time**. Changing them in the dashboard does nothing
 until you redeploy. They are already declared in `turbo.json` (`NEXT_PUBLIC_*`),
@@ -393,7 +393,7 @@ the filesystem before applying rewrites, so real assets are served normally, and
 
 The tradeoff of the proxy: admin API traffic takes one extra hop through Vercel,
 and preview deployments talk to the **production** API because the destination is
-hard-coded to the production alias. If you add `api.yinphone.shop`, update the
+hard-coded to the production alias. If you add `api.burmeseaura.shop`, update the
 rewrite destination (or drop the rewrite and set `VITE_API_URL` instead — see the
 next section).
 
@@ -402,7 +402,7 @@ next section).
 The admin signs in with a `yp_session` cookie marked `httpOnly`,
 `sameSite=lax`, `secure`. `sameSite=lax` means the browser only sends it on
 **same-site** requests, and "site" is the registrable domain. So
-`admin.yinphone.shop` → `api.yinphone.shop` works, but
+`admin.burmeseaura.shop` → `api.burmeseaura.shop` works, but
 `yinphone-admin.vercel.app` → `yinphone-api.vercel.app` does **not** (public
 suffix: different sites). Symptom would be login returning 200, then
 `/api/auth/me` returning `401 NOT_SIGNED_IN`.
@@ -414,24 +414,24 @@ issued to the admin's own host, so everything is first-party today.
 
 Recommended layout:
 
-| Domain                | Project    |
-| --------------------- | ---------- |
-| `yinphone.shop`       | storefront |
-| `admin.yinphone.shop` | admin      |
-| `api.yinphone.shop`   | api        |
+| Domain                   | Project    |
+| ------------------------ | ---------- |
+| `burmeseaura.shop`       | storefront |
+| `admin.burmeseaura.shop` | admin      |
+| `api.burmeseaura.shop`   | api        |
 
 Then:
 
-1. **api** project → set `CORS_ORIGINS=https://yinphone.shop,https://admin.yinphone.shop`
+1. **api** project → set `CORS_ORIGINS=https://burmeseaura.shop,https://admin.burmeseaura.shop`
    (comma-separated, no trailing slash) and redeploy.
-2. **web** project → `NEXT_PUBLIC_API_URL=https://api.yinphone.shop` and
-   `NEXT_PUBLIC_SITE_URL=https://yinphone.shop`, then redeploy (both are inlined
+2. **web** project → `NEXT_PUBLIC_API_URL=https://api.burmeseaura.shop` and
+   `NEXT_PUBLIC_SITE_URL=https://burmeseaura.shop`, then redeploy (both are inlined
    at build time).
 3. **admin** project → either keep the proxy and change its rewrite destination
-   to `https://api.yinphone.shop/api/:path*`, or delete the `/api` rewrite, set
-   `VITE_API_URL=https://api.yinphone.shop/api` and redeploy.
+   to `https://api.burmeseaura.shop/api/:path*`, or delete the `/api` rewrite, set
+   `VITE_API_URL=https://api.burmeseaura.shop/api` and redeploy.
 
-A host-only cookie on `api.yinphone.shop` is enough — you do not need
+A host-only cookie on `api.burmeseaura.shop` is enough — you do not need
 `COOKIE_DOMAIN` for this layout. Add it only if you deliberately want the cookie
 visible on sibling subdomains.
 

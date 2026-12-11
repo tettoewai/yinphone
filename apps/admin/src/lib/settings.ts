@@ -83,8 +83,8 @@ export type PasswordRule = {
 }
 
 export const SHOP_INFO_MOCK: ShopInfo = {
-  nameMy: "YinPhone Boutique • ရန်ကုန်",
-  nameEn: "YinPhone Boutique Yangon",
+  nameMy: "Burmese Aura • ရန်ကုန်",
+  nameEn: "Burmese Aura",
   addressMy: "အမှတ် ၁၂၃၊ ဗိုလ်ချုပ်လမ်း၊ ရန်ကုန်",
   addressEn: "No.123 Bo Gyoke Rd, Yangon",
   phone: "09 123 456 789",
@@ -212,7 +212,7 @@ export function teammateInitial(name: string) {
 }
 
 /**
- * "lumi@yinphone.shop • last login 27 Nov, 10:12 AM". A teammate who has not
+ * "lumi@burmeseaura.shop • last login 27 Nov, 10:12 AM". A teammate who has not
  * signed in yet reports the invite instead, and a row still on its temporary
  * password says so — that is what the owner has to chase up.
  */
@@ -230,7 +230,7 @@ export function isValidEmail(value: string) {
 }
 
 /**
- * "staff@yinphone.shop" → "Staff". The invite panel only collects an email, so
+ * "staff@burmeseaura.shop" → "Staff". The invite panel only collects an email, so
  * the row needs a name until the invited teammate sets their own.
  */
 export function nameFromEmail(email: string) {

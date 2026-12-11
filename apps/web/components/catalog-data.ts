@@ -2,7 +2,7 @@ import type { Locale } from "next-intl"
 
 import type { ApiCategory, ApiProduct } from "@/lib/api"
 
-export const MESSENGER_URL = "https://m.me/yinphoneboutique"
+export const MESSENGER_URL = "https://m.me/burmeseaura"
 
 export const SIZES = ["S", "M", "L", "XL"] as const
 

@@ -17,7 +17,7 @@ const CHEAP_ARGON2 = {
 } as const;
 
 const PASSWORD = 'correct-horse-battery';
-const EMAIL = 'staff@yinphone.shop';
+const EMAIL = 'staff@burmeseaura.shop';
 
 let passwordHash: string;
 
@@ -72,7 +72,7 @@ function adminRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 'a1',
     email: EMAIL,
-    name: 'YinPhone Staff',
+    name: 'Burmese Aura Staff',
     role: 'STAFF' as const,
     mustChangePassword: false,
     passwordHash,
@@ -110,7 +110,7 @@ describe('AuthService', () => {
       expect(result.user).toEqual({
         id: 'a1',
         email: EMAIL,
-        name: 'YinPhone Staff',
+        name: 'Burmese Aura Staff',
         role: 'STAFF',
         mustChangePassword: false,
       });
@@ -178,7 +178,7 @@ describe('AuthService', () => {
 
       const error = await captureError(
         createService(prisma).login({
-          email: 'nobody@yinphone.shop',
+          email: 'nobody@burmeseaura.shop',
           password: PASSWORD,
         }),
       );

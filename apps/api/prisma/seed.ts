@@ -15,7 +15,7 @@ const channels = [
     slug: 'messenger',
     nameMy: 'Messenger',
     nameEn: 'Messenger',
-    url: 'https://m.me/yinphoneboutique',
+    url: 'https://m.me/burmeseaura',
     sortOrder: 1,
   },
   {
@@ -29,7 +29,7 @@ const channels = [
     slug: 'telegram',
     nameMy: 'Telegram',
     nameEn: 'Telegram',
-    url: 'https://t.me/yinphoneboutique',
+    url: 'https://t.me/burmeseaura',
     sortOrder: 3,
   },
 ];
@@ -706,7 +706,7 @@ async function main() {
   }
 
   console.log('Seeding admin user...');
-  const email = process.env.SEED_ADMIN_EMAIL ?? 'owner@yinphone.example';
+  const email = process.env.SEED_ADMIN_EMAIL ?? 'owner@burmeseaura.example';
   const password = process.env.SEED_ADMIN_PASSWORD;
   // A deploy reseeds a database that already has an owner, and the build machine
   // has no SEED_ADMIN_PASSWORD unless it was set there on purpose. Only the
@@ -724,7 +724,7 @@ async function main() {
     await prisma.adminUser.create({
       data: {
         email,
-        name: 'YinPhone Owner',
+        name: 'Burmese Aura Owner',
         role: 'OWNER',
         passwordHash: await hash(password, {
           type: argon2id,
@@ -751,7 +751,7 @@ async function main() {
 
   /** Mirrors the default in `apps/admin/src/lib/demo-account.ts`. */
   const DEMO_STAFF_PASSWORD = 'lumi1234';
-  const demoEmail = process.env.SEED_STAFF_EMAIL ?? 'staff@yinphone.shop';
+  const demoEmail = process.env.SEED_STAFF_EMAIL ?? 'staff@burmeseaura.shop';
   const demoPassword =
     process.env.SEED_STAFF_PASSWORD ??
     (process.env.NODE_ENV === 'production' ? undefined : DEMO_STAFF_PASSWORD);
@@ -761,10 +761,10 @@ async function main() {
     await prisma.adminUser.upsert({
       where: { email: demoEmail },
       // Keep an existing password, but restore the demo's full access and name.
-      update: { role: 'OWNER', name: 'YinPhone Demo' },
+      update: { role: 'OWNER', name: 'Burmese Aura Demo' },
       create: {
         email: demoEmail,
-        name: 'YinPhone Demo',
+        name: 'Burmese Aura Demo',
         role: 'OWNER',
         passwordHash: await hash(demoPassword, {
           type: argon2id,

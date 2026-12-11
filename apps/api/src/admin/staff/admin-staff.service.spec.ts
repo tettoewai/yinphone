@@ -38,8 +38,8 @@ function createService(prisma: ReturnType<typeof createPrismaMock>) {
 function staffRow(overrides: Record<string, unknown> = {}) {
   return {
     id: 'a1',
-    email: 'staff@yinphone.shop',
-    name: 'YinPhone Staff',
+    email: 'staff@burmeseaura.shop',
+    name: 'Burmese Aura Staff',
     role: 'STAFF' as const,
     mustChangePassword: false,
     lastLoginAt: null as Date | null,
@@ -66,8 +66,8 @@ describe('AdminStaffService', () => {
     it('lists owners first, oldest join first within a role', async () => {
       const prisma = createPrismaMock();
       prisma.adminUser.findMany.mockResolvedValue([
-        staffRow({ id: 'a2', email: 'late@yinphone.shop' }),
-        staffRow({ id: 'a3', role: 'OWNER', email: 'owner@yinphone.shop' }),
+        staffRow({ id: 'a2', email: 'late@burmeseaura.shop' }),
+        staffRow({ id: 'a3', role: 'OWNER', email: 'owner@burmeseaura.shop' }),
       ]);
 
       const result = await createService(prisma).list();
@@ -91,7 +91,7 @@ describe('AdminStaffService', () => {
 
   describe('invite', () => {
     const input = {
-      email: 'new@yinphone.shop',
+      email: 'new@burmeseaura.shop',
       name: 'New Teammate',
       role: 'STAFF' as const,
     };

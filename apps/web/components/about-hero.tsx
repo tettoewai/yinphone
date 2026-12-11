@@ -32,7 +32,7 @@ export default async function AboutHero() {
               headingLeading(locale, "display")
             )}
           >
-            YinPhone Boutique Yangon
+            Burmese Aura
           </h2>
 
           <div className="mt-10 flex items-center gap-3 md:mt-12">

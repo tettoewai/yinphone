@@ -86,7 +86,7 @@ export function productSchema(locale: Locale, detail: ProductDetail) {
     image: images.length > 0 ? images : undefined,
     sku: detail.productId,
     category: detail.categoryName,
-    brand: { "@type": "Brand", name: "YinPhone" },
+    brand: { "@type": "Brand", name: "Burmese Aura" },
     offers: {
       "@type": "Offer",
       url: localizedUrl(locale, `/products/${detail.id}`),

@@ -32,7 +32,7 @@ export default function Footer() {
             <Link href="/" className="flex items-baseline gap-2">
               <BrandMark className="h-[14px] w-[19px] shrink-0 text-primary" />
               <span className="font-heading text-xl leading-none text-foreground">
-                YinPhone
+                Burmese Aura
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-[1.8] text-muted-foreground">

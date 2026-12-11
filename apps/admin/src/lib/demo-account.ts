@@ -11,7 +11,7 @@ import type { LoginInput } from "@/lib/api"
  *
  * The account itself comes from `pnpm db:seed`, which creates a `STAFF` user
  * from `SEED_STAFF_EMAIL` / `SEED_STAFF_PASSWORD` (defaults
- * `staff@yinphone.shop` / `lumi1234`). If you override either, set
+ * `staff@burmeseaura.shop` / `lumi1234`). If you override either, set
  * `VITE_DEMO_EMAIL` / `VITE_DEMO_PASSWORD` to match — the card signs in
  * through the real login route, so a mismatch only shows the normal
  * "email or password is incorrect" banner.
@@ -22,7 +22,7 @@ const enabled =
 
 export const DEMO_ACCOUNT: LoginInput | null = enabled
   ? {
-      email: import.meta.env.VITE_DEMO_EMAIL || "staff@yinphone.shop",
+      email: import.meta.env.VITE_DEMO_EMAIL || "staff@burmeseaura.shop",
       password: import.meta.env.VITE_DEMO_PASSWORD || "lumi1234",
     }
   : null

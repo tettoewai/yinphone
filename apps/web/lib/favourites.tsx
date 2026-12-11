@@ -10,7 +10,9 @@ import {
   type ReactNode,
 } from "react"
 
-const STORAGE_KEY = "yinphone:favourites"
+const STORAGE_KEY = "burmeseaura:favourites"
+/** Pre-rebrand key; read once so existing saved pieces survive the rename. */
+const LEGACY_STORAGE_KEY = "yinphone:favourites"
 
 type FavouritesValue = {
   ids: string[]
@@ -25,7 +27,9 @@ const FavouritesContext = createContext<FavouritesValue | null>(null)
 
 function readStoredIds() {
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
+    const stored =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY)
     if (!stored) return []
 
     const parsed: unknown = JSON.parse(stored)
@@ -54,6 +58,7 @@ export function FavouritesProvider({ children }: { children: ReactNode }) {
 
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids))
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY)
     } catch {
       // Storage can be full or blocked; the in-memory list still works.
     }

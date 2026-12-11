@@ -21,8 +21,8 @@ function createGuard(resolveSession: ReturnType<typeof vi.fn>) {
 
 const admin = {
   id: 'a1',
-  email: 'staff@yinphone.shop',
-  name: 'YinPhone Staff',
+  email: 'staff@burmeseaura.shop',
+  name: 'Burmese Aura Staff',
   role: 'STAFF' as const,
   mustChangePassword: false,
 };

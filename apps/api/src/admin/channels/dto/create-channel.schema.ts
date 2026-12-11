@@ -12,7 +12,7 @@ export const createChannelSchema = z.object({
     emptyToUndefined,
     z.string().trim().min(1).max(120).optional(),
   ),
-  /** Public chat link, e.g. https://m.me/yinphone. */
+  /** Public chat link, e.g. https://m.me/burmeseaura. */
   url: z.string().trim().min(1, 'url is required').pipe(z.url().max(500)),
   isActive: z.boolean().default(true),
   sortOrder: z.coerce.number().int().min(0).default(0),

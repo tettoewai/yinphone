@@ -254,7 +254,7 @@ export function TeamCard({
                 setCopied(false)
               }}
               autoComplete="off"
-              placeholder="email • staff@yinphone.shop"
+              placeholder="email • staff@burmeseaura.shop"
               aria-label="Staff email"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "invite-error" : undefined}

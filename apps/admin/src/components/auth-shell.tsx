@@ -21,7 +21,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </span>
           <div>
             <div className="font-heading text-base leading-tight font-bold text-foreground">
-              YinPhone Boutique
+              Burmese Aura
             </div>
             <div className="text-xs text-muted-foreground">
               Admin console • Asia/Yangon
@@ -39,7 +39,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-card px-6 py-3 text-xs text-muted-foreground sm:px-8">
-        <span>YinPhone Boutique • Admin console • Asia/Yangon</span>
+        <span>Burmese Aura • Admin console • Asia/Yangon</span>
         <a
           href={MESSENGER_URL}
           target="_blank"

@@ -309,8 +309,8 @@ export function ForgotPasswordPage() {
                 value={email}
                 onChange={setEmail}
                 autoComplete="username"
-                placeholder="staff@yinphone.shop"
-                hint="ဥပမာ — staff@yinphone.shop"
+                placeholder="staff@burmeseaura.shop"
+                hint="ဥပမာ — staff@burmeseaura.shop"
                 error={emailError}
                 disabled={submitting}
               />

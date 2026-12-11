@@ -62,7 +62,7 @@ export async function generateMetadata({
     applicationName: SITE_NAME,
     title: {
       default: t("home.title"),
-      template: `%s — YinPhone`,
+      template: `%s — Burmese Aura`,
     },
     description: t("home.description"),
     // Defaults for any page that does not set its own social metadata.

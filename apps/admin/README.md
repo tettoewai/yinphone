@@ -1,4 +1,4 @@
-# YinPhone Boutique Admin
+# Burmese Aura Admin
 
 Vite + React single-page app for the boutique dashboard. It shares the
 storefront's design system: components come from `packages/ui` as source and
@@ -66,7 +66,7 @@ intended failure mode for a credential.
 ## Demo account
 
 `pnpm db:seed` in `apps/api` creates a shared demo account for reviewers:
-`staff@yinphone.shop` / `lumi1234` in development, and only with
+`staff@burmeseaura.shop` / `lumi1234` in development, and only with
 `SEED_STAFF_PASSWORD` in production. The sign-in screen then shows that pair
 with a one-tap **Demo sign in** (`src/lib/demo-account.ts`). The tap posts to
 the normal `/api/auth/login` route, so it gets the same rate limit, lockout and
@@ -219,12 +219,12 @@ Copy `.env.example` to `.env` and adjust. Only `VITE_`-prefixed variables
 reach the browser, and Vite inlines them into the bundle at build time, so
 treat them as public — no secrets.
 
-| Variable             | Default               | Purpose                                                                                                               |
-| -------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `VITE_API_URL`       | `/api`                | Absolute API base URL. Only needed when the admin is on a different origin than the API.                              |
-| `VITE_DEMO_LOGIN`    | dev `on`, prod `off`  | Show the demo-account card on `/login`. Set `on` for a portfolio deployment whose seed created the demo `STAFF` user. |
-| `VITE_DEMO_EMAIL`    | `staff@yinphone.shop` | Email the demo card signs in with; keep it in step with `SEED_STAFF_EMAIL`.                                           |
-| `VITE_DEMO_PASSWORD` | `lumi1234`            | Password the demo card signs in with; keep it in step with `SEED_STAFF_PASSWORD`.                                     |
+| Variable             | Default                  | Purpose                                                                                                               |
+| -------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`       | `/api`                   | Absolute API base URL. Only needed when the admin is on a different origin than the API.                              |
+| `VITE_DEMO_LOGIN`    | dev `on`, prod `off`     | Show the demo-account card on `/login`. Set `on` for a portfolio deployment whose seed created the demo `STAFF` user. |
+| `VITE_DEMO_EMAIL`    | `staff@burmeseaura.shop` | Email the demo card signs in with; keep it in step with `SEED_STAFF_EMAIL`.                                           |
+| `VITE_DEMO_PASSWORD` | `lumi1234`               | Password the demo card signs in with; keep it in step with `SEED_STAFF_PASSWORD`.                                     |
 
 The default is same-origin, which is what `pnpm dev` and `pnpm start` proxy to
 `http://localhost:4000` in `vite.config.ts`, so local development needs no

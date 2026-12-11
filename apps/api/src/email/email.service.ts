@@ -75,7 +75,7 @@ export class EmailService {
         body: JSON.stringify({
           from: this.from,
           to: [to],
-          subject: 'Your YinPhone admin password reset code',
+          subject: 'Your Burmese Aura admin password reset code',
           text: resetText(code, expiresInMinutes),
           html: resetHtml(code, expiresInMinutes),
         }),
@@ -99,7 +99,7 @@ export class EmailService {
 
 function resetText(code: string, expiresInMinutes: number) {
   return [
-    'YinPhone Boutique admin — password reset',
+    'Burmese Aura admin — password reset',
     '',
     `Your 6-digit code is ${code}.`,
     `It expires in ${expiresInMinutes} minutes.`,
@@ -113,7 +113,7 @@ function resetHtml(code: string, expiresInMinutes: number) {
 <html>
   <body style="margin:0;padding:24px;background:#f6f4ef;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1c1a17">
     <div style="max-width:440px;margin:0 auto;background:#ffffff;border:1px solid #e4e0d8;border-radius:12px;padding:24px">
-      <p style="margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a8375">YinPhone Boutique</p>
+      <p style="margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a8375">Burmese Aura</p>
       <h1 style="margin:0 0 12px;font-size:20px">Password reset code</h1>
       <p style="margin:0 0 16px;font-size:14px;line-height:1.6">Enter this code to choose a new admin password. It expires in ${expiresInMinutes} minutes.</p>
       <p style="margin:0 0 16px;font-size:32px;font-weight:700;letter-spacing:.35em;padding:18px;text-align:center;background:#f6f4ef;border-radius:8px">${code}</p>

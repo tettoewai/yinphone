@@ -105,12 +105,12 @@ export function channelName(channel: ChannelSlug) {
  * channels screen can store the shop's real public links.
  */
 const CHANNEL_CONTACT: Record<ChannelSlug, { handle: string; url: string }> = {
-  messenger: { handle: "m.me/yinphone", url: "https://m.me/yinphone" },
+  messenger: { handle: "m.me/burmeseaura", url: "https://m.me/burmeseaura" },
   viber: {
-    handle: "viber.com/yinphone",
-    url: "https://www.viber.com/yinphone",
+    handle: "viber.com/burmeseaura",
+    url: "https://www.viber.com/burmeseaura",
   },
-  telegram: { handle: "t.me/yinphone", url: "https://t.me/yinphone" },
+  telegram: { handle: "t.me/burmeseaura", url: "https://t.me/burmeseaura" },
 }
 
 export function channelContact(channel: ChannelSlug) {

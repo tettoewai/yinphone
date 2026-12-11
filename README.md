@@ -1,4 +1,4 @@
-# YinPhone Boutique
+# Burmese Aura
 
 A bilingual (Burmese / English) storefront and back office for a small clothing
 boutique: customers browse a catalogue and place an order in seconds — no login,
@@ -13,7 +13,7 @@ and see the week's sales in one dashboard.
 | Storefront | https://yinphone.vercel.app       |
 
 The admin sign-in screen carries a one-tap demo account
-(`staff@yinphone.shop` / `lumi1234`). It is an `OWNER`, so every screen works,
+(`staff@burmeseaura.shop` / `lumi1234`). It is an `OWNER`, so every screen works,
 Settings and Channels included, and the seeded database holds a week of demo
 orders so the dashboard chart is never empty. The demo is writable on purpose:
 redeploying the API reseeds it (see [`DEPLOYMENT.md`](DEPLOYMENT.md)).

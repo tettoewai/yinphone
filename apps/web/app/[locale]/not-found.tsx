@@ -29,7 +29,7 @@ export default async function NotFound() {
           />
         </div>
         <div className="font-heading text-base font-bold text-foreground">
-          YinPhone
+          Burmese Aura
         </div>
       </Link>
 
