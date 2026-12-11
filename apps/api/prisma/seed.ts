@@ -751,13 +751,40 @@ async function main() {
 
   /** Mirrors the default in `apps/admin/src/lib/demo-account.ts`. */
   const DEMO_STAFF_PASSWORD = 'lumi1234';
-  const demoEmail = process.env.SEED_STAFF_EMAIL ?? 'staff@burmeseaura.shop';
+  const DEMO_STAFF_EMAIL = 'staff@burmeseaura.shop';
+  /** The address this demo account had before the shop was rebranded. */
+  const LEGACY_DEMO_STAFF_EMAIL = 'staff@yinphone.shop';
+  const demoEmail = process.env.SEED_STAFF_EMAIL ?? DEMO_STAFF_EMAIL;
   const demoPassword =
     process.env.SEED_STAFF_PASSWORD ??
     (process.env.NODE_ENV === 'production' ? undefined : DEMO_STAFF_PASSWORD);
 
   if (demoPassword) {
     console.log('Seeding the demo admin...');
+    // Upserting by email alone would strand the pre-rebrand row and leave two
+    // demo OWNERs behind, so carry the legacy address over to the new one. Only
+    // for the built-in demo: an operator who set SEED_STAFF_EMAIL itself is
+    // pointing at an account of their own, which this must not rename.
+    if (demoEmail === DEMO_STAFF_EMAIL) {
+      const [legacyDemo, currentDemo] = await Promise.all([
+        prisma.adminUser.findUnique({
+          where: { email: LEGACY_DEMO_STAFF_EMAIL },
+          select: { id: true },
+        }),
+        prisma.adminUser.findUnique({
+          where: { email: demoEmail },
+          select: { id: true },
+        }),
+      ]);
+
+      if (legacyDemo && !currentDemo) {
+        await prisma.adminUser.update({
+          where: { id: legacyDemo.id },
+          data: { email: demoEmail },
+        });
+      }
+    }
+
     await prisma.adminUser.upsert({
       where: { email: demoEmail },
       // Keep an existing password, but restore the demo's full access and name.
