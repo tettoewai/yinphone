@@ -45,7 +45,7 @@ type PageMetadataInput = {
   description?: string
   /** Render `title` verbatim instead of through the `%s — Burmese Aura` template. */
   absoluteTitle?: boolean
-  /** Absolute image URL; falls back to the shared `/og.jpg` card. */
+  /** Absolute image URL; falls back to the shared `/og.webp` card. */
   image?: string | null
   imageAlt?: string
 }
@@ -68,7 +68,7 @@ export function pageMetadata({
   const canonical = getPathname({ locale, href })
   const ogImage = image
     ? { url: image, alt: imageAlt ?? title }
-    : { url: "/og.jpg", width: 1200, height: 630, alt: imageAlt ?? title }
+    : { url: "/og.webp", width: 1200, height: 630, alt: imageAlt ?? title }
 
   return {
     title: absoluteTitle ? { absolute: title } : title,

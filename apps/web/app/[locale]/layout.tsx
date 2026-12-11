@@ -72,13 +72,13 @@ export async function generateMetadata({
       locale: localeTag,
       title: t("home.title"),
       description: t("home.description"),
-      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+      images: [{ url: "/og.webp", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: t("home.title"),
       description: t("home.description"),
-      images: ["/og.jpg"],
+      images: ["/og.webp"],
     },
   }
 }

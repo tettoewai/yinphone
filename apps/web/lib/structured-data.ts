@@ -33,7 +33,7 @@ export function localBusinessSchema() {
     "@id": `${SITE_URL}/#store`,
     name: SITE_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/og.jpg`,
+    image: `${SITE_URL}/og.webp`,
     telephone: CONTACT.phoneHref.replace(/^tel:/, ""),
     priceRange: "$$",
     currenciesAccepted: "MMK",
