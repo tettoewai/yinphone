@@ -94,20 +94,6 @@ type SeedProduct = {
 const products: SeedProduct[] = [
   // Tops
   {
-    slug: 'boat-neck-top',
-    category: 'tops',
-    nameMy: 'Boat Neck Top',
-    nameEn: 'Boat Neck Top',
-    descriptionMy:
-      'ချည်ဆွဲသားဖြင့် ချုပ်ထားပြီး လည်ပင်းဖြတ်ပုံ ရိုးရှင်းလှပသည့် Boat Neck Top။ Grey နှင့် Black နှစ်ရောင် ရရှိသည်။',
-    descriptionEn:
-      'Soft cotton-knit boat-neck top with a clean neckline. The grey colourway joins the original black; easy with tailoring or denim.',
-    priceMmk: 29500,
-    stock: 18,
-    sizes: ['S', 'M', 'L'],
-    isActive: false,
-  },
-  {
     slug: 'shoulder-off-top',
     category: 'tops',
     nameMy: 'Shoulder Off Top',
@@ -191,20 +177,6 @@ const products: SeedProduct[] = [
   },
 
   // Pants & skirts
-  {
-    slug: 'capri-pants',
-    category: 'bottoms',
-    nameMy: 'Capri Pants',
-    nameEn: 'Capri Pants',
-    descriptionMy:
-      'Cotton အထည်ဖြင့် ချုပ်ထားပြီး ဒူးနားတွင် ငွေရောင်ကြယ်သီးအသေးစိတ်ပါသော Capri Pants။',
-    descriptionEn:
-      'Cotton capri pants with a zip front and silver buttons at the knee, cut to flatter every body type.',
-    priceMmk: 68500,
-    stock: 16,
-    sizes: ['S', 'M', 'L', 'XL'],
-    isActive: false,
-  },
   {
     slug: 'everyday-tailored-skort',
     category: 'bottoms',
@@ -293,17 +265,11 @@ const products: SeedProduct[] = [
 ];
 
 // ---------- Product images ----------
-// Stills published by the shop on its Facebook page. Every product in this
-// catalogue has at least one. These are signed scontent URLs: they render while
-// the links are fresh, but they are not permanent, so copy the shop's own
-// originals into storage before go-live.
+// Images synced from the live database (Cloudinary). Reseeding re-creates them
+// so the seed script stays authoritative for what the catalogue shows.
 type SeedImage = { url: string; altText?: string | null };
 
 const PRODUCT_IMAGES: Record<string, SeedImage | SeedImage[]> = {
-  'boat-neck-top': {
-    url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/916113152_1836575087597273_8148666149802202195_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=S1m9pJJOtRcQ7kNvwGapVHU&_nc_oc=AdpkNNKlPHyN0vvt6SFWpiKJhCTNNmGMJbao8uDSV6tOlGrBHpsx7pekspxtun5FFZw&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=rI23lON7KGnrUSk-TjFcjQ&_nc_ss=7b3a8&oh=00_AQVAlNzdhX1sOxbVmrPQwJgrhDdU7kSOOoB1bkxV6isg4w&oe=6B1ED851',
-    altText: 'Cotton Boat Neck Top in the new grey colourway',
-  },
   'shoulder-off-top': {
     url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/764833039_1733895257865257_3653575497399094755_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x2048&ctp=s1024x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ISepJkVh8GcQ7kNvwEIWOlQ&_nc_oc=AdofANF4BVyD-nPcNEkxvxYYMk7MTFxwtBnYx1VH8vjGtnm63X7xdl2ypOKoT46sm40&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=itUu-trkkhSG6MPtCqQKWw&_nc_ss=7b3a8&oh=00_AQXdG0G8TvKJ97ChLnbRnpDYIdulC-plgwSa8Myr7WN6jg&oe=6B1F0489',
     altText: 'Shoulder Off Top in the dark blue colourway',
@@ -314,120 +280,111 @@ const PRODUCT_IMAGES: Record<string, SeedImage | SeedImage[]> = {
   },
   'a-cheik-vest': [
     {
-      url: 'https://scontent-sin2-1.xx.fbcdn.net/v/t39.30808-6/757431982_1730483574873092_2857858861102993076_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=nkmqsauwvCcQ7kNvwEmTBRi&_nc_oc=AdpPmF8LPsRV9m_oWAto_q_FPetllrCbuOt2HOMAKDsYyIAe_YZ9QW1WFolzrkoPHwU&_nc_zt=23&_nc_ht=scontent-sin2-1.xx&_nc_gid=LWrp-Og6E0o08xesgvRV3g&_nc_ss=7b3a8&oh=00_AQUhXDW25sQ--rDbNzdFCP7zINzYsP6xxP8OwVjx1qqb7g&oe=6B1F0988',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797659296/burmese-aura/757431982_1730483574873092_2857858861102993076_n_krzidi.jpg',
     },
     {
-      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/668758179_1635537711034346_4908705608515847003_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx938x938&ctp=s938x938&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=YYeI9PC57noQ7kNvwHSedQ9&_nc_oc=AdoItWAyf-NUEVNthIfkwrDVUJ8tln2v50KtnPI_uPGyhXrD67TGc37fCf5cUxMu0MY&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=XCDy5CnDn3bek9LFwi98EA&_nc_ss=7b3a8&oh=00_AQU68tWl7YSM0S5_iaJ9gKdmHs7-DDvrRZwCnadmSEBn7A&oe=6B1F2E11',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797659288/burmese-aura/668758179_1635537711034346_4908705608515847003_n_hgwiib.jpg',
     },
     {
-      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/626167742_1584039842850800_3208288082392123276_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Rr5bV67deGgQ7kNvwHjW8c2&_nc_oc=AdpBUaEXieQX7ZEqs37V50sI7dYmC00wjL8CJrwvlQtZpcgRHf22AxZ2Lm0SGZpkmHQ&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=imtMUzvCY6-XmS8iPJDxkA&_nc_ss=7b3a8&oh=00_AQVxP5E6vEb72Ave4iDrla0wbj9B8UCtjHCeKglb6ys9FA&oe=6B1F1CA2',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797659294/burmese-aura/759664034_1730483638206419_7251038059096831602_n_qnwntl.jpg',
     },
   ],
   'the-lotus-dress': [
     {
-      url: 'https://scontent-sin2-3.xx.fbcdn.net/v/t39.30808-6/861827016_1813461676575281_1766480564874253430_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x2048&ctp=s1024x2048&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Jb6LXZbC6mkQ7kNvwEoB4WI&_nc_oc=AdpLgkVEcfa0IAC_heIFeL-t4z6p2kVBaaATNbgXqqlVltxD-ENGpTbiOKv_pTUW_dU&_nc_zt=23&_nc_ht=scontent-sin2-3.xx&_nc_gid=sm5wgjigjiE_-LSIQN5hAw&_nc_ss=7b3a8&oh=00_AQW-_fbPtxzZfL8858TBCReirxmOFXIUh2uHTdAoGazxBg&oe=6B1EEAEC',
-      altText: 'The Lotus Dress in Korea twill',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658412/burmese-aura/861827016_1813461676575281_1766480564874253430_n_io5i6h.jpg',
     },
     {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/875645461_1813461666575282_3415298376289392490_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=U_SKzi6xUOEQ7kNvwE5P2r4&_nc_oc=AdpxMuQdQUCmuLoFxbKXHimHrfU-IMRWoLTZhJ6BZzuUpTQD0ASQQNLkyD_dccjE78I&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=A2j6kvNRq59LaMRuFvS6Ww&_nc_ss=7b3a8&oh=00_AQV7_TjHgXVaHvkH9EjG5EOKyA9Cd-rHPhnhJGNPsJbu8Q&oe=6B1F1BC1',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658414/burmese-aura/875645461_1813461666575282_3415298376289392490_n_m0o8qu.jpg',
     },
     {
-      url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/870394165_1813462379908544_3245369548949979073_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=a7Ceal4HzSIQ7kNvwEEpdTR&_nc_oc=AdqWeuYCxYqBsC7SzybKHBpXUMGJpGbGFuNgOkMazDSZsgwIcFsWJhmq3YU6nzuIlog&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=YvsjEY8cqNMdcOK_5XJyOQ&_nc_ss=7b3a8&oh=00_AQUWsjRh5PPL_jvUlG99mGDdJqLA-U3Zg0gk-fV2BTUDYQ&oe=6B1F268B',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658414/burmese-aura/870394165_1813462379908544_3245369548949979073_n_lit7pz.jpg',
     },
   ],
   'contour-dress': [
     {
-      url: 'https://scontent-sin2-3.xx.fbcdn.net/v/t39.30808-6/714243687_1684288572825926_6828687740084490724_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=qO8VNrVIsL4Q7kNvwHrWQTt&_nc_oc=AdoOJPfHmiHvcHGkXPbSt0k1aFwEiOCmfUgopSDIYUOH_ZvWvCLiBqJV1VUuN8vC-9o&_nc_zt=23&_nc_ht=scontent-sin2-3.xx&_nc_gid=efD4JoJFkYQUsZdrUGK4rw&_nc_ss=7b3a8&oh=00_AQWk0hFnOmkCYJYWA_C45_SffKefjyiRKFDAinnPH1txJA&oe=6B1F365A',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658261/burmese-aura/714243687_1684288572825926_6828687740084490724_n_kscgq5.jpg',
     },
     {
-      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/715398078_1684288632825920_3351530458387766844_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=LuYQq4WF7l4Q7kNvwGBcGSa&_nc_oc=Adq1v4dBzc8RhCKxpuprRh2hRpJSTiRTrleD3vjjQd86-1siLreWGoC0D4bSOZOfwIc&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=hDzd9wtbvqESnercWhnP-w&_nc_ss=7b3a8&oh=00_AQXpr9_EotjCgyoztDaQCPdENqNmlvOKg5mhmYq3udX8YA&oe=6B1F2D44',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658270/burmese-aura/715398078_1684288632825920_3351530458387766844_n_knygjy.jpg',
     },
     {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/714722842_1682579069663543_5128317290491345779_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=4d7LZpM-Xf8Q7kNvwE17RcW&_nc_oc=AdpPNEvtyjMtzn6Qw0oDwNkTqEodE8oGzGy_qfjLcvGaRlWpcE45OYBCLNVqEytqQjE&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=sTYRsvQKXZv0K2asF57rjA&_nc_ss=7b3a8&oh=00_AQV59TVNlPoe8qpGq76c9KS07vYQoBqKAo3yWGHq5rz6bA&oe=6B1F2FBF',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658269/burmese-aura/714722842_1682579069663543_5128317290491345779_n_w7kges.jpg',
     },
   ],
   'vintage-floral-dress': [
     {
-      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/654349715_1621571935764257_8680822956978171602_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=axZd9m5ZFXIQ7kNvwGVeer5&_nc_oc=AdpbKGET0s3dtHV03ccHG9U9mucc_tVA5-AlDXxUzjOF5L-DgC3mGYVDcTdbYXyK42g&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=eS4qc7Fx4-u0Ig5rbBxJcA&_nc_ss=7b3a8&oh=00_AQWO_Fr3WQnZGoKJH7p_hqQz47IcmBe8p_NjwqCujsq_9A&oe=6B1F418D',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658129/burmese-aura/604831960_1551263909461727_7639722182663962347_n_vzvwhl.jpg',
     },
     {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/655940930_1621572042430913_5314631423482417396_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=phv9rZzsS10Q7kNvwFkKrY5&_nc_oc=Ado1Vc1UagkSOe40EIAsY5dFNfSFBZ40_5IeXVMlPoZKhyFi1znEKPSV5yGWajyZ_CE&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=0MN1QLRbOMsQ-Fn0IY9pRQ&_nc_ss=7b3a8&oh=00_AQVf-td_NXgccN-klv4XdF6Y9IwG0Ywbfp1C3oHybHvzGw&oe=6B1F138B',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658127/burmese-aura/605226186_1551263979461720_1856935366743648373_n_lb2u85.jpg',
     },
     {
-      url: 'https://scontent-sin11-2.xx.fbcdn.net/v/t39.30808-6/653706143_1621571965764254_1005903369463004794_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=r2chfB988J4Q7kNvwETkZdn&_nc_oc=Adpru2TmLj5RUiPcDPe2Bu2wkTG2UMUXO2iVEh2gseWkIvEgksGuBfInbb-C-VBv8p4&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_gid=Jw5tCzaFG3fpedo-j5DLRg&_nc_ss=7b3a8&oh=00_AQVPBIwzaqWTBLgB5idxkbLDndwGqgcnc-ugqQn7vPlKHg&oe=6B1F0C95',
-    },
-  ],
-  'capri-pants': [
-    {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/903735436_1832493411338774_2762082009292666582_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=ENyt_wx7BBgQ7kNvwHbRbvO&_nc_oc=Adr8NcverLsirnVJa30ClMIiOelr7cj-zn6oMY1p9DhIQfvRq9Le8rMsX0q4rTeDpIc&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=ogDq3b_BXUfKeduRV3isfA&_nc_ss=7b3a8&oh=00_AQV1ZoNHBwWHVf13Z9bmtIoN2kug525sfM7y-mDCJnqeAA&oe=6B1EC662',
-      altText: 'Cotton Capri Pants with buttons at the knee',
-    },
-    {
-      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/905299553_1832493401338775_2718835840187829_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=MspRZP7HNB4Q7kNvwGvxGDO&_nc_oc=Adrj51besoOX_Hm7cLCWgvMlJiUUnP7uzpteOJII9UZUJdYDmP1Zx7OUS1fa96aAdbk&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=ogDq3b_BXUfKeduRV3isfA&_nc_ss=7b3a8&oh=00_AQXwczaf9IghHYOT-uf1iNKrNFwU0dq1B7L9Xphmz1KNrA&oe=6B1EECE8',
-      altText: 'Capri Pants styled with a fitted top',
-    },
-    {
-      url: 'https://scontent-sin2-1.xx.fbcdn.net/v/t39.30808-6/907663276_1832493308005451_7706102305646529063_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s552x414&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=50ad20&_nc_ohc=CIG6ZEvXhlUQ7kNvwEwnyH3&_nc_oc=Ado_r-ZwxTZDJ6a--cpmgWvBGO_YvK2NxikMQ_Wa9UHlbav-odX0OaSfMr2cHMGaRR4&_nc_zt=23&_nc_ht=scontent-sin2-1.xx&_nc_gid=ogDq3b_BXUfKeduRV3isfA&_nc_ss=7b3a8&oh=00_AQWxiB3izZZ-oPzCEFqXp276SaAusI2bUuGjpcKvKDyvZQ&oe=6B1ED2E0',
-      altText: 'Detail of the Capri Pants waist and zip',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658130/burmese-aura/602330703_1551263896128395_8015639646731326057_n_f5ovmu.jpg',
     },
   ],
   'everyday-tailored-skort': {
     url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/733524173_1703921550862628_9116939015241932599_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=2j0rrAs9bcUQ7kNvwHHi5FQ&_nc_oc=AdoivnDK-u2uTIBlTaQqjBd-zKK7-6ftMoeCSSp8lApfVPgWDNDvNvdSFU6xT7wOwaU&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=OsGARJrl_sqJtkqNcdj35w&_nc_ss=7b3a8&oh=00_AQVBUZbVKSJ0Zk0KVX__CZCaU7GKkZm4H5qfHCJAkzVaJg&oe=6B1F05D2',
     altText: 'Everyday Tailored Skort in chambray',
   },
-  'front-slit-skirt': {
-    url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/707912465_1676313246956792_3639934513664759623_n.jpg?stp=dst-jpg_tt6&cstp=mx1365x2048&ctp=s1365x2048&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=QH2DD-lhAhIQ7kNvwE5hIuu&_nc_oc=Adr-JtS_bXp0QgCU90B8P-KZN33AGsbHETOj2nsunqWu60SfD0VJnLCcGU9Y0ZF7KA4&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=Dxllb3a4WXolrVtyRqF6Vw&_nc_ss=7b3a8&oh=00_AQUZ4envzISMhqeme7gmM377jt7tXCfzdwlQOJp5nEebpA&oe=6B1F0F2C',
-    altText: 'Front Slit Skirt styled for office wear',
-  },
+  'front-slit-skirt': [
+    {
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658011/burmese-aura/686164502_1657132465541537_6098835191968169091_n_iyjlgl.jpg',
+    },
+    {
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658011/burmese-aura/686544659_1657132415541542_3128279257738171413_n_c4vccv.jpg',
+    },
+    {
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797658011/burmese-aura/687038101_1657132472208203_7809090791220411972_n_rncl8p.jpg',
+    },
+  ],
   'denim-tweed-jacket': [
     {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/723361399_1693778405210276_7643191643926622763_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=p843x403&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Qy58tvWFGKkQ7kNvwFlLRGI&_nc_oc=AdpumuViw8XO2_XDryiRSKuS-xk64gS3MlYN7cELYBA90r08RaJ_SkRhBOqBDbwaP1k&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=-lUmwb3jLIcpzbc2bVxKug&_nc_ss=7b3a8&oh=00_AQU1c6IlYUpf1alSIHFU35-6oZvxpPyOanCZbtfHJrK2ow&oe=6B1F3A01',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657738/burmese-aura/723361399_1693778405210276_7643191643926622763_n_pqgbw6.jpg',
     },
     {
-      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/678546493_1647133323208118_8920075352016097943_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=18wkkiIlihQQ7kNvwGNBTWC&_nc_oc=AdoAgsr1Zn6G6LOtXJDkSJZK3NINitzLISvfVoF-GUyS4zwWIOVvSpCqSZnOO9DroZs&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=NGU5CBxtOrwdKbxOwtllQA&_nc_ss=7b3a8&oh=00_AQU-3OahCGBMgdSt-DB7lFCB0M5wI5r49vt7p9zs5s7SLw&oe=6B1F2F14',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657737/burmese-aura/678546493_1647133323208118_8920075352016097943_n_yiqfxe.jpg',
     },
     {
-      url: 'https://scontent-sin11-2.xx.fbcdn.net/v/t39.30808-6/678921102_1647133303208120_7996040879301359388_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=sP7DM_ByIvcQ7kNvwHiDAQE&_nc_oc=AdqGNLFAiAtvTPI6bBNSWAyU6XMqHmBPcqj3FBq3G_fd99YkhD9F2PTCQxNVa2Ly-TA&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_gid=geNEsGRO3wYBbTOBq6Nvdw&_nc_ss=7b3a8&oh=00_AQWHWYunZ4Fj9qAQWRCqeo6KXIvvRNItG9UXZd6tKIpp6A&oe=6B1F2A3F',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657737/burmese-aura/678921102_1647133303208120_7996040879301359388_n_eoq8ye.jpg',
     },
     {
-      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/678983623_1647133259874791_735862513310358319_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Fq6yTwCTIV4Q7kNvwEyu1B8&_nc_oc=Ado_4KdkCVFdLsZpKjK-3qwr35Vi0J3NYeB2phSmBDjtkD1p1ierCFy-E_Y6-vLHqOY&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=EcO3tXYC-wBOUz3dwY25Hg&_nc_ss=7b3a8&oh=00_AQVJbWBiMDWU8snJXBXri6saqYgXf6Ei-b7NKH59zkDmIQ&oe=6B1F1916',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657738/burmese-aura/678983623_1647133259874791_735862513310358319_n_l2sroe.jpg',
     },
   ],
   'gold-culture-coat': [
     {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/683301125_1652999115954872_3517722002530901464_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx1536x2048&ctp=s1080x2048&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=AFubMSYd3vAQ7kNvwFKp1HB&_nc_oc=AdqqbHFLJ68WOq6WsrqCoL4ksaT1wQ2JxEva9xr367XB4LhDBLjU94vhEfgmzjUpsdg&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=q8H_q9IK66cM-qsyB6j8_w&_nc_ss=7b3a8&oh=00_AQUCELJY72UqBGDCNK-2cGUW26F6W9Axe6IYsyOgihJHjg&oe=6B1F241C',
-      altText: 'Gold Culture Coat with gold embroidery',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797656891/burmese-aura/image_1_liuvp8.webp',
     },
     {
-      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/616041199_1568633134391471_1688163363414369383_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=TTGKgODjoVAQ7kNvwFJePi6&_nc_oc=Ado6yH1d6UUN3w5HqJoUIhmfSgm4DcTulxnKWfVE7dDZRrsbWkxfvOL1PyJcY8T1YE4&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=h9BkU1jHqgNPeumwrGIQGw&_nc_ss=7b3a8&oh=00_AQW3J2mTzrj9jGBK9tN6LWws-hwHwC-0xoh3IDATchrVqQ&oe=6B1F1001',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657116/burmese-aura/616041199_1568633134391471_1688163363414369383_n_1_p0hrfh.jpg',
     },
     {
-      url: 'https://scontent-sin2-1.xx.fbcdn.net/v/t39.30808-6/615064265_1568633077724810_2995669082678453626_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=AK7EUEAt6qQQ7kNvwFXhPqO&_nc_oc=AdrNjj22h2_G55lgcdHNmBxxAgTWDd1lmXyGcjz5R_AbsLkQPXKxz2TOgf0FiP391lo&_nc_zt=23&_nc_ht=scontent-sin2-1.xx&_nc_gid=jh22QkXBb7kPYuKRTE0l6w&_nc_ss=7b3a8&oh=00_AQUJEa_IJY2EvgyhmQDoxsFMMNgQg-ktKMPitbOLU4GFEw&oe=6B1F150C',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657147/burmese-aura/615064265_1568633077724810_2995669082678453626_n_ajnaan.jpg',
     },
   ],
   'mens-denim-taikpon': [
     {
-      url: 'https://scontent-sin11-1.xx.fbcdn.net/v/t39.30808-6/501652516_1387229662531820_2024404072754987440_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s640x640&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=jJWPx6Chb40Q7kNvwET_rmg&_nc_oc=Adr_7Aoyj_cpsYYvLmNVAuwvI2e-qKeWJoYJlBH2Y9L31AJ71-J5cy2roArf1wPKR_w&_nc_zt=23&_nc_ht=scontent-sin11-1.xx&_nc_gid=leSmgXyMJYYLr5KllJftWQ&_nc_ss=7b3a8&oh=00_AQUd-M_apaZMZdzDOFVHQ78PXQuZsoySDTVy2x1pzNPx0A&oe=6B1EEC6B',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657308/burmese-aura/501652516_1387229662531820_2024404072754987440_n_lenxgp.jpg',
       altText: 'Denim taikpon worn open over a shirt',
     },
     {
-      url: 'https://scontent-sin6-2.xx.fbcdn.net/v/t39.30808-6/501717032_1387229652531821_6789362369783966317_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s640x640&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gipQaQ2Xp2UQ7kNvwFybHZ2&_nc_oc=AdrizkuNQVz-b70r0pf-dkt91qLDXjyU8YR-IH5ARggy_1E8oiX1KdP-BkWFIQoCYW8&_nc_zt=23&_nc_ht=scontent-sin6-2.xx&_nc_gid=leSmgXyMJYYLr5KllJftWQ&_nc_ss=7b3a8&oh=00_AQXpohAgXFo_N6sBVQHtTdrkkDngyX702CKk9ipFbwpKhg&oe=6B1EBD35',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657371/burmese-aura/501717032_1387229652531821_6789362369783966317_n_z7gkx4.jpg',
       altText: 'Detail of the denim taikpon stitching',
     },
     {
-      url: 'https://scontent-sin11-2.xx.fbcdn.net/v/t39.30808-6/502661469_1387229665865153_1037491999539446330_n.jpg?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s640x640&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=7Xr29SaxgOQQ7kNvwFFXhWe&_nc_oc=AdoebzYBLZYkX_VEh9ew3kr_gs0lbNExMhhzJQHaFpIGk4MaSwROvE96b3N9A3-ri7I&_nc_zt=23&_nc_ht=scontent-sin11-2.xx&_nc_gid=leSmgXyMJYYLr5KllJftWQ&_nc_ss=7b3a8&oh=00_AQWuYYZ1JjHMADCGQd5TbZOmP8Zs5DhBc5dvLXlWiXP3Ug&oe=6B1EE7C7',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657370/burmese-aura/502661469_1387229665865153_1037491999539446330_n_gpheuj.jpg',
       altText: 'Denim taikpon styled for modern traditional wear',
     },
   ],
   'the-aura-set': [
     {
-      url: 'https://scontent-sin2-2.xx.fbcdn.net/v/t39.30808-6/746742938_1717352779519505_7655238935425095946_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ZXP4ADocUPAQ7kNvwEoDNad&_nc_oc=AdqCWHU3yEJz3rN6mZaApEIes-IyVBIBlDUBw04JGcgj_Z4_FcpKQgHy7VprIGgXDhg&_nc_zt=23&_nc_ht=scontent-sin2-2.xx&_nc_gid=u2abEs_cmTQeuLrbV-9fGg&_nc_ss=7b3a8&oh=00_AQXzIdpsq3esl-VIvTc1dvl-D4S9tnTXqhHbr7FfOXDJDg&oe=6B1F3217',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657528/burmese-aura/746742938_1717352779519505_7655238935425095946_n_e1odhy.jpg',
     },
     {
-      url: 'https://scontent-sin6-1.xx.fbcdn.net/v/t39.30808-6/694629476_1662019255052858_2962439889547323094_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s960x960&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=sjzVnuECLKAQ7kNvwEpSCrI&_nc_oc=AdqOdItZT8ar0N95MgnucnpmzOGdV0-JPnayEvRq83u-neP-kk8AXAD5_SOCC3aHRXc&_nc_zt=23&_nc_ht=scontent-sin6-1.xx&_nc_gid=t4IkrUmTcZj3kfzNWE5G7A&_nc_ss=7b3a8&oh=00_AQV2V4THHmYCPi1K_X5crZNkXPZKn9_t-t8DINCiKpIZ4w&oe=6B1F326A',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657529/burmese-aura/747378838_1717352742852842_8097805002665908100_n_guj63r.jpg',
     },
     {
-      url: 'https://scontent-sin6-3.xx.fbcdn.net/v/t39.30808-6/747378838_1717352742852842_8097805002665908100_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3Hge4BRZjTYQ7kNvwH-FvJr&_nc_oc=AdrLhCgRBTgy5wQMPKfV36INFdVbxxe33dkF8Cnv_HdeRHCtQ0spZiS6gd5Vm9l23Ts&_nc_zt=23&_nc_ht=scontent-sin6-3.xx&_nc_gid=E9b_Ws7m9y_qb7Gn5LeXNw&_nc_ss=7b3a8&oh=00_AQUx4gjjtmVmC9RVl7xnHw6HlyEkgJwe3eTzff15CeFdxw&oe=6B1F3BAC',
+      url: 'https://res.cloudinary.com/tettoewai/image/upload/v1797657528/burmese-aura/744858407_1717352736186176_7346065608705463706_n_azczeg.jpg',
     },
   ],
 };
@@ -472,20 +429,6 @@ function seededAt(
 // timestamp it was seeded with.
 const sampleOrders = [
   {
-    code: 'YP-2026-0001',
-    daysAgo: 6,
-    hour: 15,
-    customerName: 'Ma Thida',
-    customerPhone: '09-400-000-001',
-    channel: 'messenger',
-    status: 'DELIVERED' as const,
-    note: 'Deliver before Thingyan.',
-    items: [
-      { slug: 'boat-neck-top', quantity: 1 },
-      { slug: 'capri-pants', quantity: 1 },
-    ],
-  },
-  {
     code: 'YP-2026-0002',
     daysAgo: 3,
     hour: 11,
@@ -505,7 +448,7 @@ const sampleOrders = [
     channel: 'telegram',
     status: 'NEW' as const,
     note: 'Gift wrap please.',
-    items: [{ slug: 'boat-neck-top', quantity: 2 }],
+    items: [{ slug: 'the-lotus-dress', quantity: 2 }],
   },
 ];
 
@@ -684,9 +627,7 @@ async function main() {
   // clears the flag first, so a piece unflagged in this list stops showing on a
   // database that still has it flagged.
   const featuredSeed: { slug: string; rank: number }[] = [
-    { slug: 'boat-neck-top', rank: 1 },
     { slug: 'the-lotus-dress', rank: 3 },
-    { slug: 'capri-pants', rank: 3 },
     { slug: 'denim-tweed-jacket', rank: 4 },
     { slug: 'a-cheik-vest', rank: 0 },
     { slug: 'gold-culture-coat', rank: 0 },
