@@ -16,7 +16,6 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react"
-import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 
@@ -34,6 +33,7 @@ import {
   MIN_ORDER_QTY,
   type OrderDraft,
 } from "@/components/order-data"
+import ProductImage from "@/components/product-image"
 import { Link } from "@/i18n/navigation"
 import { createOrder } from "@/lib/api"
 import { channelSupportsPrefill, chatHref, type ChatChannel } from "@/lib/chat"
@@ -284,7 +284,7 @@ export default function OrderSummaryCard({
       </div>
 
       <div className="mx-5 flex gap-3 rounded-md border border-border bg-background p-3">
-        <Image
+        <ProductImage
           src={image}
           alt={alt}
           width={144}

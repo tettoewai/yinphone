@@ -1,12 +1,12 @@
 "use client"
 
 import { Heart } from "lucide-react"
-import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { cn } from "@workspace/ui/lib/utils"
 
+import ProductImage from "@/components/product-image"
 import { useFavourites } from "@/lib/favourites"
 import { formatDigits } from "@/lib/format"
 
@@ -36,7 +36,7 @@ export default function ProductGallery({
     <section className="flex flex-col gap-0 bg-card">
       <div className="relative">
         {activeImage ? (
-          <Image
+          <ProductImage
             src={activeImage}
             alt={alt}
             width={720}
@@ -110,7 +110,7 @@ export default function ProductGallery({
                   : "border-border opacity-70"
               )}
             >
-              <Image
+              <ProductImage
                 src={image}
                 alt=""
                 width={128}

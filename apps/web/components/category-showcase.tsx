@@ -1,9 +1,9 @@
-import Image from "next/image"
 import { getLocale, getTranslations } from "next-intl/server"
 
 import { cn } from "@workspace/ui/lib/utils"
 
 import type { CatalogCategory, CatalogProduct } from "@/components/catalog-data"
+import ProductImage from "@/components/product-image"
 import { Link } from "@/i18n/navigation"
 import { headingLeading } from "@/lib/typography"
 
@@ -43,7 +43,7 @@ export default async function CategoryShowcase({
           >
             <div className="relative aspect-[4/5]">
               {lead ? (
-                <Image
+                <ProductImage
                   src={lead.image}
                   alt={lead.alt}
                   fill

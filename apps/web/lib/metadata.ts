@@ -2,6 +2,7 @@ import type { Locale } from "next-intl"
 import type { Metadata } from "next"
 
 import { getPathname } from "@/i18n/navigation"
+import { cloudinaryUrl } from "@/lib/cloudinary"
 
 /**
  * Canonical origin used for every absolute URL in metadata, structured data and
@@ -66,8 +67,13 @@ export function pageMetadata({
   imageAlt,
 }: PageMetadataInput): Metadata {
   const canonical = getPathname({ locale, href })
-  const ogImage = image
-    ? { url: image, alt: imageAlt ?? title }
+  // Cap Cloudinary uploads at preview width instead of handing scrapers the
+  // full original. `f_auto` stays off: preview bots get the source format.
+  const previewImage = image
+    ? (cloudinaryUrl(image, { width: 1200, autoFormat: false }) ?? image)
+    : null
+  const ogImage = previewImage
+    ? { url: previewImage, alt: imageAlt ?? title }
     : { url: "/og.webp", width: 1200, height: 630, alt: imageAlt ?? title }
 
   return {

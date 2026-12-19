@@ -1,12 +1,12 @@
 "use client"
 
 import { Heart } from "lucide-react"
-import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 
 import { cn } from "@workspace/ui/lib/utils"
 
 import { type CatalogProduct } from "@/components/catalog-data"
+import ProductImage from "@/components/product-image"
 import { Link } from "@/i18n/navigation"
 import { useFavourites } from "@/lib/favourites"
 import { formatPrice } from "@/lib/format"
@@ -45,7 +45,7 @@ export default function CatalogCard({ product, eager }: CatalogCardProps) {
     <article className="group flex h-full w-full flex-col">
       <div className="relative overflow-hidden rounded-lg bg-secondary">
         <Link href={href} aria-label={title} className="block">
-          <Image
+          <ProductImage
             src={image}
             alt={alt}
             width={480}
